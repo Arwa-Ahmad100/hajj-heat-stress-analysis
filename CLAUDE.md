@@ -94,4 +94,8 @@ Every member must understand the whole system.
 
 ## 10. Commands
 
-Not yet defined. Add them here when they are tested (for example: install, run tests, run the collector, start the dashboard).
+Only commands that were executed locally are listed. Add others (install, run the collector, start the dashboard) when they are tested.
+
+| Purpose | Command (PowerShell, from the repository root) | Last verified |
+|---|---|---|
+| Run all tests | `.venv\Scripts\python.exe -m pytest` | 2026-12-01, Python 3.11.9, pytest 9.2.0: 61 passed |

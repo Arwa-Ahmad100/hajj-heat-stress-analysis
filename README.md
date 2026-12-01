@@ -55,7 +55,9 @@ See `docs/data_sources.md`. A source is considered operational only after a real
 ## Branching
 
 - `main` is stable.
-- Feature work happens on `feature/<topic>` branches and is merged through Pull Requests after review.
+- Repository setup and structure work happens on `setup/<topic>` branches (for example `setup/project-structure`).
+- Feature work happens on `feature/<topic>` branches.
+- Every branch is merged into `main` through a Pull Request after review by another team member.
 
 
 
