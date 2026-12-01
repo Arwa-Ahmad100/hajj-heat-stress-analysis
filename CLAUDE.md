@@ -98,7 +98,9 @@ Only commands that were executed locally are listed. Add others (install, run th
 
 | Purpose | Command (PowerShell, from the repository root) | Last verified |
 |---|---|---|
-| Run all tests | `.venv\Scripts\python.exe -m pytest` | 2026-12-01, Python 3.11.9, pytest 9.2.0: 214 passed |
+| Run all tests | `.venv\Scripts\python.exe -m pytest` | 2026-12-01, Python 3.11.9, pytest 9.2.0: 250 passed |
+| Collect NASA POWER for one Hajj season (UTC; raw files in `data/raw/nasa_power/`, not committed) | `.venv\Scripts\python.exe -m src.ingestion.nasa_power --site all --season 1446 --report-dir data/samples` | 2026-12-01, live, seasons 1444–1446: 3 sites × 144 hours, exit code 0 |
+| Compare NASA POWER with ERA5-Land (needs both season CSVs in `data/raw/`) | `.venv\Scripts\python.exe -m src.processing.cross_source_comparison` | 2026-12-01, exit code 0 |
 | Collect forecasts (ecmwf_ifs, 72 hours from the current UTC hour; raw files in `data/raw/open_meteo_forecast/`, revisions in `data/state/`, neither committed) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_forecast --site all` | 2026-12-01 07:25 UTC, live: 216 records, exit code 0; 195 unchanged + 21 first observations, 0 changed |
 | Collect one Hajj season (ERA5-Land by default; raw files in `data/raw/`, not committed) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --season 1446 --model era5_land --report-dir data/samples` | 2026-12-01, live, seasons 1444, 1445, 1446: 3 sites × 144 hours each, exit code 0 |
 | Collect a UTC date range | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --start YYYY-MM-DD --end YYYY-MM-DD --model era5_land` | 2026-12-01, live: `era5_land` for 1 day returned 24 hours, exit code 0; `ecmwf_ifs` for 2016-09-10 was rejected as all-null, exit code 1 (expected) |

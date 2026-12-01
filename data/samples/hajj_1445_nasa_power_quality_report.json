@@ -1,0 +1,175 @@
+{
+  "purpose": "Hajj season 1445 AH collection from NASA POWER",
+  "source": "nasa-power",
+  "product": "merra2",
+  "season": {
+    "key": "1445",
+    "local_timezone": "Asia/Riyadh",
+    "local_start": "2024-06-14",
+    "local_end_inclusive": "2024-06-19",
+    "window_start_utc": "2024-06-13T21:00:00+00:00",
+    "window_end_utc_exclusive": "2024-06-19T21:00:00+00:00",
+    "expected_hours": 144,
+    "date_source": "https://saudigazette.com.sa/article/643395"
+  },
+  "quality_summary": {
+    "sources": [
+      "nasa-power"
+    ],
+    "models": [
+      "merra2"
+    ],
+    "records_received": 432,
+    "records_valid": 432,
+    "records_with_issues": 0,
+    "fill_values": {
+      "temperature_c": 0,
+      "relative_humidity_pct": 0
+    },
+    "missing_values": {
+      "temperature_c": 0,
+      "relative_humidity_pct": 0
+    },
+    "invalid_values": {
+      "temperature_c": 0,
+      "relative_humidity_pct": 0
+    },
+    "duplicate_keys": 0,
+    "expected_hours_per_location": 144,
+    "first_timestamp_utc": "2024-06-13T21:00:00+00:00",
+    "last_timestamp_utc": "2024-06-19T20:00:00+00:00",
+    "retrieved_at_utc": [
+      "2026-12-01T07:36:22.546481+00:00",
+      "2026-12-01T07:36:23.872263+00:00",
+      "2026-12-01T07:36:25.209696+00:00"
+    ],
+    "records_per_location": {
+      "arafat": {
+        "received": 144,
+        "valid": 144
+      },
+      "mina": {
+        "received": 144,
+        "valid": 144
+      },
+      "muzdalifah": {
+        "received": 144,
+        "valid": 144
+      }
+    }
+  },
+  "sites": {
+    "arafat": {
+      "hours_returned_by_api": 168,
+      "hours_in_season_window": 144,
+      "expected_hours": 144,
+      "complete": true,
+      "missing_hours_utc": [],
+      "grid": {
+        "requested_latitude": 21.353611,
+        "requested_longitude": 39.978889,
+        "returned_point": [
+          39.979,
+          21.354
+        ],
+        "elevation_reported_m": 592.96,
+        "grid_cell_latitude": 21.5,
+        "grid_cell_longitude": 40.0,
+        "grid_cell_inferred": true,
+        "grid_resolution": "0.5 deg latitude x 0.625 deg longitude (MERRA-2)",
+        "distance_requested_to_grid_cell_km": 16.42
+      },
+      "statistics": {
+        "valid_hours": 144,
+        "temperature_c": {
+          "min": 28.13,
+          "mean": 36.46,
+          "max": 46.8
+        },
+        "relative_humidity_pct": {
+          "min": 5.95,
+          "mean": 23.92,
+          "max": 53.28
+        }
+      }
+    },
+    "mina": {
+      "hours_returned_by_api": 168,
+      "hours_in_season_window": 144,
+      "expected_hours": 144,
+      "complete": true,
+      "missing_hours_utc": [],
+      "grid": {
+        "requested_latitude": 21.413333,
+        "requested_longitude": 39.893889,
+        "returned_point": [
+          39.894,
+          21.413
+        ],
+        "elevation_reported_m": 592.96,
+        "grid_cell_latitude": 21.5,
+        "grid_cell_longitude": 40.0,
+        "grid_cell_inferred": true,
+        "grid_resolution": "0.5 deg latitude x 0.625 deg longitude (MERRA-2)",
+        "distance_requested_to_grid_cell_km": 14.61
+      },
+      "statistics": {
+        "valid_hours": 144,
+        "temperature_c": {
+          "min": 28.13,
+          "mean": 36.46,
+          "max": 46.8
+        },
+        "relative_humidity_pct": {
+          "min": 5.95,
+          "mean": 23.92,
+          "max": 53.28
+        }
+      }
+    },
+    "muzdalifah": {
+      "hours_returned_by_api": 168,
+      "hours_in_season_window": 144,
+      "expected_hours": 144,
+      "complete": true,
+      "missing_hours_utc": [],
+      "grid": {
+        "requested_latitude": 21.367778,
+        "requested_longitude": 39.9425,
+        "returned_point": [
+          39.943,
+          21.368
+        ],
+        "elevation_reported_m": 592.96,
+        "grid_cell_latitude": 21.5,
+        "grid_cell_longitude": 40.0,
+        "grid_cell_inferred": true,
+        "grid_resolution": "0.5 deg latitude x 0.625 deg longitude (MERRA-2)",
+        "distance_requested_to_grid_cell_km": 15.86
+      },
+      "statistics": {
+        "valid_hours": 144,
+        "temperature_c": {
+          "min": 28.13,
+          "mean": 36.46,
+          "max": 46.8
+        },
+        "relative_humidity_pct": {
+          "min": 5.95,
+          "mean": 23.92,
+          "max": 53.28
+        }
+      }
+    }
+  },
+  "sites_with_identical_series": [
+    [
+      "arafat",
+      "mina",
+      "muzdalifah"
+    ]
+  ],
+  "failures": {},
+  "attribution": "The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division.",
+  "hourly_csv_local_only": "data\\raw\\nasa_power\\hajj_1445_nasa_power_hourly.csv"
+}

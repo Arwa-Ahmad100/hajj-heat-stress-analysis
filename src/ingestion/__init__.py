@@ -8,5 +8,6 @@ Status:
     open_meteo_forecast.py    TESTED (tests/test_open_meteo_forecast.py, offline); two live runs 2026-12-01
     forecast_revisions.py     TESTED (tests/test_forecast_revisions.py, offline)
     http_client.py            TESTED (tests/test_http_client.py, offline)
-    NASA POWER, GASTAT collectors: NOT STARTED
+    nasa_power.py             TESTED (tests/test_nasa_power.py, offline); live seasons 1444-1446, 2026-12-01
+    GASTAT collector: NOT STARTED
 """

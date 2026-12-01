@@ -1,6 +1,12 @@
-# Data contract: Open-Meteo historical records and forecast snapshots (DRAFT v0.3)
+# Data contract: Open-Meteo historical records and forecast snapshots (DRAFT v0.4)
 
 > **Status:** DRAFT for team review, 2026-12-01. It describes what `src/ingestion/open_meteo_historical.py` produces **today**. Database (Member 2) and Processing (Member 3) may propose changes before integration. Nothing here is a database schema yet, and no SQL has been written.
+
+## Changes from v0.3 (Task 1.5)
+
+- New historical source **NASA POWER** (section 9). Its records use the same field names as the Open-Meteo historical records, with `source = "nasa-power"`, `model = "merra2"`, and `data_type = "historical"`.
+- The elevation field is `elevation_reported_m` (the value the API reports), not `elevation_used_for_downscaling_m`.
+- The cross-source comparison output is described in section 9.
 
 ## Changes from v0.2 (Task 1.4)
 
@@ -203,3 +209,36 @@ This maps to `ingestion_runs`. A `run_id` already in the log is not applied agai
 - An unfinished last line is moved to `<file>.partial-<n>` before the next append.
 - A broken line in the middle of a file raises an error.
 - Moving to PostgreSQL keeps the same natural keys, and the load is idempotent: `docs/forecast_collection.md`, section 7.
+
+## 9. NASA POWER historical records (new in v0.4)
+
+Producer: `src/ingestion/nasa_power.py`. Details: `docs/nasa_power.md`.
+
+| Field | Type | Unit / format | Nullable | Meaning |
+|---|---|---|---|---|
+| `location_key` | str | `mina`, `muzdalifah`, `arafat` | no | Site |
+| `source` | str | `nasa-power` | no | Data source |
+| `model` | str | `merra2` | no | Product behind the values (`header.sources = ["MERRA2", "POWER"]`) |
+| `data_type` | str | `historical` | no | |
+| `timestamp_utc` | datetime (tz-aware) | UTC, from key `YYYYMMDDHH` with `time-standard=UTC` | no | Valid hour. Whether it is an instant or an hourly mean is not documented in the pages read. |
+| `temperature_c` | float | °C (`T2M`, unit `C`) | yes | `None` when the API gave the fill value |
+| `relative_humidity_pct` | float | % (`RH2M`) | yes | `None` when the API gave the fill value |
+| `is_valid`, `quality_issues` | bool, list[str] | — | no | Includes `"<field>: fill value -999.0"` |
+| `grid_cell_latitude`, `grid_cell_longitude` | float | degrees | no | **Inferred** MERRA-2 cell centre, (21.5, 40.0) for all three sites |
+| `elevation_reported_m` | float | m | yes | `geometry.coordinates[2]` (592.96 m) |
+| `retrieved_at_utc` | datetime (tz-aware) | UTC | no | Collection time |
+
+- Season CSV: `data/raw/nasa_power/hajj_<season>_nasa_power_hourly.csv`. It has the same columns as the ERA5-Land season CSV, except that `elevation_reported_m` replaces `elevation_used_for_downscaling_m`.
+- Duplicate key: `(location_key, model, timestamp_utc)`. The proposed UPSERT key is the same as for the other historical sources: `(location_id, source_id, model, timestamp_utc)`.
+- Because all three sites share one MERRA-2 cell, three rows per hour carry identical values. They are kept per site for joins, and the report flags them (`sites_with_identical_series`).
+
+**Cross-source comparison output** (`data/samples/cross_source_comparison_nasa_power_vs_era5_land.json`):
+- per season and site:
+  - record and pairing counts: `records`, `matched_hours`, `valid_pairs`, `unmatched_hours_utc`, `pairs_excluded_as_invalid`;
+  - per variable: means per source, `n`, `mean_bias`, `mae`, `rmse`, `max_abs`, `max_abs_at_utc`, and `p95_abs`;
+  - `shift_sensitivity` for `-1h`, `+0h`, and `+1h`: ERA5-Land at t paired with POWER published for t + k, each with the same statistics;
+  - `hours_abs_diff_above_reference_rmse` (temperature only, context only);
+  - `grid_cells`;
+- `flags` for each season.
+
+Values from the two sources are never combined into one series.

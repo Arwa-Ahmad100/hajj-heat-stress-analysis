@@ -1,0 +1,915 @@
+{
+  "purpose": "Cross-source comparison of modeled grid-cell products; not an accuracy assessment",
+  "difference_convention": "NASA POWER minus ERA5-Land",
+  "pairing": "main statistics: same published UTC hour (shift 0)",
+  "shift_definition": "shift k: ERA5-Land at UTC hour t paired with the POWER value published for t + k",
+  "shift_caveat": "a smaller error at some shift is not evidence that this shift is the correct time convention",
+  "sources": {
+    "nasa-power": "NASA POWER Hourly API v2.10.5, MERRA-2, 0.5 x 0.625 deg grid, T2M/RH2M, time-standard=UTC; whether hourly values are instantaneous or hour means, and how hours are labelled, is not documented by POWER",
+    "open-meteo-historical": "Open-Meteo Historical API, models=era5_land, 0.1 deg grid (native 9 km), instantaneous values, elevation-adjusted to each requested point"
+  },
+  "reference_rmse_temperature_c": {
+    "value": 3.32,
+    "meaning": "NASA POWER published hourly MERRA-2 temperature RMSE vs 2,599 NCEI ISD stations, 2001-2020; context only, not a quality limit",
+    "source": "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/"
+  },
+  "seasons": {
+    "1444": {
+      "sites": {
+        "arafat": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 36.04,
+            "mean_era5_land": 36.34,
+            "n": 144,
+            "mean_bias": -0.3,
+            "mae": 2.71,
+            "rmse": 3.0,
+            "max_abs": 6.21,
+            "max_abs_at_utc": "2023-06-26T05:00:00+00:00",
+            "p95_abs": 4.63,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -0.29,
+                "mae": 2.19,
+                "rmse": 2.44,
+                "max_abs": 5.12
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -0.3,
+                "mae": 2.71,
+                "rmse": 3.0,
+                "max_abs": 6.21
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -0.28,
+                "mae": 3.44,
+                "rmse": 3.94,
+                "max_abs": 9.02
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 56
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 20.42,
+            "mean_era5_land": 18.82,
+            "n": 144,
+            "mean_bias": 1.6,
+            "mae": 5.3,
+            "rmse": 6.78,
+            "max_abs": 24.11,
+            "max_abs_at_utc": "2023-07-01T03:00:00+00:00",
+            "p95_abs": 11.1,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": 1.55,
+                "mae": 5.65,
+                "rmse": 7.27,
+                "max_abs": 25.11
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": 1.6,
+                "mae": 5.3,
+                "rmse": 6.78,
+                "max_abs": 24.11
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": 1.59,
+                "mae": 5.34,
+                "rmse": 6.71,
+                "max_abs": 23.11
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "40.0"
+              ]
+            ]
+          }
+        },
+        "mina": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 36.04,
+            "mean_era5_land": 34.82,
+            "n": 144,
+            "mean_bias": 1.22,
+            "mae": 2.5,
+            "rmse": 3.21,
+            "max_abs": 7.76,
+            "max_abs_at_utc": "2023-06-29T05:00:00+00:00",
+            "p95_abs": 6.2,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": 1.24,
+                "mae": 1.92,
+                "rmse": 2.49,
+                "max_abs": 5.52
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": 1.22,
+                "mae": 2.5,
+                "rmse": 3.21,
+                "max_abs": 7.76
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": 1.24,
+                "mae": 3.31,
+                "rmse": 4.27,
+                "max_abs": 10.81
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 44
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 20.42,
+            "mean_era5_land": 21.99,
+            "n": 144,
+            "mean_bias": -1.57,
+            "mae": 5.03,
+            "rmse": 5.98,
+            "max_abs": 15.11,
+            "max_abs_at_utc": "2023-07-01T03:00:00+00:00",
+            "p95_abs": 10.7,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -1.64,
+                "mae": 4.85,
+                "rmse": 5.86,
+                "max_abs": 16.57
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -1.57,
+                "mae": 5.03,
+                "rmse": 5.98,
+                "max_abs": 15.11
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -1.59,
+                "mae": 5.59,
+                "rmse": 6.63,
+                "max_abs": 16.13
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "39.90001"
+              ]
+            ]
+          }
+        },
+        "muzdalifah": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 36.04,
+            "mean_era5_land": 35.07,
+            "n": 144,
+            "mean_bias": 0.97,
+            "mae": 2.47,
+            "rmse": 3.11,
+            "max_abs": 7.56,
+            "max_abs_at_utc": "2023-06-29T05:00:00+00:00",
+            "p95_abs": 5.93,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": 0.99,
+                "mae": 1.87,
+                "rmse": 2.37,
+                "max_abs": 5.26
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": 0.97,
+                "mae": 2.47,
+                "rmse": 3.11,
+                "max_abs": 7.56
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": 0.99,
+                "mae": 3.3,
+                "rmse": 4.2,
+                "max_abs": 10.56
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 41
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 20.42,
+            "mean_era5_land": 22.02,
+            "n": 144,
+            "mean_bias": -1.6,
+            "mae": 5.05,
+            "rmse": 5.99,
+            "max_abs": 15.11,
+            "max_abs_at_utc": "2023-07-01T03:00:00+00:00",
+            "p95_abs": 10.7,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -1.67,
+                "mae": 4.86,
+                "rmse": 5.88,
+                "max_abs": 16.57
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -1.6,
+                "mae": 5.05,
+                "rmse": 5.99,
+                "max_abs": 15.11
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -1.62,
+                "mae": 5.61,
+                "rmse": 6.64,
+                "max_abs": 16.13
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "39.90001"
+              ]
+            ]
+          }
+        }
+      },
+      "flags": [
+        "arafat: 56 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "mina: 44 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "muzdalifah: 41 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "NASA POWER: arafat, mina, muzdalifah share one MERRA-2 grid cell; POWER gives ONE series for them, not independent values per site",
+        "ERA5-Land: mina, muzdalifah share one grid cell; their values differ only by Open-Meteo's elevation adjustment"
+      ]
+    },
+    "1445": {
+      "sites": {
+        "arafat": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 36.46,
+            "mean_era5_land": 36.7,
+            "n": 144,
+            "mean_bias": -0.24,
+            "mae": 3.04,
+            "rmse": 3.5,
+            "max_abs": 7.92,
+            "max_abs_at_utc": "2024-06-18T05:00:00+00:00",
+            "p95_abs": 5.99,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -0.23,
+                "mae": 2.61,
+                "rmse": 3.04,
+                "max_abs": 5.79
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -0.24,
+                "mae": 3.04,
+                "rmse": 3.5,
+                "max_abs": 7.92
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -0.23,
+                "mae": 3.65,
+                "rmse": 4.21,
+                "max_abs": 10.69
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 55
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 23.92,
+            "mean_era5_land": 30.17,
+            "n": 144,
+            "mean_bias": -6.25,
+            "mae": 10.75,
+            "rmse": 13.59,
+            "max_abs": 36.97,
+            "max_abs_at_utc": "2024-06-19T05:00:00+00:00",
+            "p95_abs": 29.37,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -6.21,
+                "mae": 10.71,
+                "rmse": 13.58,
+                "max_abs": 38.65
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -6.25,
+                "mae": 10.75,
+                "rmse": 13.59,
+                "max_abs": 36.97
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -6.25,
+                "mae": 11.11,
+                "rmse": 14.04,
+                "max_abs": 37.39
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "40.0"
+              ]
+            ]
+          }
+        },
+        "mina": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 36.46,
+            "mean_era5_land": 35.37,
+            "n": 144,
+            "mean_bias": 1.09,
+            "mae": 2.95,
+            "rmse": 3.64,
+            "max_abs": 9.42,
+            "max_abs_at_utc": "2024-06-18T05:00:00+00:00",
+            "p95_abs": 7.47,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": 1.1,
+                "mae": 2.49,
+                "rmse": 3.09,
+                "max_abs": 6.81
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": 1.09,
+                "mae": 2.95,
+                "rmse": 3.64,
+                "max_abs": 9.42
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": 1.11,
+                "mae": 3.56,
+                "rmse": 4.43,
+                "max_abs": 12.19
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 56
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 23.92,
+            "mean_era5_land": 32.57,
+            "n": 144,
+            "mean_bias": -8.65,
+            "mae": 11.87,
+            "rmse": 15.73,
+            "max_abs": 47.83,
+            "max_abs_at_utc": "2024-06-19T03:00:00+00:00",
+            "p95_abs": 33.22,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -8.62,
+                "mae": 11.54,
+                "rmse": 15.42,
+                "max_abs": 47.65
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -8.65,
+                "mae": 11.87,
+                "rmse": 15.73,
+                "max_abs": 47.83
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -8.67,
+                "mae": 12.46,
+                "rmse": 16.41,
+                "max_abs": 50.65
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "39.90001"
+              ]
+            ]
+          }
+        },
+        "muzdalifah": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 36.46,
+            "mean_era5_land": 35.62,
+            "n": 144,
+            "mean_bias": 0.84,
+            "mae": 2.95,
+            "rmse": 3.57,
+            "max_abs": 9.12,
+            "max_abs_at_utc": "2024-06-18T05:00:00+00:00",
+            "p95_abs": 7.27,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": 0.85,
+                "mae": 2.46,
+                "rmse": 3.02,
+                "max_abs": 6.61
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": 0.84,
+                "mae": 2.95,
+                "rmse": 3.57,
+                "max_abs": 9.12
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": 0.85,
+                "mae": 3.58,
+                "rmse": 4.38,
+                "max_abs": 11.89
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 58
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 23.92,
+            "mean_era5_land": 32.64,
+            "n": 144,
+            "mean_bias": -8.72,
+            "mae": 11.91,
+            "rmse": 15.77,
+            "max_abs": 47.83,
+            "max_abs_at_utc": "2024-06-19T03:00:00+00:00",
+            "p95_abs": 33.22,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -8.69,
+                "mae": 11.58,
+                "rmse": 15.46,
+                "max_abs": 47.65
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -8.72,
+                "mae": 11.91,
+                "rmse": 15.77,
+                "max_abs": 47.83
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -8.74,
+                "mae": 12.48,
+                "rmse": 16.45,
+                "max_abs": 50.65
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "39.90001"
+              ]
+            ]
+          }
+        }
+      },
+      "flags": [
+        "arafat: 55 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "mina: 56 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "muzdalifah: 58 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "NASA POWER: arafat, mina, muzdalifah share one MERRA-2 grid cell; POWER gives ONE series for them, not independent values per site",
+        "ERA5-Land: mina, muzdalifah share one grid cell; their values differ only by Open-Meteo's elevation adjustment"
+      ]
+    },
+    "1446": {
+      "sites": {
+        "arafat": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 34.77,
+            "mean_era5_land": 35.96,
+            "n": 144,
+            "mean_bias": -1.18,
+            "mae": 3.2,
+            "rmse": 3.51,
+            "max_abs": 5.9,
+            "max_abs_at_utc": "2025-06-08T20:00:00+00:00",
+            "p95_abs": 5.19,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -1.2,
+                "mae": 2.46,
+                "rmse": 2.85,
+                "max_abs": 5.5
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -1.18,
+                "mae": 3.2,
+                "rmse": 3.51,
+                "max_abs": 5.9
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -1.14,
+                "mae": 4.09,
+                "rmse": 4.45,
+                "max_abs": 8.93
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 73
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 16.54,
+            "mean_era5_land": 18.53,
+            "n": 144,
+            "mean_bias": -1.99,
+            "mae": 2.81,
+            "rmse": 3.71,
+            "max_abs": 10.57,
+            "max_abs_at_utc": "2025-06-04T11:00:00+00:00",
+            "p95_abs": 7.38,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -1.86,
+                "mae": 3.18,
+                "rmse": 4.13,
+                "max_abs": 12.57
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -1.99,
+                "mae": 2.81,
+                "rmse": 3.71,
+                "max_abs": 10.57
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -2.08,
+                "mae": 3.26,
+                "rmse": 4.32,
+                "max_abs": 12.93
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "40.0"
+              ]
+            ]
+          }
+        },
+        "mina": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 34.77,
+            "mean_era5_land": 34.11,
+            "n": 144,
+            "mean_bias": 0.67,
+            "mae": 2.69,
+            "rmse": 3.24,
+            "max_abs": 8.1,
+            "max_abs_at_utc": "2025-06-04T05:00:00+00:00",
+            "p95_abs": 6.08,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": 0.66,
+                "mae": 1.9,
+                "rmse": 2.25,
+                "max_abs": 5.18
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": 0.67,
+                "mae": 2.69,
+                "rmse": 3.24,
+                "max_abs": 8.1
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": 0.71,
+                "mae": 3.71,
+                "rmse": 4.46,
+                "max_abs": 11.33
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 46
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 16.54,
+            "mean_era5_land": 22.5,
+            "n": 144,
+            "mean_bias": -5.96,
+            "mae": 6.07,
+            "rmse": 8.16,
+            "max_abs": 24.96,
+            "max_abs_at_utc": "2025-06-04T04:00:00+00:00",
+            "p95_abs": 15.81,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -5.82,
+                "mae": 6.01,
+                "rmse": 7.43,
+                "max_abs": 17.51
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -5.96,
+                "mae": 6.07,
+                "rmse": 8.16,
+                "max_abs": 24.96
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -6.07,
+                "mae": 6.54,
+                "rmse": 9.36,
+                "max_abs": 30.93
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "39.90001"
+              ]
+            ]
+          }
+        },
+        "muzdalifah": {
+          "records": {
+            "nasa-power": 144,
+            "open-meteo-historical": 144
+          },
+          "matched_hours": 144,
+          "valid_pairs": 144,
+          "unmatched_hours_utc": {
+            "only_nasa-power": [],
+            "only_open-meteo-historical": []
+          },
+          "pairs_excluded_as_invalid": 0,
+          "temperature_c": {
+            "mean_nasa_power": 34.77,
+            "mean_era5_land": 34.36,
+            "n": 144,
+            "mean_bias": 0.41,
+            "mae": 2.7,
+            "rmse": 3.19,
+            "max_abs": 7.9,
+            "max_abs_at_utc": "2025-06-04T05:00:00+00:00",
+            "p95_abs": 5.79,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": 0.4,
+                "mae": 1.86,
+                "rmse": 2.19,
+                "max_abs": 4.88
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": 0.41,
+                "mae": 2.7,
+                "rmse": 3.19,
+                "max_abs": 7.9
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": 0.45,
+                "mae": 3.73,
+                "rmse": 4.42,
+                "max_abs": 11.13
+              }
+            },
+            "hours_abs_diff_above_reference_rmse": 44
+          },
+          "relative_humidity_pct": {
+            "mean_nasa_power": 16.54,
+            "mean_era5_land": 22.55,
+            "n": 144,
+            "mean_bias": -6.01,
+            "mae": 6.11,
+            "rmse": 8.18,
+            "max_abs": 24.96,
+            "max_abs_at_utc": "2025-06-04T04:00:00+00:00",
+            "p95_abs": 15.81,
+            "shift_sensitivity": {
+              "-1h": {
+                "n": 143,
+                "mean_bias": -5.87,
+                "mae": 6.05,
+                "rmse": 7.46,
+                "max_abs": 17.51
+              },
+              "+0h": {
+                "n": 144,
+                "mean_bias": -6.01,
+                "mae": 6.11,
+                "rmse": 8.18,
+                "max_abs": 24.96
+              },
+              "+1h": {
+                "n": 143,
+                "mean_bias": -6.12,
+                "mae": 6.56,
+                "rmse": 9.37,
+                "max_abs": 30.93
+              }
+            }
+          },
+          "grid_cells": {
+            "nasa-power": [
+              [
+                "21.5",
+                "40.0"
+              ]
+            ],
+            "open-meteo-historical": [
+              [
+                "21.400002",
+                "39.90001"
+              ]
+            ]
+          }
+        }
+      },
+      "flags": [
+        "arafat: 73 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "mina: 46 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "muzdalifah: 44 of 144 hours with |dT| above 3.32 C (context only: NASA POWER's published hourly RMSE vs stations, not a record-level limit)",
+        "NASA POWER: arafat, mina, muzdalifah share one MERRA-2 grid cell; POWER gives ONE series for them, not independent values per site",
+        "ERA5-Land: mina, muzdalifah share one grid cell; their values differ only by Open-Meteo's elevation adjustment"
+      ]
+    }
+  }
+}

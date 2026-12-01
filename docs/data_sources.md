@@ -14,7 +14,7 @@ A source becomes operational only after a real response has been saved in `data/
 | B | Open-Meteo Forecast API | Hourly updates (main recurring source) | https://open-meteo.com/en/docs | `data/samples/open_meteo_forecast_ecmwf_ifs_*_sample.json` (2026-12-01) | VERIFIED AGAINST SOURCE for `temperature_2m` and `relative_humidity_2m` with `models=ecmwf_ifs`, 3 sites, 72 hours; see `docs/forecast_collection.md` |
 | B2 | Open-Meteo Single Runs API | Forecast issue (model run) time, if needed | https://open-meteo.com/en/docs/single-runs-api | none | NOT STARTED |
 | B3 | Open-Meteo Previous Runs API | Lead-time comparison only (not issue time) | https://open-meteo.com/en/docs/previous-runs-api | none | NOT STARTED |
-| C | NASA POWER hourly API | Comparison of T2M and RH2M | https://power.larc.nasa.gov/docs/services/api/temporal/hourly/ | none | NOT STARTED |
+| C | NASA POWER hourly API | Comparison of T2M and RH2M | https://power.larc.nasa.gov/docs/services/api/temporal/hourly/ | `data/samples/nasa_power_mina_20250603_20250609_utc_sample.json` (2026-12-01) | VERIFIED AGAINST SOURCE for `T2M` and `RH2M` with `time-standard=UTC`, 3 sites, Hajj seasons 1444–1446; see `docs/nasa_power.md` |
 | D | GASTAT Hajj statistics | Seasonal official totals | https://www.stats.gov.sa/ | no file downloaded | NOT STARTED |
 | E | Saudi Open Data Portal | Optional, only if an endpoint works | https://open.data.gov.sa/ | not tested | NOT STARTED |
 
@@ -127,7 +127,12 @@ The three sites map to three different grid cells. Muzdalifah's cell centre is 5
 
 - Open-Meteo Historical: `temperature_2m` (°C) and `relative_humidity_2m` (%) were confirmed in live responses and in the documentation on 2026-12-01. `apparent_temperature` and `wind_speed_10m` were not requested.
 - Open-Meteo Forecast: `temperature_2m` (°C) and `relative_humidity_2m` (%) were confirmed live on 2026-12-01 (`ecmwf_ifs`, `ecmwf_ifs025`, `best_match`). The response has no model-run field. The collector uses `forecast_hours=72` (72 hours from the current UTC hour). Errors observed: `forecast_days=17` and `forecast_hours=385` give HTTP 400 (allowed ranges 0-16 and 0-384), and an unknown model gives HTTP 400. `forecast_hours=0` returns HTTP 200 with no hours.
-- NASA POWER: `T2M`, `RH2M`. Still to confirm: units, timestamp convention, spatial resolution, and request limits.
+- NASA POWER: `T2M` (`C`) and `RH2M` (`%`) were confirmed live on 2026-12-01.
+  - The API defaults to **LST**; we always request `time-standard=UTC`.
+  - Fill value `-999.0`.
+  - Grid: MERRA-2 0.5° × 0.625°. All three sites fall in one cell, so their values are identical, and the reported elevation is 592.96 m.
+  - No numeric rate limit is published.
+  - Whether an hourly value is an instant or a mean is not stated in the docs read (see `docs/nasa_power.md`, section 6.3).
 - GASTAT: column names are unknown until a real file is downloaded.
 
 ## Limits, licence, and fair use

@@ -12,6 +12,7 @@ The historical collector (open_meteo_historical.py) keeps its own equivalent fet
 that Task 1.1-1.3 code is not changed; it can move to this helper later.
 """
 
+import json
 import logging
 import time
 from typing import Any, Callable, Dict, Optional
@@ -39,8 +40,13 @@ def fetch_json(
     max_attempts: int = 3,
     backoff_seconds: float = 2.0,
     sleep: Callable[[float], None] = time.sleep,
+    object_pairs_hook: Optional[Callable[[Any], Any]] = None,
 ) -> Dict[str, Any]:
-    """GET url with params. Returns {"url": final_url, "status_code": 200, "body": decoded JSON}."""
+    """GET url with params. Returns {"url": final_url, "status_code": 200, "body": decoded JSON}.
+
+    object_pairs_hook (optional) is passed to json.loads, for example to detect duplicate keys
+    that a normal dict would silently merge.
+    """
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least 1")
     own_session = session is None
@@ -57,7 +63,10 @@ def fetch_json(
             else:
                 if response.status_code == 200:
                     try:
-                        body = response.json()
+                        if object_pairs_hook is None:
+                            body = response.json()
+                        else:
+                            body = json.loads(response.text, object_pairs_hook=object_pairs_hook)
                     except ValueError as exc:
                         raise ApiRequestError(f"response is not valid JSON: {exc}", 200) from exc
                     return {"url": response.url, "status_code": 200, "body": body}
