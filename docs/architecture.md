@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status:** Design only. Components marked below are not implemented yet.
+> **Status:** The ingestion layer is implemented and tested (Phase 1). Storage, processing beyond the THI formula and the cross-source comparison, automation, and serving are not implemented yet. History: `docs/progress_log.md`.
 
 ## Data flow (planned)
 
@@ -36,5 +36,5 @@ GASTAT files (manual)   ───┘        ▼
 
 ## Open decisions
 
-- Forecast storage: separate `forecast_readings` table (option A) versus a single table with `data_type`. Decision pending the API probe described in `docs/forecast_issue_time.md`.
+- Forecast storage: the probe is done. Snapshots are tracked as revisions with `model_run_time_utc` = null (option A2, `docs/forecast_collection.md`). The table layout (separate `forecast_readings` table or a shared table with `data_type`) is Member 2's decision; keys are proposed in `docs/data_contract.md`.
 - Table count: see `docs/er_diagram.md` for the current count.

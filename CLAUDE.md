@@ -56,7 +56,7 @@ Placeholder files must say `NOT STARTED` at the top. Do not create files that lo
 - Repository: `https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis`
 - Local folder: `C:\dataProject\hajj-heat-stress-analysis`
 - `main` must stay stable. Work on feature branches.
-- Current working branch: `setup/project-structure`.
+- Current working branch: `feature/open-meteo-historical` (Phase 1, based on `setup/project-structure`; Phase 0 is in PR #1).
 - Before any file change: run `git status` and `git branch`. Report uncommitted or untracked files.
 - Never overwrite a file without reading it first. Keep the user's existing content.
 - Never delete files without inspecting them and getting approval.

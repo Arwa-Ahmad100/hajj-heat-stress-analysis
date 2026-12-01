@@ -1,63 +1,159 @@
-# hajj-heat-stress-analysis
+# Heat Stress Analysis at Hajj Sites: Mina, Muzdalifah, and Arafat
 
-Data Engineering project to analyze heat stress at Mina, Muzdalifah, and Arafat during Hajj.
+**تحليل الإجهاد الحراري في المشاعر المقدسة: منى ومزدلفة وعرفات**
 
-> **Status:** Phase 0 (repository structure). Data collection, database, processing, and dashboard are not implemented yet. See `docs/requirements_traceability.md` for the status of each requirement.
+Data Engineering course project, Umm Al-Qura University. Team of 4 students.
 
-## Purpose
+> مشروع هندسة بيانات يجمع بيانات الطقس للمشاعر الثلاثة من مصادر مفتوحة موثقة، ويتحقق من جودتها، ويقارن بين المصادر، تمهيدًا لحساب مؤشر THI وعرضه في لوحة تفاعلية. القيم المستخدمة هي قيم نماذج طقس لخلايا شبكية، وليست قياسات محطات رصد في الموقع.
 
-The system collects historical and updated weather data and official Hajj statistics, stores them in PostgreSQL, calculates an hourly Temperature-Humidity Index (THI), and presents the results in a Streamlit dashboard. It supports environmental analysis and heat safety planning.
+## 1. Problem and goal
 
-It is **not** a medical diagnosis system, a crowd-counting system, or an operational crowd-control system.
+Pilgrims at Mina, Muzdalifah, and Arafat are exposed to high heat during Hajj. The project builds an end-to-end data pipeline that:
+- collects historical and forecast weather data;
+- validates it and keeps its provenance;
+- stores it in PostgreSQL;
+- calculates an hourly Temperature-Humidity Index (THI);
+- shows comparisons in a Streamlit dashboard.
 
-## Repository layout
+It supports environmental analysis and heat-safety planning. It is **not** a medical diagnosis system, a crowd-counting system, or an operational crowd-control system.
+
+**Scope:** Mina, Muzdalifah, and Arafat only. Historical data, forecast data, and official Hajj statistics are kept separate. See `CLAUDE.md` section 1.
+
+## 2. Status (2026-12-01)
+
+| Part | Status | Evidence |
+|---|---|---|
+| Phase 0: repository structure, THI formula | TESTED | `src/processing/calculate_thi.py`, `tests/test_thi.py`, PR #1 |
+| Site coordinates | VERIFIED AGAINST SOURCE | `src/ingestion/locations.py`, `docs/data_sources.md` |
+| Hajj season dates 1444–1446 AH | VERIFIED AGAINST SOURCE | `src/ingestion/hajj_seasons.py`, `docs/model_selection.md` |
+| Open-Meteo historical collector (ERA5-Land) | TESTED, live data collected | `docs/hajj_season_collection.md` |
+| Open-Meteo forecast collector and change tracking | TESTED, live data collected | `docs/forecast_collection.md` |
+| NASA POWER collector | TESTED, live data collected | `docs/nasa_power.md` |
+| NASA POWER vs ERA5-Land comparison | TESTED, run on real data | `docs/nasa_power.md` |
+| GASTAT Hajj statistics | NOT STARTED | — |
+| PostgreSQL schema and UPSERT | NOT STARTED | `docs/data_contract.md` has the proposed fields and keys |
+| Cleaning and validation layer, THI on real data | NOT STARTED | — |
+| Scheduler and Docker | NOT STARTED | — |
+| Streamlit dashboard | NOT STARTED | — |
+
+Full requirement mapping: `docs/requirements_traceability.md`. Phase-by-phase history with commits: `docs/progress_log.md`.
+
+## 3. Pipeline
+
+```
+Open-Meteo Historical (ERA5-Land) ─┐
+Open-Meteo Forecast (ECMWF IFS)  ──┼─► src/ingestion/ ─► data/raw/ (local) + data/samples/ (small, committed)
+NASA POWER Hourly (MERRA-2)     ───┤         │  validation, UTC, provenance, quality reports
+GASTAT (planned)                ───┘         ▼
+                                   src/processing/ ─► cross-source comparison (done), cleaning + THI (planned)
+                                             ▼
+                                   PostgreSQL (planned) ─► Streamlit dashboard (planned)
+```
+
+Details: `docs/architecture.md`.
+
+## 4. Data sources
+
+| Source | Use | Model / product | Grid | Status |
+|---|---|---|---|---|
+| Open-Meteo Historical API | Hajj seasons 1444–1446 (main historical source) | ERA5-Land | 0.1° (native 9 km) | collected |
+| Open-Meteo Forecast API | Recurring forecast collection | ECMWF IFS HRES | 9 km | collected (live runs) |
+| NASA POWER Hourly API | Comparison source | MERRA-2 | 0.5° × 0.625° | collected |
+| GASTAT | Seasonal pilgrim totals | — | — | not started |
+
+Licences and attribution:
+- Open-Meteo data: CC BY 4.0.
+- NASA POWER: the required reference text is in `docs/nasa_power.md`, section 8.
+- OpenStreetMap / Nominatim (used only to check coordinates): ODbL.
+
+Details: `docs/data_sources.md`.
+
+## 5. Setup
+
+Requirements: Python 3.10 or newer (tested with 3.11.9 on Windows). Internet access is needed only for installation and for the collectors.
+
+```powershell
+git clone https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis.git
+cd hajj-heat-stress-analysis
+git switch feature/open-meteo-historical
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+`.env` is not needed for the current code. It will be needed for PostgreSQL later; copy it from `.env.example` and never commit it.
+
+## 6. Run
+
+Run every command from the repository root.
+
+**Tests** (offline: no internet, and every HTTP call is mocked):
+```powershell
+.venv\Scripts\python.exe -m pytest
+```
+
+**Collectors** (need internet). Raw responses go to `data/raw/`, which Git ignores:
+
+| Step | Command |
+|---|---|
+| 1. ERA5-Land, one Hajj season (repeat with `1444` and `1445`) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --season 1446 --model era5_land --report-dir data/samples` |
+| 2. Season summary and Day of Arafah sample (needs step 1 for all three seasons) | `.venv\Scripts\python.exe -m scripts.summarize_hajj_seasons` |
+| 3. Forecast, next 72 hours (revision store in `data/state/`) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_forecast --site all` |
+| 4. NASA POWER, one Hajj season (repeat with `1444` and `1445`) | `.venv\Scripts\python.exe -m src.ingestion.nasa_power --site all --season 1446 --report-dir data/samples` |
+| 5. NASA POWER vs ERA5-Land (needs steps 1 and 4 for all three seasons) | `.venv\Scripts\python.exe -m src.processing.cross_source_comparison` |
+
+- Steps 2 and 5 work offline once steps 1 and 4 have created the CSV files in `data/raw/`. Steps 1, 2, 4, and 5 overwrite the committed reports in `data/samples/`. To keep those files unchanged, add `--out <folder> --report-dir <folder>` to steps 1 and 4.
+- Verified on 2026-12-01: re-collecting season 1446 from both APIs gave values identical to the committed results, and steps 2 and 5 reproduced the committed files exactly.
+
+## 7. Important limitations
+
+- **Modeled grid-cell values, not station measurements.**
+  - With ERA5-Land, Mina and Muzdalifah share one grid cell.
+  - With NASA POWER, all three sites share one grid cell, so they have identical values.
+- **Temporal conventions differ.** ERA5-Land values are instantaneous. NASA POWER does not document whether its hourly values are instants or hourly means. No timestamps have been shifted.
+- **The forecast model run time is unknown.** The Forecast API does not report it, so `model_run_time_utc` is null and is never filled from the collection time.
+- **Sources disagree.** Season means differ by up to ~1.2 °C, and hourly differences reach 9 °C. Without an independent station, no source is called more accurate.
+- **No heat-risk categories.** None are used until a scientific source is cited (`docs/thi_method.md`).
+
+## 8. Documentation
+
+| File | Content |
+|---|---|
+| `CLAUDE.md` | Project brief, working rules, verified commands |
+| `docs/progress_log.md` | What was done in each phase, with commits, tests, and limits |
+| `docs/architecture.md` | Pipeline and status of each layer |
+| `docs/data_sources.md` | Sources, coordinates, fields, units, limits, licences |
+| `docs/data_contract.md` | Record formats, keys, and proposed UPSERT keys for the database |
+| `docs/model_selection.md` | Historical model comparison and Hajj date sources |
+| `docs/hajj_season_collection.md` | ERA5-Land collection for 1444–1446 |
+| `docs/forecast_collection.md` | Forecast collector, the time fields, change tracking |
+| `docs/nasa_power.md` | NASA POWER collection and comparison with ERA5-Land |
+| `docs/data_quality.md` | Data quality rules and their status |
+| `docs/thi_method.md` | THI formula, sources, limits |
+| `docs/forecast_issue_time.md` | Research on forecast run time |
+| `docs/er_diagram.md` | Planned tables (not implemented) |
+| `docs/requirements_traceability.md` | Course requirements mapped to evidence |
+| `docs/team_contributions.md` | Recorded contributions and reviews |
+| `docs/demo_steps.md` | Demo plan (not started) |
+| `data/samples/README.md` | What each sample file is, its source, and its collection date |
+
+## 9. Repository layout
 
 | Path | Purpose |
 |---|---|
-| `src/ingestion/` | API collectors (Open-Meteo, NASA POWER, GASTAT) |
-| `src/processing/` | Cleaning, validation, THI calculation, scheduler |
-| `src/database/` | Database connection and loading (UPSERT) |
-| `sql/` | Schema, UPSERT, and analysis SQL |
-| `dashboard/` | Streamlit application |
-| `tests/` | Automated tests |
-| `docs/` | Architecture, data sources, THI method, quality rules, traceability |
-| `data/samples/` | Small, labeled sample files (committed) |
-| `data/raw/` | Full API responses (not committed) |
-| `CLAUDE.md` | Project brief and working rules |
+| `src/ingestion/` | Collectors, site points, Hajj seasons, HTTP helper |
+| `src/processing/` | THI formula, cross-source comparison |
+| `src/database/`, `sql/` | PostgreSQL (planned) |
+| `dashboard/` | Streamlit (planned) |
+| `scripts/` | Reproducible analysis scripts (model comparison, season summary) |
+| `tests/` | Offline automated tests |
+| `data/samples/` | Small real samples and quality reports (committed) |
+| `data/raw/`, `data/state/` | Local raw responses and forecast revision store (not committed) |
 
-## Setup (Phase 0)
+## 10. Branching and review
 
-Requires Python 3.10 or newer.
-
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-Run the tests:
-
-```powershell
-python -m pytest
-```
-
-Docker, PostgreSQL, and the dashboard commands will be added when those phases are implemented.
-
-## Configuration
-
-Copy `.env.example` to `.env` and fill in local values. Never commit `.env`.
-
-## Data sources
-
-See `docs/data_sources.md`. A source is considered operational only after a real response has been checked.
-
-## Branching
-
-- `main` is stable.
-- Repository setup and structure work happens on `setup/<topic>` branches (for example `setup/project-structure`).
-- Feature work happens on `feature/<topic>` branches.
-- Every branch is merged into `main` through a Pull Request after review by another team member.
-
-
-
+- `main` is stable. Setup work goes on `setup/<topic>` branches, and feature work on `feature/<topic>` branches.
+- Every branch is merged through a Pull Request after review by another team member.
+- Current branches:
+  - `setup/project-structure`: Phase 0, PR #1 into `main`.
+  - `feature/open-meteo-historical`: Phase 1. It is based on Phase 0, and its PR targets `setup/project-structure`.
+- PR #1 must be merged first.
