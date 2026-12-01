@@ -78,12 +78,19 @@ Source: https://open-meteo.com/en/docs/historical-weather-api
 
 - **Endpoint:** `https://archive-api.open-meteo.com/v1/archive`
 - **Accepted parameters:** `models=` and `cell_selection=` are accepted by `/v1/archive` (HTTP 200 for `best_match`, `era5`, `era5_land`, `ecmwf_ifs`).
-- **Grid cells:** with the default selection, Mina's request returned the same grid cell and the same 12:00 value as `models=ecmwf_ifs` (21.405973, 39.857143; 40.0 °C for the test point). `era5` returned a different cell (21.5, 40.0) and a different value (41.6 °C). This **suggests** that best_match used the 9 km IFS grid for this period, but the documentation does not confirm it. It was checked for one hour only.
+- **Grid cells:** with the default selection, Mina's request returned the same grid cell and the same 12:00 value as `models=ecmwf_ifs` (21.405973, 39.857143; 40.0 °C for the test point). `era5` returned a different cell (21.5, 40.0) and a different value (41.6 °C). This first check suggested that best_match used IFS. **Task 1.2 confirmed it for 2023–2025** (identical in every hour, at all 3 sites and in all 3 seasons). Before 2017, best_match returns ERA5-Land values but still reports the IFS grid cell. See `docs/model_selection.md`, section 3.5.
 - **Explicit defaults:** the collector sends `models=best_match` and `cell_selection=land` explicitly. The Mina response with these explicit parameters is identical to the earlier response without them.
 
 ### Grid-cell values are not station measurements
 
-The API returns a **modeled value for a grid cell** (about 9 km for IFS, and coarser for ERA5), adjusted to the elevation of the requested point. It is not a thermometer reading at Mina, Muzdalifah, or Arafat. It cannot show differences within a site (for example between tents and roads), and it does not include local effects such as crowding, asphalt, or shade. All reports must call these values "modeled grid-cell values".
+The API returns a **modeled value for a grid cell**, adjusted to the elevation of the requested point. It is not a thermometer reading at Mina, Muzdalifah, or Arafat. It cannot show differences within a site (for example between tents and roads), and it does not include local effects such as crowding, asphalt, or shade. All reports must call these values "modeled grid-cell values".
+
+The cell size depends on the model, so not all Open-Meteo data is 9 km:
+- ECMWF IFS: 9 km.
+- ERA5-Land: 0.1° grid (native 9 km), about 11 × 10 km at this latitude.
+- ERA5: 0.25° grid (native 31 km), about 28 × 26 km.
+
+With `best_match`, the size depends on which model is used for the period. See `docs/model_selection.md`.
 
 ### Technical smoke test (not a Hajj-season analysis)
 

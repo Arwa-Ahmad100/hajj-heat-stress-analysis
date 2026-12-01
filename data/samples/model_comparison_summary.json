@@ -1,0 +1,2165 @@
+{
+ "purpose": "Task 1.2 model comparison experiment; not a heat stress finding",
+ "retrieved_at_utc": "2026-12-01T06:47:09.240465+00:00",
+ "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+ "common_params": {
+  "hourly": "temperature_2m,relative_humidity_2m",
+  "timezone": "GMT",
+  "cell_selection": "land"
+ },
+ "models": [
+  "best_match",
+  "ecmwf_ifs",
+  "era5",
+  "era5_land",
+  "era5_seamless"
+ ],
+ "seasons": {
+  "1444 AH (2023)": [
+   "2023-06-26",
+   "2023-07-01"
+  ],
+  "1445 AH (2024)": [
+   "2024-06-14",
+   "2024-06-19"
+  ],
+  "1446 AH (2025)": [
+   "2025-06-04",
+   "2025-06-09"
+  ]
+ },
+ "rows": [
+  {
+   "season": "1444 AH (2023)",
+   "site": "mina",
+   "model": "best_match",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.405973,
+    39.857143
+   ],
+   "distance_km": 3.89,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 29.5,
+    "mean": 35.55,
+    "max": 44.1
+   },
+   "relative_humidity_pct": {
+    "min": 8,
+    "mean": 18.97,
+    "max": 37
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "mina",
+   "model": "ecmwf_ifs",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.405973,
+    39.857143
+   ],
+   "distance_km": 3.89,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 29.5,
+    "mean": 35.55,
+    "max": 44.1
+   },
+   "relative_humidity_pct": {
+    "min": 8,
+    "mean": 18.97,
+    "max": 37
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "mina",
+   "model": "era5",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.5,
+    40.0
+   ],
+   "distance_km": 14.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 30.4,
+    "mean": 37.36,
+    "max": 45.8
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 17.92,
+    "max": 28
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.86,
+     "max_abs_diff": 5.1,
+     "identical_share": 0.028
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 3.29,
+     "max_abs_diff": 12,
+     "identical_share": 0.097
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "mina",
+   "model": "era5_land",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 1.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 28.4,
+    "mean": 34.81,
+    "max": 44.0
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 22.1,
+    "max": 38
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.02,
+     "max_abs_diff": 4.4,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 3.78,
+     "max_abs_diff": 15,
+     "identical_share": 0.076
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "mina",
+   "model": "era5_seamless",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 1.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 28.4,
+    "mean": 34.81,
+    "max": 44.0
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 22.1,
+    "max": 38
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.02,
+     "max_abs_diff": 4.4,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 3.78,
+     "max_abs_diff": 15,
+     "identical_share": 0.076
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "muzdalifah",
+   "model": "best_match",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    39.908257
+   ],
+   "distance_km": 5.03,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 30.0,
+    "mean": 36.42,
+    "max": 45.6
+   },
+   "relative_humidity_pct": {
+    "min": 7,
+    "mean": 18.08,
+    "max": 37
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "muzdalifah",
+   "model": "ecmwf_ifs",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    39.908257
+   ],
+   "distance_km": 5.03,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 30.0,
+    "mean": 36.42,
+    "max": 45.6
+   },
+   "relative_humidity_pct": {
+    "min": 7,
+    "mean": 18.08,
+    "max": 37
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "muzdalifah",
+   "model": "era5",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.25,
+    40.0
+   ],
+   "distance_km": 14.39,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 32.0,
+    "mean": 37.75,
+    "max": 45.7
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 17.63,
+    "max": 27
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.56,
+     "max_abs_diff": 4.7,
+     "identical_share": 0.021
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 3.72,
+     "max_abs_diff": 14,
+     "identical_share": 0.111
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "muzdalifah",
+   "model": "era5_land",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 5.67,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 28.7,
+    "mean": 35.06,
+    "max": 44.2
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 22.14,
+    "max": 38
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.42,
+     "max_abs_diff": 4.8,
+     "identical_share": 0.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 4.39,
+     "max_abs_diff": 16,
+     "identical_share": 0.049
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "muzdalifah",
+   "model": "era5_seamless",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 5.67,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 28.7,
+    "mean": 35.06,
+    "max": 44.2
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 22.14,
+    "max": 38
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.42,
+     "max_abs_diff": 4.8,
+     "identical_share": 0.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 4.39,
+     "max_abs_diff": 16,
+     "identical_share": 0.049
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "arafat",
+   "model": "best_match",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    40.0
+   ],
+   "distance_km": 2.96,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 30.0,
+    "mean": 36.77,
+    "max": 46.7
+   },
+   "relative_humidity_pct": {
+    "min": 6,
+    "mean": 16.63,
+    "max": 35
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "arafat",
+   "model": "ecmwf_ifs",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    40.0
+   ],
+   "distance_km": 2.96,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 30.0,
+    "mean": 36.77,
+    "max": 46.7
+   },
+   "relative_humidity_pct": {
+    "min": 6,
+    "mean": 16.63,
+    "max": 35
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "arafat",
+   "model": "era5",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.25,
+    40.0
+   ],
+   "distance_km": 11.73,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 32.0,
+    "mean": 37.8,
+    "max": 45.7
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 17.64,
+    "max": 27
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.64,
+     "max_abs_diff": 4.8,
+     "identical_share": 0.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 4.12,
+     "max_abs_diff": 13,
+     "identical_share": 0.035
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "arafat",
+   "model": "era5_land",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    40.0
+   ],
+   "distance_km": 5.6,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 30.7,
+    "mean": 36.37,
+    "max": 45.2
+   },
+   "relative_humidity_pct": {
+    "min": 8,
+    "mean": 18.9,
+    "max": 33
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.25,
+     "max_abs_diff": 4.2,
+     "identical_share": 0.014
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 3.27,
+     "max_abs_diff": 9,
+     "identical_share": 0.069
+    }
+   }
+  },
+  {
+   "season": "1444 AH (2023)",
+   "site": "arafat",
+   "model": "era5_seamless",
+   "start": "2023-06-26",
+   "end": "2023-07-01",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    40.0
+   ],
+   "distance_km": 5.6,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 30.7,
+    "mean": 36.37,
+    "max": 45.2
+   },
+   "relative_humidity_pct": {
+    "min": 8,
+    "mean": 18.9,
+    "max": 33
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.25,
+     "max_abs_diff": 4.2,
+     "identical_share": 0.014
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 3.27,
+     "max_abs_diff": 9,
+     "identical_share": 0.069
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "mina",
+   "model": "best_match",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.405973,
+    39.857143
+   ],
+   "distance_km": 3.89,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 28.9,
+    "mean": 35.66,
+    "max": 44.0
+   },
+   "relative_humidity_pct": {
+    "min": 13,
+    "mean": 31.84,
+    "max": 64
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "mina",
+   "model": "ecmwf_ifs",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.405973,
+    39.857143
+   ],
+   "distance_km": 3.89,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 28.9,
+    "mean": 35.66,
+    "max": 44.0
+   },
+   "relative_humidity_pct": {
+    "min": 13,
+    "mean": 31.84,
+    "max": 64
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "mina",
+   "model": "era5",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.5,
+    40.0
+   ],
+   "distance_km": 14.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 30.8,
+    "mean": 37.9,
+    "max": 46.3
+   },
+   "relative_humidity_pct": {
+    "min": 9,
+    "mean": 28.54,
+    "max": 54
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 2.35,
+     "max_abs_diff": 6.1,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 8.06,
+     "max_abs_diff": 28,
+     "identical_share": 0.056
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "mina",
+   "model": "era5_land",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 1.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 29.1,
+    "mean": 35.34,
+    "max": 42.3
+   },
+   "relative_humidity_pct": {
+    "min": 15,
+    "mean": 32.46,
+    "max": 62
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.9,
+     "max_abs_diff": 4.1,
+     "identical_share": 0.028
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 6.05,
+     "max_abs_diff": 22,
+     "identical_share": 0.069
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "mina",
+   "model": "era5_seamless",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 1.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 29.1,
+    "mean": 35.34,
+    "max": 42.3
+   },
+   "relative_humidity_pct": {
+    "min": 15,
+    "mean": 32.46,
+    "max": 62
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.9,
+     "max_abs_diff": 4.1,
+     "identical_share": 0.028
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 6.05,
+     "max_abs_diff": 22,
+     "identical_share": 0.069
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "muzdalifah",
+   "model": "best_match",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    39.908257
+   ],
+   "distance_km": 5.03,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 28.6,
+    "mean": 35.91,
+    "max": 44.3
+   },
+   "relative_humidity_pct": {
+    "min": 15,
+    "mean": 33.64,
+    "max": 70
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "muzdalifah",
+   "model": "ecmwf_ifs",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    39.908257
+   ],
+   "distance_km": 5.03,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 28.6,
+    "mean": 35.91,
+    "max": 44.3
+   },
+   "relative_humidity_pct": {
+    "min": 15,
+    "mean": 33.64,
+    "max": 70
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "muzdalifah",
+   "model": "era5",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.25,
+    40.0
+   ],
+   "distance_km": 14.39,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 32.1,
+    "mean": 37.68,
+    "max": 44.3
+   },
+   "relative_humidity_pct": {
+    "min": 13,
+    "mean": 30.92,
+    "max": 57
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.93,
+     "max_abs_diff": 6.6,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 7.78,
+     "max_abs_diff": 35,
+     "identical_share": 0.076
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "muzdalifah",
+   "model": "era5_land",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 5.67,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 29.3,
+    "mean": 35.59,
+    "max": 42.6
+   },
+   "relative_humidity_pct": {
+    "min": 15,
+    "mean": 32.53,
+    "max": 62
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.02,
+     "max_abs_diff": 4.4,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 6.65,
+     "max_abs_diff": 28,
+     "identical_share": 0.021
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "muzdalifah",
+   "model": "era5_seamless",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 5.67,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 29.3,
+    "mean": 35.59,
+    "max": 42.6
+   },
+   "relative_humidity_pct": {
+    "min": 15,
+    "mean": 32.53,
+    "max": 62
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.02,
+     "max_abs_diff": 4.4,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 6.65,
+     "max_abs_diff": 28,
+     "identical_share": 0.021
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "arafat",
+   "model": "best_match",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    40.0
+   ],
+   "distance_km": 2.96,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 28.6,
+    "mean": 36.17,
+    "max": 44.3
+   },
+   "relative_humidity_pct": {
+    "min": 14,
+    "mean": 32.84,
+    "max": 71
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "arafat",
+   "model": "ecmwf_ifs",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    40.0
+   ],
+   "distance_km": 2.96,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 28.6,
+    "mean": 36.17,
+    "max": 44.3
+   },
+   "relative_humidity_pct": {
+    "min": 14,
+    "mean": 32.84,
+    "max": 71
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "arafat",
+   "model": "era5",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.25,
+    40.0
+   ],
+   "distance_km": 11.73,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 32.2,
+    "mean": 37.73,
+    "max": 44.3
+   },
+   "relative_humidity_pct": {
+    "min": 13,
+    "mean": 30.94,
+    "max": 57
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.81,
+     "max_abs_diff": 6.2,
+     "identical_share": 0.028
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 7.81,
+     "max_abs_diff": 33,
+     "identical_share": 0.042
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "arafat",
+   "model": "era5_land",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    40.0
+   ],
+   "distance_km": 5.6,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 31.0,
+    "mean": 36.67,
+    "max": 43.5
+   },
+   "relative_humidity_pct": {
+    "min": 12,
+    "mean": 30.04,
+    "max": 55
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.13,
+     "max_abs_diff": 4.4,
+     "identical_share": 0.021
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 7.49,
+     "max_abs_diff": 28,
+     "identical_share": 0.062
+    }
+   }
+  },
+  {
+   "season": "1445 AH (2024)",
+   "site": "arafat",
+   "model": "era5_seamless",
+   "start": "2024-06-14",
+   "end": "2024-06-19",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    40.0
+   ],
+   "distance_km": 5.6,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 31.0,
+    "mean": 36.67,
+    "max": 43.5
+   },
+   "relative_humidity_pct": {
+    "min": 12,
+    "mean": 30.04,
+    "max": 55
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.13,
+     "max_abs_diff": 4.4,
+     "identical_share": 0.021
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 7.49,
+     "max_abs_diff": 28,
+     "identical_share": 0.062
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "mina",
+   "model": "best_match",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.405973,
+    39.857143
+   ],
+   "distance_km": 3.89,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 24.9,
+    "mean": 35.07,
+    "max": 43.1
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 21.56,
+    "max": 62
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "mina",
+   "model": "ecmwf_ifs",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.405973,
+    39.857143
+   ],
+   "distance_km": 3.89,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 24.9,
+    "mean": 35.07,
+    "max": 43.1
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 21.56,
+    "max": 62
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "mina",
+   "model": "era5",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.5,
+    40.0
+   ],
+   "distance_km": 14.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 27.7,
+    "mean": 36.74,
+    "max": 44.4
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 16.28,
+    "max": 34
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 2.09,
+     "max_abs_diff": 5.4,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 7.3,
+     "max_abs_diff": 37,
+     "identical_share": 0.083
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "mina",
+   "model": "era5_land",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 1.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 24.9,
+    "mean": 34.2,
+    "max": 42.5
+   },
+   "relative_humidity_pct": {
+    "min": 6,
+    "mean": 22.06,
+    "max": 50
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.27,
+     "max_abs_diff": 4.2,
+     "identical_share": 0.035
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 5.12,
+     "max_abs_diff": 16,
+     "identical_share": 0.09
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "mina",
+   "model": "era5_seamless",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 1.61,
+   "elevation_used_m": 351.0,
+   "temperature_c": {
+    "min": 24.9,
+    "mean": 34.2,
+    "max": 42.5
+   },
+   "relative_humidity_pct": {
+    "min": 6,
+    "mean": 22.06,
+    "max": 50
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.27,
+     "max_abs_diff": 4.2,
+     "identical_share": 0.035
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 5.12,
+     "max_abs_diff": 16,
+     "identical_share": 0.09
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "muzdalifah",
+   "model": "best_match",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    39.908257
+   ],
+   "distance_km": 5.03,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 25.9,
+    "mean": 35.45,
+    "max": 43.9
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 21.47,
+    "max": 59
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "muzdalifah",
+   "model": "ecmwf_ifs",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    39.908257
+   ],
+   "distance_km": 5.03,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 25.9,
+    "mean": 35.45,
+    "max": 43.9
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 21.47,
+    "max": 59
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "muzdalifah",
+   "model": "era5",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.25,
+    40.0
+   ],
+   "distance_km": 14.39,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 29.2,
+    "mean": 36.96,
+    "max": 44.2
+   },
+   "relative_humidity_pct": {
+    "min": 4,
+    "mean": 16.85,
+    "max": 34
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.74,
+     "max_abs_diff": 5.7,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 6.81,
+     "max_abs_diff": 29,
+     "identical_share": 0.104
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "muzdalifah",
+   "model": "era5_land",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 5.67,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 25.2,
+    "mean": 34.45,
+    "max": 42.8
+   },
+   "relative_humidity_pct": {
+    "min": 6,
+    "mean": 22.11,
+    "max": 50
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.32,
+     "max_abs_diff": 3.9,
+     "identical_share": 0.021
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 4.8,
+     "max_abs_diff": 17,
+     "identical_share": 0.069
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "muzdalifah",
+   "model": "era5_seamless",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    39.90001
+   ],
+   "distance_km": 5.67,
+   "elevation_used_m": 313.0,
+   "temperature_c": {
+    "min": 25.2,
+    "mean": 34.45,
+    "max": 42.8
+   },
+   "relative_humidity_pct": {
+    "min": 6,
+    "mean": 22.11,
+    "max": 50
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.32,
+     "max_abs_diff": 3.9,
+     "identical_share": 0.021
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 4.8,
+     "max_abs_diff": 17,
+     "identical_share": 0.069
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "arafat",
+   "model": "best_match",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    40.0
+   ],
+   "distance_km": 2.96,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 26.7,
+    "mean": 35.56,
+    "max": 44.0
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 20.31,
+    "max": 54
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "arafat",
+   "model": "ecmwf_ifs",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.335676,
+    40.0
+   ],
+   "distance_km": 2.96,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 26.7,
+    "mean": 35.56,
+    "max": 44.0
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 20.31,
+    "max": 54
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0.0,
+     "identical_share": 1.0
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 0.0,
+     "max_abs_diff": 0,
+     "identical_share": 1.0
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "arafat",
+   "model": "era5",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.25,
+    40.0
+   ],
+   "distance_km": 11.73,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 29.3,
+    "mean": 37.0,
+    "max": 44.2
+   },
+   "relative_humidity_pct": {
+    "min": 4,
+    "mean": 16.87,
+    "max": 34
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.77,
+     "max_abs_diff": 5.5,
+     "identical_share": 0.014
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 6.24,
+     "max_abs_diff": 26,
+     "identical_share": 0.069
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "arafat",
+   "model": "era5_land",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    40.0
+   ],
+   "distance_km": 5.6,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 28.7,
+    "mean": 36.05,
+    "max": 43.6
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 18.19,
+    "max": 42
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.3,
+     "max_abs_diff": 3.8,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 4.68,
+     "max_abs_diff": 19,
+     "identical_share": 0.111
+    }
+   }
+  },
+  {
+   "season": "1446 AH (2025)",
+   "site": "arafat",
+   "model": "era5_seamless",
+   "start": "2025-06-04",
+   "end": "2025-06-09",
+   "hours": 144,
+   "valid": 144,
+   "missing": {
+    "temperature_c": 0,
+    "relative_humidity_pct": 0
+   },
+   "grid_cell": [
+    21.400002,
+    40.0
+   ],
+   "distance_km": 5.6,
+   "elevation_used_m": 304.0,
+   "temperature_c": {
+    "min": 28.7,
+    "mean": 36.05,
+    "max": 43.6
+   },
+   "relative_humidity_pct": {
+    "min": 5,
+    "mean": 18.19,
+    "max": 42
+   },
+   "vs_best_match": {
+    "temperature_c": {
+     "mean_abs_diff": 1.3,
+     "max_abs_diff": 3.8,
+     "identical_share": 0.007
+    },
+    "relative_humidity_pct": {
+     "mean_abs_diff": 4.68,
+     "max_abs_diff": 19,
+     "identical_share": 0.111
+    }
+   }
+  }
+ ],
+ "site_comparison": [
+  {
+   "season": "1444 AH (2023)",
+   "model": "best_match",
+   "distinct_grid_cells": 3,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.77
+    ],
+    [
+     "muzdalifah",
+     36.42
+    ],
+    [
+     "mina",
+     35.55
+    ]
+   ]
+  },
+  {
+   "season": "1444 AH (2023)",
+   "model": "ecmwf_ifs",
+   "distinct_grid_cells": 3,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.77
+    ],
+    [
+     "muzdalifah",
+     36.42
+    ],
+    [
+     "mina",
+     35.55
+    ]
+   ]
+  },
+  {
+   "season": "1444 AH (2023)",
+   "model": "era5",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     37.8
+    ],
+    [
+     "muzdalifah",
+     37.75
+    ],
+    [
+     "mina",
+     37.36
+    ]
+   ]
+  },
+  {
+   "season": "1444 AH (2023)",
+   "model": "era5_land",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.37
+    ],
+    [
+     "muzdalifah",
+     35.06
+    ],
+    [
+     "mina",
+     34.81
+    ]
+   ]
+  },
+  {
+   "season": "1444 AH (2023)",
+   "model": "era5_seamless",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.37
+    ],
+    [
+     "muzdalifah",
+     35.06
+    ],
+    [
+     "mina",
+     34.81
+    ]
+   ]
+  },
+  {
+   "season": "1445 AH (2024)",
+   "model": "best_match",
+   "distinct_grid_cells": 3,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.17
+    ],
+    [
+     "muzdalifah",
+     35.91
+    ],
+    [
+     "mina",
+     35.66
+    ]
+   ]
+  },
+  {
+   "season": "1445 AH (2024)",
+   "model": "ecmwf_ifs",
+   "distinct_grid_cells": 3,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.17
+    ],
+    [
+     "muzdalifah",
+     35.91
+    ],
+    [
+     "mina",
+     35.66
+    ]
+   ]
+  },
+  {
+   "season": "1445 AH (2024)",
+   "model": "era5",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "mina",
+     37.9
+    ],
+    [
+     "arafat",
+     37.73
+    ],
+    [
+     "muzdalifah",
+     37.68
+    ]
+   ]
+  },
+  {
+   "season": "1445 AH (2024)",
+   "model": "era5_land",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.67
+    ],
+    [
+     "muzdalifah",
+     35.59
+    ],
+    [
+     "mina",
+     35.34
+    ]
+   ]
+  },
+  {
+   "season": "1445 AH (2024)",
+   "model": "era5_seamless",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.67
+    ],
+    [
+     "muzdalifah",
+     35.59
+    ],
+    [
+     "mina",
+     35.34
+    ]
+   ]
+  },
+  {
+   "season": "1446 AH (2025)",
+   "model": "best_match",
+   "distinct_grid_cells": 3,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     35.56
+    ],
+    [
+     "muzdalifah",
+     35.45
+    ],
+    [
+     "mina",
+     35.07
+    ]
+   ]
+  },
+  {
+   "season": "1446 AH (2025)",
+   "model": "ecmwf_ifs",
+   "distinct_grid_cells": 3,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     35.56
+    ],
+    [
+     "muzdalifah",
+     35.45
+    ],
+    [
+     "mina",
+     35.07
+    ]
+   ]
+  },
+  {
+   "season": "1446 AH (2025)",
+   "model": "era5",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     37.0
+    ],
+    [
+     "muzdalifah",
+     36.96
+    ],
+    [
+     "mina",
+     36.74
+    ]
+   ]
+  },
+  {
+   "season": "1446 AH (2025)",
+   "model": "era5_land",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.05
+    ],
+    [
+     "muzdalifah",
+     34.45
+    ],
+    [
+     "mina",
+     34.2
+    ]
+   ]
+  },
+  {
+   "season": "1446 AH (2025)",
+   "model": "era5_seamless",
+   "distinct_grid_cells": 2,
+   "sites_by_mean_temperature": [
+    [
+     "arafat",
+     36.05
+    ],
+    [
+     "muzdalifah",
+     34.45
+    ],
+    [
+     "mina",
+     34.2
+    ]
+   ]
+  }
+ ]
+}
