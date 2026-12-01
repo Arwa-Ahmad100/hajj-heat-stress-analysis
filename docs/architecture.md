@@ -20,7 +20,7 @@ GASTAT files (manual)   ───┘        ▼
 
 | Layer | Folder | Owner | Status |
 |---|---|---|---|
-| Ingestion | `src/ingestion/` | Member 1 | NOT STARTED |
+| Ingestion | `src/ingestion/` | Member 1 | `open_meteo_historical.py` TESTED (offline tests) and checked with live smoke-test calls on 2026-12-01; data contract draft in `docs/data_contract.md`; other collectors NOT STARTED |
 | Processing | `src/processing/` | Member 3 | `calculate_thi.py` WRITTEN and tested; rest NOT STARTED |
 | Storage | `sql/`, `src/database/` | Member 2 | NOT STARTED |
 | Serving | `dashboard/` | Member 4 | NOT STARTED |

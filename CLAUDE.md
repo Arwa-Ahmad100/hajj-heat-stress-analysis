@@ -98,4 +98,5 @@ Only commands that were executed locally are listed. Add others (install, run th
 
 | Purpose | Command (PowerShell, from the repository root) | Last verified |
 |---|---|---|
-| Run all tests | `.venv\Scripts\python.exe -m pytest` | 2026-12-01, Python 3.11.9, pytest 9.2.0: 61 passed |
+| Run all tests | `.venv\Scripts\python.exe -m pytest` | 2026-12-01, Python 3.11.9, pytest 9.2.0: 102 passed |
+| Collect Open-Meteo historical data (saved to `data/raw/`, not committed) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --start YYYY-MM-DD --end YYYY-MM-DD` | 2026-12-01, live call, 3 sites × 48 hours, exit code 0 |
