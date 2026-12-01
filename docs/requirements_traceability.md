@@ -1,0 +1,20 @@
+# Requirements traceability
+
+This table maps each instructor requirement to the file, test, and demo evidence. A requirement is marked done only when the evidence exists and was executed.
+
+Status values: `NOT STARTED`, `WRITTEN, NOT TESTED`, `TESTED`, `VERIFIED AGAINST SOURCE`.
+
+| # | Requirement (source: Course Project Requirements) | Evidence planned | Status |
+|---|---|---|---|
+| 1 | Step 1: free API chosen; collector containerized with Docker | `Dockerfile`, `docker-compose.yml`, `docs/data_sources.md` | NOT STARTED |
+| 1a | Document update frequency, rate limits, provenance, data quality concerns | `docs/data_sources.md` | NOT STARTED |
+| 2 | Step 2: PostgreSQL, at least 3 related tables, foreign keys, ERD | `sql/schema.sql`, `docs/er_diagram.md`, `tests/test_database.py` | NOT STARTED |
+| 3 | Step 3: collection every 1 hour or 15 minutes within limits | `src/processing/scheduler.py`, `tests/test_processing.py` | NOT STARTED |
+| 3a | Retries, error handling, logging, avoid repeated requests | `src/ingestion/*`, `ingestion_runs` table | NOT STARTED |
+| 4 | Step 4: cleaning, duplicates, flatten JSON, types and units, validation, FK normalisation, date standardisation | `src/processing/cleaning.py`, `validation.py`, `docs/data_quality.md` | NOT STARTED |
+| 4a | Idempotent UPSERT; demonstrate revised data updates correctly | `sql/upsert.sql`, `tests/test_database.py` | NOT STARTED |
+| 5 | Step 5: Streamlit dashboard reading PostgreSQL; ≥2 live figures; ≥2 filters; updates after new data | `dashboard/app.py`, `dashboard/queries.py`, `tests/test_dashboard.py` | NOT STARTED |
+| 6 | Step 6: report with architecture, lifecycle, ERD, quality, provenance, tools, team logs, testing, limitations, references, code appendix | `report/` (to be created), `docs/team_contributions.md` | NOT STARTED |
+| 7 | Step 7: 15-minute presentation and live demo, all members present | `docs/demo_steps.md` | NOT STARTED |
+| T1 | THI: published formula, units stated, source cited, no livestock thresholds, no invented thresholds, limits stated, tested | `docs/thi_method.md`, `src/processing/calculate_thi.py`, `tests/test_thi.py` | WRITTEN, NOT TESTED (run pending, see Phase 0 report) |
+| T2 | Team: every member understands the whole system, cross-review | `docs/team_contributions.md`, PR reviews | NOT STARTED |
