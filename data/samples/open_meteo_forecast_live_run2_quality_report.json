@@ -1,0 +1,129 @@
+{
+  "run_id": "forecast-ecmwf_ifs-20261201T071521Z",
+  "purpose": "live check run 2 of 2 (Task 1.4)",
+  "source": "open-meteo-forecast",
+  "data_type": "forecast",
+  "model": "ecmwf_ifs",
+  "forecast_days": 3,
+  "quality_summary": {
+    "sources": [
+      "open-meteo-forecast"
+    ],
+    "data_types": [
+      "forecast"
+    ],
+    "models": [
+      "ecmwf_ifs"
+    ],
+    "records_received": 216,
+    "records_valid": 216,
+    "records_with_issues": 0,
+    "missing_values": {
+      "temperature_c": 0,
+      "relative_humidity_pct": 0
+    },
+    "invalid_values": {
+      "temperature_c": 0,
+      "relative_humidity_pct": 0
+    },
+    "duplicate_keys": 0,
+    "first_valid_time_utc": "2026-12-01T00:00:00+00:00",
+    "last_valid_time_utc": "2026-12-03T23:00:00+00:00",
+    "hours_after_retrieval_range": [
+      -7.26,
+      63.74
+    ],
+    "retrieved_at_utc": [
+      "2026-12-01T07:15:22.708504+00:00",
+      "2026-12-01T07:15:22.877277+00:00",
+      "2026-12-01T07:15:23.046801+00:00"
+    ],
+    "model_run_time_utc_known": false,
+    "records_per_location": {
+      "arafat": {
+        "received": 72,
+        "valid": 72,
+        "missing_temperature": 0,
+        "missing_humidity": 0
+      },
+      "mina": {
+        "received": 72,
+        "valid": 72,
+        "missing_temperature": 0,
+        "missing_humidity": 0
+      },
+      "muzdalifah": {
+        "received": 72,
+        "valid": 72,
+        "missing_temperature": 0,
+        "missing_humidity": 0
+      }
+    }
+  },
+  "snapshot_fingerprint": "5e7be029752467d9494a55488af554db8d7908b5b8ee98ae918434305f185104",
+  "sites": {
+    "arafat": {
+      "raw_file": "data\\raw\\open_meteo_forecast\\open_meteo_forecast_ecmwf_ifs_arafat_20261201T071522Z.json",
+      "retrieved_at_utc": "2026-12-01T07:15:22.708504+00:00",
+      "hours": 72,
+      "valid": 72,
+      "grid_cell": {
+        "requested_latitude": 21.353611,
+        "requested_longitude": 39.978889,
+        "grid_cell_latitude": 21.335676,
+        "grid_cell_longitude": 40.0,
+        "distance_requested_to_grid_cell_km": 2.96,
+        "elevation_used_for_downscaling_m": 304.0,
+        "cell_selection": "land"
+      },
+      "latest_run_reported_by_server_utc": "2026-12-01T00:00:00+00:00"
+    },
+    "mina": {
+      "raw_file": "data\\raw\\open_meteo_forecast\\open_meteo_forecast_ecmwf_ifs_mina_20261201T071522Z.json",
+      "retrieved_at_utc": "2026-12-01T07:15:22.877277+00:00",
+      "hours": 72,
+      "valid": 72,
+      "grid_cell": {
+        "requested_latitude": 21.413333,
+        "requested_longitude": 39.893889,
+        "grid_cell_latitude": 21.405973,
+        "grid_cell_longitude": 39.857143,
+        "distance_requested_to_grid_cell_km": 3.89,
+        "elevation_used_for_downscaling_m": 351.0,
+        "cell_selection": "land"
+      },
+      "latest_run_reported_by_server_utc": "2026-12-01T00:00:00+00:00"
+    },
+    "muzdalifah": {
+      "raw_file": "data\\raw\\open_meteo_forecast\\open_meteo_forecast_ecmwf_ifs_muzdalifah_20261201T071523Z.json",
+      "retrieved_at_utc": "2026-12-01T07:15:23.046801+00:00",
+      "hours": 72,
+      "valid": 72,
+      "grid_cell": {
+        "requested_latitude": 21.367778,
+        "requested_longitude": 39.9425,
+        "grid_cell_latitude": 21.335676,
+        "grid_cell_longitude": 39.908257,
+        "distance_requested_to_grid_cell_km": 5.03,
+        "elevation_used_for_downscaling_m": 313.0,
+        "cell_selection": "land"
+      },
+      "latest_run_reported_by_server_utc": "2026-12-01T00:00:00+00:00"
+    }
+  },
+  "failures": {},
+  "change_tracking": {
+    "run_id": "forecast-ecmwf_ifs-20261201T071521Z",
+    "retrieved_at_utc": "2026-12-01T07:15:23.046801+00:00",
+    "snapshot_fingerprint": "5e7be029752467d9494a55488af554db8d7908b5b8ee98ae918434305f185104",
+    "identical_to_previous_run": true,
+    "previous_run_id": "forecast-ecmwf_ifs-20261201T071513Z",
+    "records": 216,
+    "new_valid_times": 0,
+    "changed": 0,
+    "unchanged": 216,
+    "skipped_missing_values": 0,
+    "revisions_written": 0,
+    "changes": []
+  }
+}

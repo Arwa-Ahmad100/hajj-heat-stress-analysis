@@ -13,6 +13,8 @@ venv/
 
 # Data: full API responses are not committed; small samples are
 data/raw/
+# Local forecast revision store (JSON Lines), rebuilt by the collector; PostgreSQL later
+data/state/
 
 # Logs
 *.log
