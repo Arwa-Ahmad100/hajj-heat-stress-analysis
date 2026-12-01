@@ -62,16 +62,15 @@ def main():
             for key, location in LOCATIONS.items():
                 series = {}
                 for model in MODELS:
-                    params = om.build_params(location, start, end)
-                    params["models"] = model
+                    params = om.build_params(location, start, end, model)
                     result = om.fetch(params, session=session)
                     body = result["body"]
                     (RAW_DIR / f"{start.year}_{key}_{model}.json").write_text(
                         json.dumps({"request_url": result["url"], "retrieved_at_utc": retrieved.isoformat(),
                                     "response": body}, indent=1), encoding="utf-8")
-                    records = om.parse_hourly(body, location, retrieved)
+                    records = om.parse_hourly(body, location, retrieved, model)
                     summary = om.quality_summary(records)
-                    cell = om.grid_cell_info(location, body)
+                    cell = om.grid_cell_info(location, body, model)
                     t = [r["temperature_c"] for r in records]
                     rh = [r["relative_humidity_pct"] for r in records]
                     series[model] = (t, rh)

@@ -1,0 +1,204 @@
+{
+  "model": "era5_land",
+  "statistic_scope": "valid hours inside the local Hajj window (8-13 Dhu al-Hijjah)",
+  "seasons": {
+    "1444": {
+      "local_dates": [
+        "2023-06-26",
+        "2023-07-01"
+      ],
+      "day_of_arafah": "2023-06-27",
+      "sites": {
+        "arafat": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 30.6,
+            "mean": 36.34,
+            "max": 45.2
+          },
+          "relative_humidity_pct": {
+            "min": 8.0,
+            "mean": 18.82,
+            "max": 33.0
+          },
+          "day_of_arafah_max_temperature_c": 44.7,
+          "day_of_arafah_max_temperature_time_riyadh": "2023-06-27T13:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            40.0
+          ]
+        },
+        "mina": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 28.4,
+            "mean": 34.82,
+            "max": 44.0
+          },
+          "relative_humidity_pct": {
+            "min": 9.0,
+            "mean": 21.99,
+            "max": 38.0
+          },
+          "day_of_arafah_max_temperature_c": 43.4,
+          "day_of_arafah_max_temperature_time_riyadh": "2023-06-27T13:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            39.90001
+          ]
+        },
+        "muzdalifah": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 28.7,
+            "mean": 35.07,
+            "max": 44.2
+          },
+          "relative_humidity_pct": {
+            "min": 9.0,
+            "mean": 22.02,
+            "max": 38.0
+          },
+          "day_of_arafah_max_temperature_c": 43.6,
+          "day_of_arafah_max_temperature_time_riyadh": "2023-06-27T13:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            39.90001
+          ]
+        }
+      }
+    },
+    "1445": {
+      "local_dates": [
+        "2024-06-14",
+        "2024-06-19"
+      ],
+      "day_of_arafah": "2024-06-15",
+      "sites": {
+        "arafat": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 31.0,
+            "mean": 36.7,
+            "max": 43.5
+          },
+          "relative_humidity_pct": {
+            "min": 12.0,
+            "mean": 30.17,
+            "max": 55.0
+          },
+          "day_of_arafah_max_temperature_c": 42.4,
+          "day_of_arafah_max_temperature_time_riyadh": "2024-06-15T14:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            40.0
+          ]
+        },
+        "mina": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 29.1,
+            "mean": 35.37,
+            "max": 42.3
+          },
+          "relative_humidity_pct": {
+            "min": 15.0,
+            "mean": 32.57,
+            "max": 62.0
+          },
+          "day_of_arafah_max_temperature_c": 41.4,
+          "day_of_arafah_max_temperature_time_riyadh": "2024-06-15T14:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            39.90001
+          ]
+        },
+        "muzdalifah": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 29.3,
+            "mean": 35.62,
+            "max": 42.6
+          },
+          "relative_humidity_pct": {
+            "min": 15.0,
+            "mean": 32.64,
+            "max": 62.0
+          },
+          "day_of_arafah_max_temperature_c": 41.6,
+          "day_of_arafah_max_temperature_time_riyadh": "2024-06-15T14:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            39.90001
+          ]
+        }
+      }
+    },
+    "1446": {
+      "local_dates": [
+        "2025-06-04",
+        "2025-06-09"
+      ],
+      "day_of_arafah": "2025-06-05",
+      "sites": {
+        "arafat": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 28.5,
+            "mean": 35.96,
+            "max": 43.6
+          },
+          "relative_humidity_pct": {
+            "min": 5.0,
+            "mean": 18.53,
+            "max": 44.0
+          },
+          "day_of_arafah_max_temperature_c": 41.9,
+          "day_of_arafah_max_temperature_time_riyadh": "2025-06-05T14:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            40.0
+          ]
+        },
+        "mina": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 24.9,
+            "mean": 34.11,
+            "max": 42.5
+          },
+          "relative_humidity_pct": {
+            "min": 6.0,
+            "mean": 22.5,
+            "max": 50.0
+          },
+          "day_of_arafah_max_temperature_c": 40.8,
+          "day_of_arafah_max_temperature_time_riyadh": "2025-06-05T14:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            39.90001
+          ]
+        },
+        "muzdalifah": {
+          "valid_hours": 144,
+          "temperature_c": {
+            "min": 25.2,
+            "mean": 34.36,
+            "max": 42.8
+          },
+          "relative_humidity_pct": {
+            "min": 6.0,
+            "mean": 22.55,
+            "max": 50.0
+          },
+          "day_of_arafah_max_temperature_c": 41.0,
+          "day_of_arafah_max_temperature_time_riyadh": "2025-06-05T14:00:00+03:00",
+          "grid_cell": [
+            21.400002,
+            39.90001
+          ]
+        }
+      }
+    }
+  }
+}

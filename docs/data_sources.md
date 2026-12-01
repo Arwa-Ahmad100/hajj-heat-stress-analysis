@@ -1,6 +1,6 @@
 # Data sources
 
-> **Status:** Source A (Open-Meteo Historical) was checked against live responses on 2026-12-01, in a **technical smoke test** only. All other sources are **not verified yet**.
+> **Status:** Source A (Open-Meteo Historical) was checked against live responses on 2026-12-01: a technical smoke test (Task 1.1), a model comparison (Task 1.2, `docs/model_selection.md`), and the collection of Hajj seasons 1444–1446 with ERA5-Land (Task 1.3, `docs/hajj_season_collection.md`). All other sources are **not verified yet**.
 >
 > History: an earlier sandbox could not reach `api.open-meteo.com` (HTTP 403 at CONNECT). The first live calls were made from a team member's machine on 2026-12-01.
 

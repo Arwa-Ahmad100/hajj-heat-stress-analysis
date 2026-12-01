@@ -98,5 +98,7 @@ Only commands that were executed locally are listed. Add others (install, run th
 
 | Purpose | Command (PowerShell, from the repository root) | Last verified |
 |---|---|---|
-| Run all tests | `.venv\Scripts\python.exe -m pytest` | 2026-12-01, Python 3.11.9, pytest 9.2.0: 102 passed |
-| Collect Open-Meteo historical data (saved to `data/raw/`, not committed) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --start YYYY-MM-DD --end YYYY-MM-DD` | 2026-12-01, live call, 3 sites × 48 hours, exit code 0 |
+| Run all tests | `.venv\Scripts\python.exe -m pytest` | 2026-12-01, Python 3.11.9, pytest 9.2.0: 133 passed |
+| Collect one Hajj season (ERA5-Land by default; raw files in `data/raw/`, not committed) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --season 1446 --model era5_land --report-dir data/samples` | 2026-12-01, live, seasons 1444, 1445, 1446: 3 sites × 144 hours each, exit code 0 |
+| Collect a UTC date range | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --start YYYY-MM-DD --end YYYY-MM-DD --model era5_land` | 2026-12-01, live: `era5_land` for 1 day returned 24 hours, exit code 0; `ecmwf_ifs` for 2016-09-10 was rejected as all-null, exit code 1 (expected) |
+| Build the season summary and the Arafah-day sample | `.venv\Scripts\python.exe -m scripts.summarize_hajj_seasons` | 2026-12-01, exit code 0 |

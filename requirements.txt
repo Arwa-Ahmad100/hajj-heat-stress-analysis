@@ -4,3 +4,4 @@
 pandas>=2.0        # data cleaning and transformations (Phase 3)
 requests>=2.31     # HTTP calls to Open-Meteo, NASA POWER (Phase 1)
 pytest>=8.0        # automated tests
+tzdata             # IANA time zones for zoneinfo on Windows (Asia/Riyadh <-> UTC, Phase 1); already installed with pandas

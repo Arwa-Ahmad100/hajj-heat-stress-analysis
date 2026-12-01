@@ -1,0 +1,175 @@
+{
+  "purpose": "Hajj season 1445 AH collection with model era5_land",
+  "season": {
+    "key": "1445",
+    "hijri_year": 1445,
+    "local_timezone": "Asia/Riyadh",
+    "local_start": "2024-06-14",
+    "local_end_inclusive": "2024-06-19",
+    "window_start_utc": "2024-06-13T21:00:00+00:00",
+    "window_end_utc_exclusive": "2024-06-19T21:00:00+00:00",
+    "expected_hours": 144,
+    "day_of_arafah": "2024-06-15",
+    "date_source": "https://saudigazette.com.sa/article/643395",
+    "umm_al_qura_check": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm",
+    "derivation": "Day of Arafah and 1 Dhu al-Hijjah from the Saudi Supreme Court announcement; 8 and 13 Dhu al-Hijjah derived by day count; agrees with the Umm al-Qura calendar."
+  },
+  "model": "era5_land",
+  "quality_summary": {
+    "sources": [
+      "open-meteo-historical"
+    ],
+    "models": [
+      "era5_land"
+    ],
+    "records_received": 432,
+    "records_valid": 432,
+    "records_with_issues": 0,
+    "missing_values": {
+      "temperature_c": 0,
+      "relative_humidity_pct": 0
+    },
+    "invalid_values": {
+      "temperature_c": 0,
+      "relative_humidity_pct": 0
+    },
+    "duplicate_timestamps": 0,
+    "first_timestamp_utc": "2024-06-13T21:00:00+00:00",
+    "last_timestamp_utc": "2024-06-19T20:00:00+00:00",
+    "retrieved_at_utc": [
+      "2026-12-01T06:57:44.235457+00:00",
+      "2026-12-01T06:57:45.144567+00:00",
+      "2026-12-01T06:57:45.234005+00:00"
+    ],
+    "records_per_location": {
+      "arafat": {
+        "received": 144,
+        "valid": 144
+      },
+      "mina": {
+        "received": 144,
+        "valid": 144
+      },
+      "muzdalifah": {
+        "received": 144,
+        "valid": 144
+      }
+    },
+    "records_per_model_and_location": {
+      "era5_land": {
+        "arafat": {
+          "received": 144,
+          "valid": 144
+        },
+        "mina": {
+          "received": 144,
+          "valid": 144
+        },
+        "muzdalifah": {
+          "received": 144,
+          "valid": 144
+        }
+      }
+    }
+  },
+  "sites": {
+    "arafat": {
+      "hours_returned_by_api": 168,
+      "hours_in_season_window": 144,
+      "expected_hours": 144,
+      "complete": true,
+      "missing_hours_utc": [],
+      "grid_cell": {
+        "requested_latitude": 21.353611,
+        "requested_longitude": 39.978889,
+        "grid_cell_latitude": 21.400002,
+        "grid_cell_longitude": 40.0,
+        "distance_requested_to_grid_cell_km": 5.6,
+        "elevation_used_for_downscaling_m": 304.0,
+        "model": "era5_land",
+        "cell_selection": "land"
+      },
+      "statistics": {
+        "valid_hours": 144,
+        "temperature_c": {
+          "min": 31.0,
+          "mean": 36.7,
+          "max": 43.5
+        },
+        "relative_humidity_pct": {
+          "min": 12,
+          "mean": 30.17,
+          "max": 55
+        }
+      }
+    },
+    "mina": {
+      "hours_returned_by_api": 168,
+      "hours_in_season_window": 144,
+      "expected_hours": 144,
+      "complete": true,
+      "missing_hours_utc": [],
+      "grid_cell": {
+        "requested_latitude": 21.413333,
+        "requested_longitude": 39.893889,
+        "grid_cell_latitude": 21.400002,
+        "grid_cell_longitude": 39.90001,
+        "distance_requested_to_grid_cell_km": 1.61,
+        "elevation_used_for_downscaling_m": 351.0,
+        "model": "era5_land",
+        "cell_selection": "land"
+      },
+      "statistics": {
+        "valid_hours": 144,
+        "temperature_c": {
+          "min": 29.1,
+          "mean": 35.37,
+          "max": 42.3
+        },
+        "relative_humidity_pct": {
+          "min": 15,
+          "mean": 32.57,
+          "max": 62
+        }
+      }
+    },
+    "muzdalifah": {
+      "hours_returned_by_api": 168,
+      "hours_in_season_window": 144,
+      "expected_hours": 144,
+      "complete": true,
+      "missing_hours_utc": [],
+      "grid_cell": {
+        "requested_latitude": 21.367778,
+        "requested_longitude": 39.9425,
+        "grid_cell_latitude": 21.400002,
+        "grid_cell_longitude": 39.90001,
+        "distance_requested_to_grid_cell_km": 5.67,
+        "elevation_used_for_downscaling_m": 313.0,
+        "model": "era5_land",
+        "cell_selection": "land"
+      },
+      "statistics": {
+        "valid_hours": 144,
+        "temperature_c": {
+          "min": 29.3,
+          "mean": 35.62,
+          "max": 42.6
+        },
+        "relative_humidity_pct": {
+          "min": 15,
+          "mean": 32.64,
+          "max": 62
+        }
+      }
+    }
+  },
+  "sites_sharing_a_grid_cell": [
+    [
+      "mina",
+      "muzdalifah"
+    ]
+  ],
+  "failures": {},
+  "hourly_csv_local_only": "data\\raw\\hajj_1445_era5_land_hourly.csv"
+}
