@@ -192,3 +192,182 @@ def test_input_frame_is_not_modified():
     copy = raw.copy()
     clean_weather_frame(raw)
     pd.testing.assert_frame_equal(raw, copy)
+
+
+# ================================================================ validation.py
+
+from src.processing.calculate_thi import add_thi_column, calculate_thi  # noqa: E402
+from src.processing.validation import (  # noqa: E402
+    TEMPERATURE_RANGE_C,
+    ValidationError,
+    season_for,
+    validate_weather_frame,
+)
+
+
+def _validated(*rows):
+    cleaned, _ = clean_weather_frame(_frame(*rows))
+    return validate_weather_frame(cleaned)
+
+
+def test_real_sample_passes_validation_unchanged():
+    cleaned, _ = clean_weather_frame(read_weather_csvs([SAMPLE_CSV]))
+    df, report = validate_weather_frame(cleaned)
+    assert report.rows_out == report.rows_in == len(cleaned)
+    assert report.rejected == {}
+    assert report.rows_valid == len(df)
+    assert set(df["hajj_season"]) == {"1446"}
+    assert set(df["dhu_al_hijjah_day"]) == {9}
+
+
+# ---------------------------------------------------------------- value checks (flag, keep)
+
+
+@pytest.mark.parametrize("rh", ["-1", "100.5", "130"])
+def test_humidity_outside_0_100_is_flagged_and_kept(rh):
+    df, report = _validated(_row(relative_humidity_pct=rh))
+    assert len(df) == 1
+    assert not df.loc[0, "is_valid"]
+    assert any(i.startswith("relative_humidity_pct: outside 0-100") for i in df.loc[0, "quality_issues"])
+    assert df.loc[0, "relative_humidity_pct"] == pytest.approx(float(rh))  # value is not changed
+    assert report.flagged_humidity_out_of_range == 1
+
+
+@pytest.mark.parametrize("rh", ["0", "100"])
+def test_humidity_limits_are_valid(rh):
+    df, _ = _validated(_row(relative_humidity_pct=rh))
+    assert df.loc[0, "is_valid"]
+
+
+def test_humidity_issue_from_ingestion_is_not_repeated():
+    df, _ = _validated(_row(relative_humidity_pct="101", is_valid="False",
+                            quality_issues="relative_humidity_pct: outside 0-100 (101)"))
+    assert len([i for i in df.loc[0, "quality_issues"] if "outside 0-100" in i]) == 1
+
+
+@pytest.mark.parametrize("ta", ["56.8", "99", "-90"])
+def test_temperature_outside_world_records_is_flagged(ta):
+    df, report = _validated(_row(temperature_c=ta))
+    assert not df.loc[0, "is_valid"]
+    assert any("outside WMO world record range" in i for i in df.loc[0, "quality_issues"])
+    assert report.flagged_temperature_out_of_range == 1
+
+
+@pytest.mark.parametrize("ta", [str(TEMPERATURE_RANGE_C[0]), str(TEMPERATURE_RANGE_C[1]), "49.9"])
+def test_temperature_inside_world_records_is_valid(ta):
+    df, _ = _validated(_row(temperature_c=ta))
+    assert df.loc[0, "is_valid"]
+
+
+# ---------------------------------------------------------------- structural checks (reject)
+
+
+def test_forecast_rows_are_rejected():
+    df, report = _validated(_row(), _row(data_type="forecast", timestamp_utc="2025-06-05T10:00:00+00:00"))
+    assert len(df) == 1
+    assert report.rejected == {"data_type is not historical": 1}
+
+
+def test_unknown_site_is_rejected():
+    df, report = _validated(_row(location_key="haram"))
+    assert len(df) == 0
+    assert report.rejected == {"unknown location_key": 1}
+
+
+def test_wrong_season_is_rejected():
+    df, report = _validated(_row(hajj_season="1445"))
+    assert len(df) == 0
+    assert report.rejected == {"hajj_season does not match timestamp_utc": 1}
+
+
+def test_wrong_dhu_al_hijjah_day_is_rejected():
+    df, report = _validated(_row(dhu_al_hijjah_day="10"))
+    assert report.rejected == {"dhu_al_hijjah_day does not match timestamp_utc": 1}
+
+
+def test_wrong_riyadh_time_is_rejected():
+    df, report = _validated(_row(timestamp_riyadh="2025-06-05T09:00:00+03:00"))
+    assert report.rejected == {"timestamp_riyadh is not the same instant as timestamp_utc": 1}
+
+
+def test_missing_column_raises():
+    cleaned, _ = clean_weather_frame(_frame(_row()))
+    with pytest.raises(ValidationError):
+        validate_weather_frame(cleaned.drop(columns=["is_valid"]))
+
+
+# ---------------------------------------------------------------- Hijri / Gregorian
+
+
+@pytest.mark.parametrize(
+    "utc, expected",
+    [
+        # 9 Dhu al-Hijjah 1446 = Day of Arafah, 5 June 2025 (local)
+        ("2025-06-05T09:00:00+00:00", ("1446", 9)),
+        # 23:00 UTC on 4 June is already 02:00 on 5 June in Riyadh
+        ("2025-06-04T23:00:00+00:00", ("1446", 9)),
+        # first hour of the season: 00:00 Riyadh on 8 Dhu al-Hijjah (4 June 2025)
+        ("2025-06-03T21:00:00+00:00", ("1446", 8)),
+        # one hour before the season starts
+        ("2025-06-03T20:00:00+00:00", (None, None)),
+        # Day of Arafah 1445 = 15 June 2024
+        ("2024-06-15T09:00:00+00:00", ("1445", 9)),
+    ],
+)
+def test_season_and_day_follow_the_riyadh_date(utc, expected):
+    assert season_for(pd.Timestamp(utc)) == expected
+
+
+def test_season_columns_are_derived_when_absent():
+    df, _ = _validated(_row(hajj_season="", dhu_al_hijjah_day="", timestamp_riyadh=""))
+    assert df.loc[0, "hajj_season"] == "1446"
+    assert df.loc[0, "dhu_al_hijjah_day"] == 9
+    assert df.loc[0, "timestamp_riyadh"].isoformat() == "2025-06-05T12:00:00+03:00"
+
+
+def test_hour_outside_seasons_gets_no_season():
+    df, report = _validated(_row(hajj_season="", dhu_al_hijjah_day="", timestamp_riyadh="",
+                                 timestamp_utc="2024-06-01T09:00:00+00:00"))
+    assert len(df) == 1 and report.rejected == {}
+    assert df.loc[0, "hajj_season"] is None
+    assert df.loc[0, "dhu_al_hijjah_day"] is None
+
+
+# ================================================================ THI on tables
+
+
+def test_thi_column_uses_the_formula_on_valid_rows():
+    df, _ = _validated(_row(temperature_c="40", relative_humidity_pct="50"))
+    out = add_thi_column(df)
+    # 40 - 0.55 * 0.50 * 25.5 = 32.9875 (hand-calculated, tests/test_thi.py)
+    assert out.loc[0, "thi_c"] == pytest.approx(32.9875)
+
+
+def test_no_thi_for_missing_or_flagged_rows():
+    df, _ = _validated(
+        _row(),
+        _row(timestamp_utc="2025-06-05T10:00:00+00:00", timestamp_riyadh="2025-06-05T13:00:00+03:00",
+             temperature_c=""),
+        _row(timestamp_utc="2025-06-05T11:00:00+00:00", timestamp_riyadh="2025-06-05T14:00:00+03:00",
+             relative_humidity_pct="120"),
+    )
+    out = add_thi_column(df)
+    assert out["thi_c"].notna().tolist() == [True, False, False]
+
+
+def test_thi_on_real_sample_matches_the_formula_row_by_row():
+    cleaned, _ = clean_weather_frame(read_weather_csvs([SAMPLE_CSV]))
+    df, _ = validate_weather_frame(cleaned)
+    out = add_thi_column(df)
+    assert out["thi_c"].notna().all()
+    for t, rh, thi in zip(out["temperature_c"], out["relative_humidity_pct"], out["thi_c"]):
+        assert thi == pytest.approx(calculate_thi(t, rh))
+        # In this dry heat THI is below air temperature (RH < 100 and Ta > 14.5)
+        assert thi < t
+
+
+def test_full_stage_twice_gives_the_same_thi():
+    raw = read_weather_csvs([SAMPLE_CSV])
+    first = add_thi_column(validate_weather_frame(clean_weather_frame(raw)[0])[0])
+    second = add_thi_column(validate_weather_frame(clean_weather_frame(raw)[0])[0])
+    pd.testing.assert_series_equal(first["thi_c"], second["thi_c"])
