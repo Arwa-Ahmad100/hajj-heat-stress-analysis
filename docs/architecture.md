@@ -1,0 +1,40 @@
+# Architecture
+
+> **Status:** Design only. Components marked below are not implemented yet.
+
+## Data flow (planned)
+
+```
+Open-Meteo Historical API ─┐
+Open-Meteo Forecast API  ──┼─► ingestion/ ─► data/raw/ (full JSON, not committed)
+NASA POWER hourly API   ───┤        │
+GASTAT files (manual)   ───┘        ▼
+                              processing/ ─► flatten, clean, validate, UTC, THI
+                                    │
+                                    ▼
+                              database/ ─► PostgreSQL (UPSERT, foreign keys)
+                                    │            └─► ingestion_runs (log of each run)
+                                    ▼
+                              dashboard/ (Streamlit, SQL reads only)
+```
+
+| Layer | Folder | Owner | Status |
+|---|---|---|---|
+| Ingestion | `src/ingestion/` | Member 1 | NOT STARTED |
+| Processing | `src/processing/` | Member 3 | `calculate_thi.py` WRITTEN and tested; rest NOT STARTED |
+| Storage | `sql/`, `src/database/` | Member 2 | NOT STARTED |
+| Serving | `dashboard/` | Member 4 | NOT STARTED |
+| Automation | `Dockerfile`, `docker-compose.yml`, scheduler | Member 3 | NOT STARTED |
+
+## Design rules
+
+1. **Historical, modeled current, and forecast data are separate.** Each record carries a `data_type` value and its source.
+2. **Collection time is not forecast issue time.** `retrieved_at_utc` records when we fetched data. The forecast issue or model run time is recorded only when a source provides it. See `docs/forecast_issue_time.md`.
+3. **Idempotent loading.** Running the same load twice must not create duplicate logical records.
+4. **Dashboard reads stored data only.** No hard-coded numbers.
+5. **Raw responses are kept locally** in `data/raw/` so that processing can be re-run without calling APIs again.
+
+## Open decisions
+
+- Forecast storage: separate `forecast_readings` table (option A) versus a single table with `data_type`. Decision pending the API probe described in `docs/forecast_issue_time.md`.
+- Table count: see `docs/er_diagram.md` for the current count.

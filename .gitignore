@@ -1,0 +1,18 @@
+# Secrets and local configuration
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.vscode/
+
+# Data: full API responses are not committed; small samples are
+data/raw/
+
+# Logs
+*.log
