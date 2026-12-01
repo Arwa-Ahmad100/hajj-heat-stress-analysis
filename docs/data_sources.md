@@ -11,7 +11,7 @@ A source becomes operational only after a real response has been saved in `data/
 | ID | Source | Purpose | Documentation | Verified response | Status |
 |---|---|---|---|---|---|
 | A | Open-Meteo Historical Weather API | Past Hajj seasons, backfill | https://open-meteo.com/en/docs/historical-weather-api | `data/samples/open_meteo_historical_*_2024-06-01_2024-06-02.json` (2026-12-01) | VERIFIED AGAINST SOURCE for `temperature_2m` and `relative_humidity_2m`, hourly, 3 sites, 2-day smoke test |
-| B | Open-Meteo Forecast API | Hourly updates (main recurring source) | https://open-meteo.com/en/docs | none | NOT STARTED |
+| B | Open-Meteo Forecast API | Hourly updates (main recurring source) | https://open-meteo.com/en/docs | `data/samples/open_meteo_forecast_ecmwf_ifs_*_sample.json` (2026-12-01) | VERIFIED AGAINST SOURCE for `temperature_2m` and `relative_humidity_2m` with `models=ecmwf_ifs`, 3 sites, 72 hours; see `docs/forecast_collection.md` |
 | B2 | Open-Meteo Single Runs API | Forecast issue (model run) time, if needed | https://open-meteo.com/en/docs/single-runs-api | none | NOT STARTED |
 | B3 | Open-Meteo Previous Runs API | Lead-time comparison only (not issue time) | https://open-meteo.com/en/docs/previous-runs-api | none | NOT STARTED |
 | C | NASA POWER hourly API | Comparison of T2M and RH2M | https://power.larc.nasa.gov/docs/services/api/temporal/hourly/ | none | NOT STARTED |
@@ -126,7 +126,7 @@ The three sites map to three different grid cells. Muzdalifah's cell centre is 5
 ## Field and unit notes
 
 - Open-Meteo Historical: `temperature_2m` (°C) and `relative_humidity_2m` (%) were confirmed in live responses and in the documentation on 2026-12-01. `apparent_temperature` and `wind_speed_10m` were not requested.
-- Open-Meteo Forecast: not checked yet.
+- Open-Meteo Forecast: `temperature_2m` (°C) and `relative_humidity_2m` (%) were confirmed live on 2026-12-01 (`ecmwf_ifs`, `ecmwf_ifs025`, `best_match`). The response has no model-run field. The collector uses `forecast_hours=72` (72 hours from the current UTC hour). Errors observed: `forecast_days=17` and `forecast_hours=385` give HTTP 400 (allowed ranges 0-16 and 0-384), and an unknown model gives HTTP 400. `forecast_hours=0` returns HTTP 200 with no hours.
 - NASA POWER: `T2M`, `RH2M`. Still to confirm: units, timestamp convention, spatial resolution, and request limits.
 - GASTAT: column names are unknown until a real file is downloaded.
 

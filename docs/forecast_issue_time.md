@@ -1,6 +1,6 @@
 # Forecast issue time: how we will store it
 
-> **Status:** Research done from the Open-Meteo documentation (search results), **not yet tested with a live API call**. Decision pending the probe in section 5.
+> **Status:** Probe step 1 was done live on 2026-12-01 (Task 1.4). The Forecast API response has **no** run or initialisation field. Option **A2** (snapshots with change tracking, `model_run_time_utc` = null) is implemented in `src/ingestion/open_meteo_forecast.py`. See `docs/forecast_collection.md`. Option A1 (Single Runs API) remains an optional extension, and probe step 2 was not run. The rest of this file is the original research, kept for reference.
 
 ## 1. The distinction we must keep
 

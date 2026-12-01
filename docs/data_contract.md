@@ -1,6 +1,12 @@
-# Data contract: Open-Meteo historical hourly records (DRAFT v0.2)
+# Data contract: Open-Meteo historical records and forecast snapshots (DRAFT v0.3)
 
 > **Status:** DRAFT for team review, 2026-12-01. It describes what `src/ingestion/open_meteo_historical.py` produces **today**. Database (Member 2) and Processing (Member 3) may propose changes before integration. Nothing here is a database schema yet, and no SQL has been written.
+
+## Changes from v0.2 (Task 1.4)
+
+- New **forecast** records, snapshots, and revisions (section 8). They are produced separately from the historical records, and every forecast record has `data_type = "forecast"`.
+- Historical records keep `data_type = "historical"` and `timestamp_utc`. Forecast records use `valid_time_utc` and also carry `retrieved_at_utc` and `model_run_time_utc`.
+- The two kinds must not be combined in one table or analysis without `data_type`.
 
 ## Changes from v0.1 (Task 1.3)
 
@@ -129,3 +135,71 @@ The CSV has all fields above, plus:
 3. Should the grid cell be stored on every row or in a separate table?
 4. Should the THI result store a link to `is_valid`, or only be calculated for valid rows?
 5. Should the ECMWF IFS comparison runs for the same seasons be stored in the same table (with `model` in the key) or kept outside the database?
+
+## 8. Forecast records, snapshots, and revisions (new in v0.3)
+
+Producer: `src/ingestion/open_meteo_forecast.py` and `src/ingestion/forecast_revisions.py`. Details: `docs/forecast_collection.md`.
+
+### 8a. Forecast record (output of `parse_forecast`, one per site, model, and valid hour)
+
+| Field | Type | Unit / format | Nullable | Meaning |
+|---|---|---|---|---|
+| `location_key` | str | `mina`, `muzdalifah`, `arafat` | no | Site |
+| `source` | str | `open-meteo-forecast` | no | Data source |
+| `model` | str | `ecmwf_ifs` (default), `ecmwf_ifs025`, `best_match` | no | Forecast model requested |
+| `data_type` | str | `forecast` | no | Never `historical` |
+| `valid_time_utc` | datetime (tz-aware) | UTC | no | The hour the forecast describes (instant value) |
+| `retrieved_at_utc` | datetime (tz-aware) | UTC | no | When our collector received the response |
+| `model_run_time_utc` | datetime or null | UTC | **always null** | Not reported by the Forecast API, so never filled from `retrieved_at_utc` |
+| `hours_after_retrieval` | float | hours | no | `valid_time_utc − retrieved_at_utc`. Negative for past hours. Not a lead time. |
+| `time_relation` | str | `past`, `current`, `future` | no | Relative to `retrieved_at_utc`. `current` is the hour slot containing the retrieval time. With the default `forecast_hours=72`, each site has 1 current and 71 future hours. |
+| `temperature_c` | float | °C | yes | `temperature_2m` |
+| `relative_humidity_pct` | int or float | % | yes | `relative_humidity_2m` |
+| `is_valid`, `quality_issues` | bool, list[str] | — | no | Same rules as historical records |
+| `grid_cell_latitude`, `grid_cell_longitude` | float | degrees WGS84 | no | Validated, at most 50 km from the requested point |
+| `elevation_used_for_downscaling_m` | float | m | yes | 90 m DEM elevation at the requested point |
+
+**Duplicate key within one collection:** `(location_key, model, valid_time_utc)`. A duplicate timestamp in a response is rejected.
+
+**Request window:** `forecast_hours=72` (default): 72 hourly steps from the current UTC hour, with no past hours. A site that does not return exactly that number of hours is a failure. The quality summary reports `time_relation_counts` (past, current, future) in total and per site.
+
+### 8b. Raw forecast file
+
+- Name: `data/raw/open_meteo_forecast/open_meteo_forecast_<model>_<site>_<YYYYMMDDTHHMMSSZ>.json`.
+- `metadata` holds the same provenance keys as a historical file, plus:
+  - `data_type` and `run_id`;
+  - `model_run_time_utc: null` and `model_run_time_note`;
+  - `model_metadata.before_request` and `model_metadata.after_request`: the server-reported latest run, as context only.
+
+### 8c. Revision (one line in `data/state/forecast_revisions.jsonl`)
+
+| Field | Meaning |
+|---|---|
+| `location_key`, `model`, `valid_time_utc` | Logical key |
+| `revision` | 1, 2, 3, … per key. A new number only when the values change. |
+| `change_type` | `first_observation` (revision 1: first time this key is seen) or `value_changed` (a later revision with different values) |
+| `changed_fields` | `[]` for a first observation; otherwise `["temperature_c"]`, `["relative_humidity_pct"]`, or both |
+| `temperature_c`, `relative_humidity_pct` | Values of this revision (°C, %) |
+| `value_fingerprint`, `previous_value_fingerprint` | SHA-256 of the values only, never of times or ids |
+| `first_seen_at_utc`, `first_seen_run_id`, `raw_file` | Provenance: the collection that first returned these values |
+| `model_run_time_utc` | null. A revision is **not** a model run. |
+| `data_type`, `source` | `forecast`, `open-meteo-forecast` |
+
+**Suggested UPSERT keys (for Member 2; no SQL written):**
+- revisions table: `(location_id, source_id, model, valid_time_utc, revision)`;
+- optional "latest forecast" view: `(location_id, source_id, model, valid_time_utc)`, holding the highest revision.
+
+### 8d. Run log (one line per run in `data/state/forecast_runs.jsonl`)
+
+- `run_id` and `retrieved_at_utc`;
+- `snapshot_fingerprint`, `identical_to_previous_run`, `previous_run_id`;
+- counts: `records`, `first_observations`, `changed`, `unchanged`, `skipped_missing_values`, `revisions_written`;
+- `raw_files`.
+
+This maps to `ingestion_runs`. A `run_id` already in the log is not applied again.
+
+**Rules for the JSONL store:**
+- Both files are append-only and are never edited.
+- An unfinished last line is moved to `<file>.partial-<n>` before the next append.
+- A broken line in the middle of a file raises an error.
+- Moving to PostgreSQL keeps the same natural keys, and the load is idempotent: `docs/forecast_collection.md`, section 7.
