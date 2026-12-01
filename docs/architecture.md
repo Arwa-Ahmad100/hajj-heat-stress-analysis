@@ -8,7 +8,7 @@
 Open-Meteo Historical API ─┐
 Open-Meteo Forecast API  ──┼─► ingestion/ ─► data/raw/ (full JSON, not committed)
 NASA POWER hourly API   ───┤        │
-GASTAT files (manual)   ───┘        ▼
+GASTAT releases / PDFs  ───┘        ▼
                               processing/ ─► flatten, clean, validate, UTC, THI
                                     │
                                     ▼
@@ -20,7 +20,7 @@ GASTAT files (manual)   ───┘        ▼
 
 | Layer | Folder | Owner | Status |
 |---|---|---|---|
-| Ingestion | `src/ingestion/` | Member 1 | `open_meteo_historical.py` + `hajj_seasons.py` TESTED (offline tests); live ERA5-Land collection of Hajj seasons 1444–1446 on 2026-12-01 (`docs/hajj_season_collection.md`); data contract draft v0.2 in `docs/data_contract.md`; `open_meteo_forecast.py` + `forecast_revisions.py` + `http_client.py` TESTED (offline) with two live runs on 2026-12-01 (`docs/forecast_collection.md`); `nasa_power.py` TESTED (offline) with live collection of seasons 1444–1446 on 2026-12-01 (`docs/nasa_power.md`); GASTAT NOT STARTED |
+| Ingestion | `src/ingestion/` | Member 1 | `open_meteo_historical.py` + `hajj_seasons.py` TESTED (offline tests); live ERA5-Land collection of Hajj seasons 1444–1446 on 2026-12-01 (`docs/hajj_season_collection.md`); data contract draft v0.2 in `docs/data_contract.md`; `open_meteo_forecast.py` + `forecast_revisions.py` + `http_client.py` TESTED (offline) with two live runs on 2026-12-01 (`docs/forecast_collection.md`); `nasa_power.py` TESTED (offline) with live collection of seasons 1444–1446 on 2026-12-01 (`docs/nasa_power.md`); `gastat_hajj.py` TESTED (offline) with a live run of seasons 1444–1446 on 2026-12-01 (`docs/gastat_hajj_statistics.md`) |
 | Processing | `src/processing/` | Member 3 | `calculate_thi.py` WRITTEN and tested; `cross_source_comparison.py` TESTED and run on real data (Task 1.5); rest NOT STARTED |
 | Storage | `sql/`, `src/database/` | Member 2 | NOT STARTED |
 | Serving | `dashboard/` | Member 4 | NOT STARTED |

@@ -16,6 +16,8 @@ All files here are **real outputs** of the project code. Nothing is synthetic. E
 | `nasa_power_mina_20250603_20250609_utc_sample.json` | NASA POWER Hourly API v2.10.5, `time-standard=UTC` | Raw response for Mina, season 1446 (identical for all 3 sites) | 1.5 |
 | `hajj_{1444,1445,1446}_nasa_power_quality_report.json` | `nasa_power.py` | Season window, completeness, fill values, inferred grid cell | 1.5 |
 | `cross_source_comparison_nasa_power_vs_era5_land.json` | `src/processing/cross_source_comparison.py` | Bias, MAE, RMSE, shift sensitivity, flags | 1.5 |
+| `gastat_hajj_statistics.csv` | `src/ingestion/gastat_hajj.py` (values from GASTAT releases and PDFs) | 15 seasonal records (5 metrics × 3 seasons) with source and three-level verification | 1.6 |
+| `gastat_hajj_quality_report.json` | same | Quality checks, identities, source manifest (URLs, HTTP status, SHA-256, retrieval time) | 1.6 |
 
 Reports (`*_quality_report.json` and the comparison) are overwritten when their commands are run again. A rerun gives a new `retrieved_at_utc`. The values are identical as long as the provider has not revised its data; this was checked for season 1446 on 2026-12-01.
 

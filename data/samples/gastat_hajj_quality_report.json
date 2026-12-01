@@ -1,0 +1,176 @@
+{
+  "purpose": "GASTAT official Hajj statistics, seasons 1444-1446; seasonal totals, not hourly counts",
+  "verification_levels": {
+    "metric_context_verified": "value found with a source-specific metric label phrase, in a source of the season",
+    "numeric_presence_only": "value found as a number only; metric link not verified automatically",
+    "not_found_in_retrieved_text": "value not found in any retrieved source of the season"
+  },
+  "quality": {
+    "records": 15,
+    "seasons": [
+      "1444",
+      "1445",
+      "1446"
+    ],
+    "metrics": [
+      "external_pilgrims",
+      "female_pilgrims",
+      "internal_pilgrims",
+      "male_pilgrims",
+      "total_pilgrims"
+    ],
+    "duplicate_keys": 0,
+    "verification_counts": {
+      "metric_context_verified": 15,
+      "numeric_presence_only": 0,
+      "not_found_in_retrieved_text": 0
+    },
+    "identities": {
+      "1444": {
+        "internal_plus_external_equals_total": true,
+        "male_plus_female_equals_total": true,
+        "difference_internal_external": 0,
+        "difference_male_female": 0
+      },
+      "1445": {
+        "internal_plus_external_equals_total": true,
+        "male_plus_female_equals_total": true,
+        "difference_internal_external": 0,
+        "difference_male_female": 0
+      },
+      "1446": {
+        "internal_plus_external_equals_total": true,
+        "male_plus_female_equals_total": true,
+        "difference_internal_external": 0,
+        "difference_male_female": 0
+      }
+    },
+    "issues": [],
+    "warnings": [],
+    "passed": true
+  },
+  "source_coverage": {
+    "gastat_news_1444": {
+      "season_marker_found": true,
+      "values_present": 5,
+      "values_with_metric_context": 5,
+      "values_in_season": 5
+    },
+    "gastat_news_1445": {
+      "season_marker_found": true,
+      "values_present": 5,
+      "values_with_metric_context": 5,
+      "values_in_season": 5
+    },
+    "gastat_news_1446": {
+      "season_marker_found": true,
+      "values_present": 5,
+      "values_with_metric_context": 5,
+      "values_in_season": 5
+    },
+    "gastat_publication_2023_ar": {
+      "season_marker_found": true,
+      "values_present": 5,
+      "values_with_metric_context": 0,
+      "values_in_season": 5
+    },
+    "gastat_publication_2024": {
+      "season_marker_found": true,
+      "values_present": 5,
+      "values_with_metric_context": 5,
+      "values_in_season": 5
+    },
+    "gastat_report_1446": {
+      "season_marker_found": true,
+      "values_present": 5,
+      "values_with_metric_context": 1,
+      "values_in_season": 5
+    }
+  },
+  "sources": {
+    "gastat_news_1444": {
+      "url": "https://stats.gov.sa/en/w/total-number-of-pilgrims-in-1444-h-reaches-1-845-045-",
+      "title": "Total Number of Pilgrims in 1444 H Reaches (1,845,045)",
+      "kind": "news_release_html",
+      "language": "en",
+      "season_hijri": 1444,
+      "publication_date": null,
+      "ok": true,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 262799,
+      "retrieved_at_utc": "2026-12-01T08:13:33.943238+00:00",
+      "sha256": "dd81f99d1db3fd276f07718f8f5afc35d7315e91c0752af543ccde181f325976"
+    },
+    "gastat_publication_2023_ar": {
+      "url": "https://www.stats.gov.sa/documents/20117/2435259/Hajj%2BStatistics%2B2023%2BAR.pdf/0d325c6b-1b0b-13a6-2aaf-7cb31a050d5c",
+      "title": "Hajj Statistics 2023 (Arabic publication, file name 'Hajj Statistics 2023 AR')",
+      "kind": "publication_pdf",
+      "language": "ar",
+      "season_hijri": 1444,
+      "publication_date": null,
+      "ok": true,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 160149,
+      "retrieved_at_utc": "2026-12-01T08:13:35.600657+00:00",
+      "sha256": "d86e5dd5acca87fc7eab2dfee877ef81655d8de9dededca3eb967e093cf0b18c"
+    },
+    "gastat_news_1445": {
+      "url": "https://stats.gov.sa/en/w/gastat-total-number-of-pilgrims-in-1445-h-hajj-season-is-1-833-164",
+      "title": "GASTAT: Total number of pilgrims in 1445 H Hajj season is 1,833,164",
+      "kind": "news_release_html",
+      "language": "en",
+      "season_hijri": 1445,
+      "publication_date": "2024-06-15",
+      "ok": true,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 261478,
+      "retrieved_at_utc": "2026-12-01T08:13:37.012605+00:00",
+      "sha256": "11b4ea462ddabfcd2e642b7557695fc620dc6c507e2b2bb68779c997d2189800"
+    },
+    "gastat_publication_2024": {
+      "url": "https://www.stats.gov.sa/documents/20117/2067030/Hajj+Statistics+Publication+2024EN.pdf/ee9e1b69-731b-9976-b394-e24ec4bf6f72",
+      "title": "Hajj Statistics Publication 2024",
+      "kind": "publication_pdf",
+      "language": "en",
+      "season_hijri": 1445,
+      "publication_date": null,
+      "ok": true,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 192683,
+      "retrieved_at_utc": "2026-12-01T08:13:38.199609+00:00",
+      "sha256": "10af2a4abb05dc1bd563dd2ea8de209252e5f512ac9f3c242a1a471a2b69b9b2"
+    },
+    "gastat_news_1446": {
+      "url": "https://www.stats.gov.sa/en/w/news/49",
+      "title": "GASTAT: Total number of pilgrims performing Hajj 1446H (2025) reaches (1,673,230)",
+      "kind": "news_release_html",
+      "language": "en",
+      "season_hijri": 1446,
+      "publication_date": "2025-06-05",
+      "ok": true,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 255091,
+      "retrieved_at_utc": "2026-12-01T08:13:39.445089+00:00",
+      "sha256": "9ad31b9bddf39549cc5486e065702d6e729d1fe9dcd7cb72f2dee80c07058258"
+    },
+    "gastat_report_1446": {
+      "url": "https://www.stats.gov.sa/documents/d/guest/hajj-report-1446h-en-1-",
+      "title": "General Statistics for Hajj 1446H/2025 (executive summary)",
+      "kind": "publication_pdf",
+      "language": "en",
+      "season_hijri": 1446,
+      "publication_date": null,
+      "ok": true,
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 966003,
+      "retrieved_at_utc": "2026-12-01T08:13:40.906221+00:00",
+      "sha256": "3b8cc56da43b179f246bb9de32e60fa105be31d7fb60fd6ded7b8c751027b17a"
+    }
+  }
+}

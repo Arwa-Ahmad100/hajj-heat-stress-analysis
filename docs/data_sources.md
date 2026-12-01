@@ -15,7 +15,7 @@ A source becomes operational only after a real response has been saved in `data/
 | B2 | Open-Meteo Single Runs API | Forecast issue (model run) time, if needed | https://open-meteo.com/en/docs/single-runs-api | none | NOT STARTED |
 | B3 | Open-Meteo Previous Runs API | Lead-time comparison only (not issue time) | https://open-meteo.com/en/docs/previous-runs-api | none | NOT STARTED |
 | C | NASA POWER hourly API | Comparison of T2M and RH2M | https://power.larc.nasa.gov/docs/services/api/temporal/hourly/ | `data/samples/nasa_power_mina_20250603_20250609_utc_sample.json` (2026-12-01) | VERIFIED AGAINST SOURCE for `T2M` and `RH2M` with `time-standard=UTC`, 3 sites, Hajj seasons 1444–1446; see `docs/nasa_power.md` |
-| D | GASTAT Hajj statistics | Seasonal official totals | https://www.stats.gov.sa/ | no file downloaded | NOT STARTED |
+| D | GASTAT Hajj statistics | Seasonal official totals | https://www.stats.gov.sa/ | `data/samples/gastat_hajj_statistics.csv` (2026-12-01) | VERIFIED AGAINST SOURCE: 5 metrics × 3 seasons, all `metric_context_verified` against 6 official releases and PDFs (no XLSX/CSV or API exists); see `docs/gastat_hajj_statistics.md` |
 | E | Saudi Open Data Portal | Optional, only if an endpoint works | https://open.data.gov.sa/ | not tested | NOT STARTED |
 
 ## Coordinates
@@ -133,7 +133,7 @@ The three sites map to three different grid cells. Muzdalifah's cell centre is 5
   - Grid: MERRA-2 0.5° × 0.625°. All three sites fall in one cell, so their values are identical, and the reported elevation is 592.96 m.
   - No numeric rate limit is published.
   - Whether an hourly value is an instant or a mean is not stated in the docs read (see `docs/nasa_power.md`, section 6.3).
-- GASTAT: column names are unknown until a real file is downloaded.
+- GASTAT: no machine-readable file was found. The values come from official releases and PDFs, are kept in `data/reference/gastat_hajj_official_values.csv`, and are checked automatically against the retrieved source text. Unit: pilgrims (persons). Seasonal national totals only.
 
 ## Limits, licence, and fair use
 

@@ -9,5 +9,5 @@ Status:
     forecast_revisions.py     TESTED (tests/test_forecast_revisions.py, offline)
     http_client.py            TESTED (tests/test_http_client.py, offline)
     nasa_power.py             TESTED (tests/test_nasa_power.py, offline); live seasons 1444-1446, 2026-12-01
-    GASTAT collector: NOT STARTED
+    gastat_hajj.py            TESTED (tests/test_gastat_hajj.py, offline); live run 2026-12-01
 """

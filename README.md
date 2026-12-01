@@ -30,7 +30,7 @@ It supports environmental analysis and heat-safety planning. It is **not** a med
 | Open-Meteo forecast collector and change tracking | TESTED, live data collected | `docs/forecast_collection.md` |
 | NASA POWER collector | TESTED, live data collected | `docs/nasa_power.md` |
 | NASA POWER vs ERA5-Land comparison | TESTED, run on real data | `docs/nasa_power.md` |
-| GASTAT Hajj statistics | NOT STARTED | — |
+| GASTAT Hajj statistics 1444–1446 (5 seasonal metrics) | TESTED, values verified against official sources | `docs/gastat_hajj_statistics.md` |
 | PostgreSQL schema and UPSERT | NOT STARTED | `docs/data_contract.md` has the proposed fields and keys |
 | Cleaning and validation layer, THI on real data | NOT STARTED | — |
 | Scheduler and Docker | NOT STARTED | — |
@@ -44,7 +44,7 @@ Full requirement mapping: `docs/requirements_traceability.md`. Phase-by-phase hi
 Open-Meteo Historical (ERA5-Land) ─┐
 Open-Meteo Forecast (ECMWF IFS)  ──┼─► src/ingestion/ ─► data/raw/ (local) + data/samples/ (small, committed)
 NASA POWER Hourly (MERRA-2)     ───┤         │  validation, UTC, provenance, quality reports
-GASTAT (planned)                ───┘         ▼
+GASTAT releases and PDFs        ───┘         ▼
                                    src/processing/ ─► cross-source comparison (done), cleaning + THI (planned)
                                              ▼
                                    PostgreSQL (planned) ─► Streamlit dashboard (planned)
@@ -59,7 +59,7 @@ Details: `docs/architecture.md`.
 | Open-Meteo Historical API | Hajj seasons 1444–1446 (main historical source) | ERA5-Land | 0.1° (native 9 km) | collected |
 | Open-Meteo Forecast API | Recurring forecast collection | ECMWF IFS HRES | 9 km | collected (live runs) |
 | NASA POWER Hourly API | Comparison source | MERRA-2 | 0.5° × 0.625° | collected |
-| GASTAT | Seasonal pilgrim totals | — | — | not started |
+| GASTAT (stats.gov.sa) | Seasonal pilgrim totals (context only, not hourly) | official releases and PDFs | season level, all of Saudi Arabia | collected and verified |
 
 Licences and attribution:
 - Open-Meteo data: CC BY 4.0.
@@ -100,6 +100,7 @@ Run every command from the repository root.
 | 3. Forecast, next 72 hours (revision store in `data/state/`) | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_forecast --site all` |
 | 4. NASA POWER, one Hajj season (repeat with `1444` and `1445`) | `.venv\Scripts\python.exe -m src.ingestion.nasa_power --site all --season 1446 --report-dir data/samples` |
 | 5. NASA POWER vs ERA5-Land (needs steps 1 and 4 for all three seasons) | `.venv\Scripts\python.exe -m src.processing.cross_source_comparison` |
+| 6. GASTAT Hajj statistics (download the sources and check the 15 values) | `.venv\Scripts\python.exe -m src.ingestion.gastat_hajj --report-dir data/samples` |
 
 - Steps 2 and 5 work offline once steps 1 and 4 have created the CSV files in `data/raw/`. Steps 1, 2, 4, and 5 overwrite the committed reports in `data/samples/`. To keep those files unchanged, add `--out <folder> --report-dir <folder>` to steps 1 and 4.
 - Verified on 2026-12-01: re-collecting season 1446 from both APIs gave values identical to the committed results, and steps 2 and 5 reproduced the committed files exactly.
@@ -112,6 +113,7 @@ Run every command from the repository root.
 - **Temporal conventions differ.** ERA5-Land values are instantaneous. NASA POWER does not document whether its hourly values are instants or hourly means. No timestamps have been shifted.
 - **The forecast model run time is unknown.** The Forecast API does not report it, so `model_run_time_utc` is null and is never filled from the collection time.
 - **Sources disagree.** Season means differ by up to ~1.2 °C, and hourly differences reach 9 °C. Without an independent station, no source is called more accurate.
+- **GASTAT figures are seasonal national totals.** They are never split by site or attached to hours; they give context per season only.
 - **No heat-risk categories.** None are used until a scientific source is cited (`docs/thi_method.md`).
 
 ## 8. Documentation
@@ -127,6 +129,7 @@ Run every command from the repository root.
 | `docs/hajj_season_collection.md` | ERA5-Land collection for 1444–1446 |
 | `docs/forecast_collection.md` | Forecast collector, the time fields, change tracking |
 | `docs/nasa_power.md` | NASA POWER collection and comparison with ERA5-Land |
+| `docs/gastat_hajj_statistics.md` | GASTAT sources, indicators, checks, discrepancies, limits |
 | `docs/data_quality.md` | Data quality rules and their status |
 | `docs/thi_method.md` | THI formula, sources, limits |
 | `docs/forecast_issue_time.md` | Research on forecast run time |
@@ -147,6 +150,7 @@ Run every command from the repository root.
 | `scripts/` | Reproducible analysis scripts (model comparison, season summary) |
 | `tests/` | Offline automated tests |
 | `data/samples/` | Small real samples and quality reports (committed) |
+| `data/reference/` | Hand-maintained official reference values (GASTAT), each checked against its source |
 | `data/raw/`, `data/state/` | Local raw responses and forecast revision store (not committed) |
 
 ## 10. Branching and review

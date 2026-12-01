@@ -1,6 +1,11 @@
-# Data contract: Open-Meteo historical records and forecast snapshots (DRAFT v0.4)
+# Data contract: Open-Meteo historical records and forecast snapshots (DRAFT v0.5)
 
 > **Status:** DRAFT for team review, 2026-12-01. It describes what `src/ingestion/open_meteo_historical.py` produces **today**. Database (Member 2) and Processing (Member 3) may propose changes before integration. Nothing here is a database schema yet, and no SQL has been written.
+
+## Changes from v0.4 (Task 1.6)
+
+- New **seasonal statistics** from GASTAT (section 10), with `data_type = "seasonal_statistic"`, and three verification levels per value.
+- These records have no site and no hour, and must never be joined to hourly weather as counts per hour or per site.
 
 ## Changes from v0.3 (Task 1.5)
 
@@ -242,3 +247,45 @@ Producer: `src/ingestion/nasa_power.py`. Details: `docs/nasa_power.md`.
 - `flags` for each season.
 
 Values from the two sources are never combined into one series.
+
+## 10. GASTAT seasonal Hajj statistics (new in v0.5)
+
+Producer: `src/ingestion/gastat_hajj.py`. Values: `data/reference/gastat_hajj_official_values.csv`. Details: `docs/gastat_hajj_statistics.md`.
+
+One record per season and metric.
+
+| Field | Type | Example | Meaning |
+|---|---|---|---|
+| `season_key` | str | `1445` | Hijri year; the same key as `src/ingestion/hajj_seasons.py` |
+| `season_hijri` | int | 1445 | |
+| `season_gregorian_year` | int | 2024 | Year of the season (from `hajj_seasons.py`), **not** the publication year |
+| `metric_code` | str | `total_pilgrims`, `internal_pilgrims`, `external_pilgrims`, `male_pilgrims`, `female_pilgrims` | |
+| `metric_value` | int | 1833164 | Non-negative integer |
+| `unit` | str | `pilgrims` | Persons |
+| `geographic_scope` | str | `hajj_season_total_saudi_arabia` | **Not** per site |
+| `temporal_scope` | str | `whole Hajj season (not hourly, not daily)` | |
+| `source`, `data_type` | str | `gastat`, `seasonal_statistic` | |
+| `source_id`, `source_url`, `source_title`, `source_kind` | str | `gastat_publication_2024`, https URL, title, `publication_pdf` or `news_release_html` | Primary official source |
+| `publication_date` | str or null | `2024-06-15` | As shown on the source; null when not shown |
+| `data_basis` | str | `administrative records from the Ministry of Interior` | As stated by GASTAT |
+| `verification_status` | str | `metric_context_verified`, `numeric_presence_only`, or `not_found_in_retrieved_text` | Strongest verification level reached (see `docs/gastat_hajj_statistics.md` section 4) |
+| `metric_context_sources` | list[str] | `["gastat_news_1445", "gastat_publication_2024"]` | Sources where a label phrase links the value to the metric |
+| `numeric_presence_sources` | list[str] | `["gastat_news_1445", "gastat_publication_2024"]` | Sources that contain the number |
+| `season_context_sources` | list[str] | `["gastat_news_1445", "gastat_publication_2024"]` | Sources of the season whose text contains the Hijri year |
+| `human_review` | str | empty, or `checked against PDF p.3 by Member X, 2026-12-02` | Filled only when a person has reviewed the value |
+| `retrieved_at_utc` | str | ISO 8601 UTC | When the primary source was downloaded |
+| `extraction_method` | str | reference table plus automatic text check | |
+
+**Rules:**
+- **Unique and UPSERT key:** `(season_key, metric_code, geographic_scope)`. Proposed table: `hajj_statistics`, with a foreign key to `hajj_seasons` (`docs/er_diagram.md`).
+- **Checks:**
+  - internal + external = total;
+  - male + female = total.
+
+  A mismatch is reported and never corrected silently.
+- **Joining:**
+  - **Allowed:** by `season_key` only, to show seasonal context next to that season's weather or THI summaries.
+  - **Forbidden:**
+    - joining on hour or site;
+    - dividing totals among Mina, Muzdalifah, and Arafat;
+    - treating a seasonal total as the number of people present at a given hour.

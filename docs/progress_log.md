@@ -10,6 +10,8 @@
 | Task 1.3: Historical season collection | `d8dfe70` | same | 133 passed |
 | Task 1.4: Forecast collector and change tracking | `706e9d6` | same | 214 passed |
 | Task 1.5: NASA POWER and cross-source comparison | `bb764ec` | same | 250 passed |
+| Documentation for GitHub | `7db363d` | same | 250 passed |
+| Task 1.6: GASTAT Hajj statistics | see `git log` ("feat: add verified GASTAT Hajj seasonal statistics") | same | 284 passed |
 
 All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, Windows). Live API calls were made separately, and their results are kept as small samples in `data/samples/` (see `data/samples/README.md`).
 
@@ -120,11 +122,35 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
   - POWER's hourly time representation is undocumented, so no data was shifted.
   - There is no independent station, so no accuracy claim is made.
 
+## Task 1.6: GASTAT Hajj statistics
+
+- **Goal:** official seasonal Hajj statistics for 1444–1446 as context, kept separate from the hourly weather data.
+- **Main files:**
+  - `src/ingestion/gastat_hajj.py` and `data/reference/gastat_hajj_official_values.csv`;
+  - `tests/test_gastat_hajj.py`;
+  - `docs/gastat_hajj_statistics.md`.
+- **Done:**
+  - Six official sources were identified, including the Arabic 1444 publication. There is no XLSX, CSV, or API.
+  - 5 metrics are collected: total, internal, external, male, and female pilgrims.
+  - The sources are downloaded again and saved with their SHA-256.
+  - Each value is checked on three levels: numeric presence, season marker, and a metric label phrase specific to each source.
+  - Quality checks include internal + external = total and male + female = total.
+  - Output is idempotent.
+- **Verification:**
+  - 15 of 15 values are `metric_context_verified`.
+  - 60 swapped-value checks on the real documents gave 0 false matches.
+  - Both identities hold in all three seasons.
+  - Tests: 284 passed.
+- **Commit:** `feat: add verified GASTAT Hajj seasonal statistics`.
+- **Limits:**
+  - The values are kept by hand in the reference table.
+  - The Arabic 1444 PDF and the 1446 report confirm the numbers but not all the labels.
+  - Source discrepancies are documented: the 1445 sea arrivals, and a typing error in the 1446 release body.
+
 ---
 
 ## Not started yet
 
-- GASTAT statistics.
 - PostgreSQL schema and UPSERT (Member 2).
 - Cleaning and validation layer, and THI on real data (Member 3).
 - Scheduler and Docker (Member 3).
