@@ -95,7 +95,10 @@ def thi_rows(readings: Iterable[Tuple]) -> List[Tuple[int, Decimal, str]]:
         if temperature is None or humidity is None:
             raise ValueError(f"weather_id {weather_id} is marked valid but has a missing value")
         thi = calculate_thi(float(temperature), float(humidity))
-        thi = Decimal(repr(thi)).quantize(THI_STEP, rounding=ROUND_HALF_UP)
+        # Inputs have 2 decimals (NUMERIC(6,2)), so the exact THI has at most 6. Cutting float noise
+        # at 9 decimals first makes halves like 21.4625 round up, exactly as PostgreSQL ROUND does
+        # in the forecast view (sql/migrations/002_forecast_thi_view.sql).
+        thi = Decimal(f"{thi:.9f}").quantize(THI_STEP, rounding=ROUND_HALF_UP)
         rows.append((weather_id, thi, FORMULA_REFERENCE))
     return rows
 
