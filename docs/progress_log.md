@@ -147,12 +147,23 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
   - The Arabic 1444 PDF and the 1446 report confirm the numbers but not all the labels.
   - Source discrepancies are documented: the 1445 sea arrivals, and a typing error in the 1446 release body.
 
+## Member 3: processing, scheduler and Docker (2026-12-02)
+
+- **Goal:** Stage 3 transformation and validation, THI in the database, hourly orchestration, containers.
+- **Main files:** `src/processing/cleaning.py`, `validation.py`, `store_thi.py`, `load_forecasts.py`, `scheduler.py`; `sql/migrations/002_forecast_thi_view.sql`; `Dockerfile`, `docker-compose.yml`; `docs/etl_processing.md`.
+- **Done:**
+  - Cleaning with pandas: explicit types, UTC, missing values flagged and never filled, duplicates removed and counted.
+  - Validation: RH 0–100 %, WMO temperature record range, season and Dhu al-Hijjah day derived from UTC.
+  - THI stored for historical hours (`heat_stress_results`) and shown for forecasts (view `latest_forecast_thi`), same 3-decimal result in Python and SQL.
+  - Forecast revisions loaded into `forecast_revisions` (the loader Member 2's code listed as not written).
+  - Hourly scheduler with run log, step isolation and safe stop; PostgreSQL and collector in Docker.
+- **Verification:** 678 tests passed, 8 skipped. Live Docker run: 216 forecast hours loaded, second collection wrote 0 revisions, 72 THI values stored.
+- **Commits:** `04a6e13`, `efd1df9`, `b0e6637`, `7da119c`, `5db69eb`, and the documentation commit.
+- **Limits:** see `docs/etl_processing.md` section 9.
+
 ---
 
 ## Not started yet
 
-- PostgreSQL schema and UPSERT (Member 2).
-- Cleaning and validation layer, and THI on real data (Member 3).
-- Scheduler and Docker (Member 3).
 - Streamlit dashboard (Member 4).
 - Report and demo.
