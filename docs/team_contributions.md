@@ -16,7 +16,7 @@
 | Member 1 (Arwa Ahmed) | Data collection and APIs | `9567084`, `601e1d0`, `0fa15e4`, `6a8ee25`, `d8dfe70`, `706e9d6`, `bb764ec` | `setup/project-structure`, `feature/open-meteo-historical` | PR #1 (Phase 0, open). Phase 1 PR: see below | — | — (pending) |
 | Member 2 | Database and SQL | — | — | — | — | — |
 | Member 3 | Processing, Docker, scheduler, THI | — | — | — | — | — |
-| Member 4 | Dashboard and integration | — | — | — | — | — |
+| Member 4 | Dashboard and integration | `c181d51`, `9664868`, `d36d4b6`, `b1419f3`, `47b2d40`, `7d7777b`, `f2e9059` | `feature/dashboard` | Not opened yet | — | — (pending) |
 
 Notes:
 - `src/processing/calculate_thi.py` and `src/processing/cross_source_comparison.py` sit in Member 3's area. They were written by Member 1 as part of Phase 0 and Task 1.5. Member 3 should review them and take over ownership.
@@ -56,7 +56,22 @@ Add a row when there is a real commit, PR, or review. Link it.
 
 | Date | Task | Commit / PR | Review |
 |---|---|---|---|
-| | | | |
+| 2026-12-04 | Initial Streamlit dashboard and read-only database queries | `c181d51` | Pending |
+| 2026-12-04 | Unit tests for dashboard database queries (2 passed) | `9664868` | Pending |
+| 2026-12-04 | PostgreSQL integration code and manual refresh option | `d36d4b6` | Pending |
+| 2026-12-04 | Historical and forecast weather visualization | `b1419f3` | Pending |
+| 2026-12-04 | Automatic dashboard refresh with configurable intervals | `47b2d40` | Pending |
+| 2026-12-04 | Multi-site weather comparison dashboard | `7d7777b` | Pending |
+| 2026-12-04 | Streamlit dependency and full test suite verification (286 passed) | `f2e9059` | Pending |
+
+**Development and verification notes:**
+
+- Dashboard development was carried out by Member 4 with assistance from ChatGPT.
+- Dashboard features were manually tested using saved sample data.
+- Database query unit tests used mocked connections.
+- The full local test suite passed: 286 tests.
+- Live PostgreSQL integration and end-to-end data refresh verification are pending.
+- Team-member review is pending.
 
 ### Reviews of Member 1's PRs
 
