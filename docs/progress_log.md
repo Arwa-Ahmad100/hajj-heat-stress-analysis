@@ -1,6 +1,6 @@
 # Progress log
 
-> **Status:** Record of completed work, taken from `git log`. Each phase lists only what was executed and checked. Updated 2026-12-01.
+> **Status:** Record of completed work, taken from `git log`. Each phase lists only what was executed and checked. Updated 2026-12-04.
 
 | Phase | Commit(s) | Branch | Tests after the phase |
 |---|---|---|---|
@@ -12,8 +12,11 @@
 | Task 1.5: NASA POWER and cross-source comparison | `bb764ec` | same | 250 passed |
 | Documentation for GitHub | `7db363d` | same | 250 passed |
 | Task 1.6: GASTAT Hajj statistics | see `git log` ("feat: add verified GASTAT Hajj seasonal statistics") | same | 284 passed |
+| Phase 5: Streamlit dashboard | `c181d51`, `9664868`, `d36d4b6`, `b1419f3`, `47b2d40`, `7d7777b`, `f2e9059` | `feature/dashboard` | 286 passed |
 
 All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, Windows). Live API calls were made separately, and their results are kept as small samples in `data/samples/` (see `data/samples/README.md`).
+
+Phase 5 tests were run locally on Windows using `python -m pytest` (Python 3.15.2, Streamlit 1.68.0). The dashboard query tests used mocked database connections.
 
 ---
 
@@ -147,6 +150,52 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
   - The Arabic 1444 PDF and the 1446 report confirm the numbers but not all the labels.
   - Source discrepancies are documented: the 1445 sea arrivals, and a typing error in the 1446 release body.
 
+
+## Phase 5: Streamlit dashboard
+
+- **Goal:** Build an interactive dashboard for historical and forecast weather analysis across Mina, Muzdalifah, and Arafat, with PostgreSQL integration and automatic data refresh.
+- **Main files:**
+  - `dashboard/app.py`;
+  - `dashboard/queries.py`;
+  - `tests/test_dashboard.py`;
+  - `requirements.txt`.
+- **Done:**
+  - Interactive Streamlit dashboard.
+  - Historical ERA5-Land and ECMWF IFS forecast visualization.
+  - Temperature, relative humidity, and historical THI visualization.
+  - Single-site analysis and multi-site comparison.
+  - Data source, data type, location, and date range filters.
+  - Summary metrics, interactive charts, and weather data tables.
+  - Manual refresh and automatic refresh with configurable intervals of 15, 30, and 60 seconds.
+  - Timestamps displayed in Saudi Arabia time (Asia/Riyadh).
+  - Read-only PostgreSQL queries for historical weather and latest forecast revisions.
+  - Handling of missing data and unavailable database connections.
+  - Streamlit dependency added to `requirements.txt`.
+  - Clear distinction between saved sample data and database data.
+- **Verification:**
+  - Dashboard features manually tested using sample data.
+  - Historical and forecast visualization tested.
+  - Single-site analysis and multi-site comparison tested.
+  - Manual and automatic refresh tested using sample data.
+  - Database query unit tests: 2 passed using mocked database connections.
+  - Full test suite: 286 passed in 3.23 seconds.
+  - Environment: Python 3.15.2, Streamlit 1.68.0, Windows.
+- **Commits:**
+  - `c181d51`: Initial dashboard and database queries.
+  - `9664868`: Dashboard query unit tests.
+  - `d36d4b6`: PostgreSQL integration code and manual refresh.
+  - `b1419f3`: Historical and forecast visualization.
+  - `47b2d40`: Configurable automatic refresh.
+  - `7d7777b`: Multi-site comparison.
+  - `f2e9059`: Streamlit dependency.
+- **Limits:**
+  - Historical technical samples do not represent actual Hajj-season data.
+  - Saved forecast samples are not live forecasts.
+  - Mina and Muzdalifah share the same ERA5-Land grid cell.
+  - Live PostgreSQL connectivity has not been tested yet.
+  - End-to-end verification of newly ingested data appearing in the dashboard is pending.
+- **Remaining:** Team integration, live database verification, peer review, and final demo.
+
 ---
 
 ## Not started yet
@@ -154,5 +203,9 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
 - PostgreSQL schema and UPSERT (Member 2).
 - Cleaning and validation layer, and THI on real data (Member 3).
 - Scheduler and Docker (Member 3).
-- Streamlit dashboard (Member 4).
 - Report and demo.
+
+## Pending integration and verification
+
+- Live PostgreSQL dashboard integration (Member 4).
+- End-to-end dashboard refresh verification (Member 4).
