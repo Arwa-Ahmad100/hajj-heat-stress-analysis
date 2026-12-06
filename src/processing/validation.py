@@ -3,7 +3,8 @@
 Status: WRITTEN, tested by tests/test_transformations.py (offline).
 
 Input:  the DataFrame returned by src.processing.cleaning.clean_weather_frame.
-Output: a validated DataFrame and a ValidationReport.
+Output: a validated DataFrame and a ValidationReport. The DataFrame is checked against the
+        Pandera schema VALIDATED_WEATHER_SCHEMA (src/processing/schemas.py) before it is returned.
 
 Two kinds of problems, handled differently (docs/data_quality.md):
 
@@ -175,4 +176,9 @@ def validate_weather_frame(cleaned: pd.DataFrame) -> tuple[pd.DataFrame, Validat
     df = df.reset_index(drop=True)
     report.rows_out = len(df)
     report.rows_valid = int(df["is_valid"].sum())
+
+    # Contract check before anything is loaded (src/processing/schemas.py, Pandera).
+    from src.processing.schemas import check_validated_weather
+
+    check_validated_weather(df)
     return df, report

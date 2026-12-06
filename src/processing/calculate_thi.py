@@ -58,5 +58,9 @@ def add_thi_column(df):
         calculate_thi(float(t), float(rh))
         for t, rh in zip(out.loc[valid, "temperature_c"], out.loc[valid, "relative_humidity_pct"])
     ]
-    out["thi_c"] = pd.to_numeric(out["thi_c"])
+    out["thi_c"] = pd.to_numeric(out["thi_c"]).astype("float64")
+
+    from src.processing.schemas import check_thi  # Pandera contract (src/processing/schemas.py)
+
+    check_thi(out)
     return out
