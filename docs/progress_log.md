@@ -199,7 +199,7 @@ Phase 5 tests were run locally on Windows using `python -m pytest` (Python 3.15.
   - `47b2d40`: Configurable automatic refresh.
   - `7d7777b`: Multi-site comparison.
   - `f2e9059`: Streamlit dependency.
-  - Forecast THI integration and updated tests: local changes, commit pending.
+  - `9e7b918`: Forecast THI integration, PostgreSQL verification, and updated dashboard tests.
 - **Limits:**
   - Historical technical samples do not represent actual Hajj-season data.
   - Saved forecast samples are not live forecasts.

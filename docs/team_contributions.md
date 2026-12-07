@@ -63,6 +63,7 @@ Add a row when there is a real commit, PR, or review. Link it.
 | 2026-12-04 | Automatic dashboard refresh with configurable intervals | `47b2d40` | Pending |
 | 2026-12-04 | Multi-site weather comparison dashboard | `7d7777b` | Pending |
 | 2026-12-04 | Streamlit dependency and full test suite verification (286 passed) | `f2e9059` | Pending |
+| 2026-12-07 | Forecast THI integration, PostgreSQL verification, and full test suite (286 passed) | `9e7b918` | Pending |
 
 **Development and verification notes:**
 
