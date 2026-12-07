@@ -37,8 +37,9 @@ def get_historical_weather(conn, location_key):
     return pd.DataFrame(rows, columns=columns)
 
 
+
 def get_latest_forecast(conn, location_key):
-    """Retrieve the latest forecast revision for each hour."""
+    """Retrieve the latest forecast revision and its THI."""
 
     query = """
         SELECT
@@ -46,16 +47,14 @@ def get_latest_forecast(conn, location_key):
             l.location_name,
             f.temperature_c,
             f.relative_humidity_pct,
-            f.revision
-        FROM latest_forecast f
+            f.revision,
+            f.thi_value
+        FROM latest_forecast_thi f
         JOIN locations l
             ON f.location_id = l.location_id
-        JOIN weather_sources s
-            ON f.source_id = s.source_id
-        WHERE l.location_key = %s
-          AND s.source_name = 'open-meteo-forecast'
-          AND s.model = 'ecmwf_ifs'
-          AND s.data_type = 'forecast'
+        WHERE f.location_key = %s
+          AND f.source_name = 'open-meteo-forecast'
+          AND f.model = 'ecmwf_ifs'
         ORDER BY f.valid_time_utc;
     """
 

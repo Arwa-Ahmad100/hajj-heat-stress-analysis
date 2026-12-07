@@ -157,17 +157,19 @@ def load_database_data(conn, location):
         )
 
         df = df.rename(columns={
-            "valid_time_utc": "Time",
-            "temperature_c": "Temperature (°C)",
-            "relative_humidity_pct": "Humidity (%)",
-            "revision": "Forecast Revision"
+        "valid_time_utc": "Time",
+        "temperature_c": "Temperature (°C)",
+        "relative_humidity_pct": "Humidity (%)",
+        "revision": "Forecast Revision",
+        "thi_value": "THI"
         })
 
         columns = [
-            "Time",
-            "Temperature (°C)",
-            "Humidity (%)",
-            "Forecast Revision"
+        "Time",
+        "Temperature (°C)",
+        "Humidity (%)",
+        "THI",
+        "Forecast Revision"
         ]
 
     if df.empty:
@@ -199,7 +201,7 @@ def prepare_data(df, location):
         "Humidity (%)"
     ]
 
-    if data_type == "Historical":
+    if "THI" in df.columns:
         numeric_columns.append("THI")
 
     for column in numeric_columns:
@@ -370,7 +372,7 @@ def render_single_site(df):
         )
     )
 
-    if data_type == "Historical":
+    if "THI" in df.columns:
 
         col3.metric(
             "Average THI",
@@ -409,11 +411,11 @@ def render_single_site(df):
         df.set_index("Time")[["Humidity (%)"]]
     )
 
-    # Historical THI chart
-    if data_type == "Historical":
+    # THI chart
+    if "THI" in df.columns:
 
         st.subheader(
-            "Temperature-Humidity Index (THI)"
+            f"{data_type} Temperature-Humidity Index (THI)"
         )
 
         if df["THI"].notna().any():
@@ -487,7 +489,7 @@ def render_site_comparison(df):
         "Humidity (%)"
     ]
 
-    if data_type == "Historical":
+    if "THI" in df.columns:
         columns.append("THI")
 
     summary = df.groupby("Site")[columns].mean()
@@ -529,7 +531,7 @@ def render_site_comparison(df):
     )
 
     # THI comparison
-    if data_type == "Historical":
+    if "THI" in df.columns:
 
         st.subheader("THI Comparison")
 

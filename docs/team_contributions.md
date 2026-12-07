@@ -67,11 +67,21 @@ Add a row when there is a real commit, PR, or review. Link it.
 **Development and verification notes:**
 
 - Dashboard development was carried out by Member 4 with assistance from ChatGPT.
-- Dashboard features were manually tested using saved sample data.
-- Database query unit tests used mocked connections.
-- The full local test suite passed: 286 tests.
-- Live PostgreSQL integration and end-to-end data refresh verification are pending.
-- Team-member review is pending.
+- Dashboard features were manually tested using both saved sample data and PostgreSQL.
+- Successfully established a local PostgreSQL 17 environment on Windows for dashboard integration testing.
+- Verified integration with the database components developed by Member 2 and the processing components developed by Member 3.
+- Integrated forecast THI visualization using Member 3's `latest_forecast_thi` database view.
+- Verified historical weather and THI visualization using 72 historical sample records.
+- Verified forecast visualization using 432 stored forecast revision records from two collection runs.
+- Verified that 216 additional forecast revisions were inserted without reinserting the 216 existing records.
+- Successfully displayed updated forecasts, THI values, and forecast revision numbers in the dashboard.
+- Verified single-site analysis, multi-site comparison, date filtering, and dashboard refresh functionality.
+- Updated dashboard query unit tests to include forecast THI retrieval.
+- Dashboard query unit tests: 2 passed in 4.48 seconds.
+- Full local test suite: 286 passed in 3.09 seconds on 2026-12-05.
+- Local database integration was verified using native PostgreSQL rather than Docker.
+- Final branch integration, independent automatic data refresh verification, and team-member review are pending.
+
 
 ### Reviews of Member 1's PRs
 
