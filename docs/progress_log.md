@@ -1,6 +1,6 @@
 # Progress log
 
-> **Status:** Record of completed work, taken from `git log`. Each phase lists only what was executed and checked. Updated 2026-12-01.
+> **Status:** Record of completed work, taken from `git log`. Each phase lists only what was executed and checked. Updated 2026-12-05.
 
 | Phase | Commit(s) | Branch | Tests after the phase |
 |---|---|---|---|
@@ -12,8 +12,11 @@
 | Task 1.5: NASA POWER and cross-source comparison | `bb764ec` | same | 250 passed |
 | Documentation for GitHub | `7db363d` | same | 250 passed |
 | Task 1.6: GASTAT Hajj statistics | see `git log` ("feat: add verified GASTAT Hajj seasonal statistics") | same | 284 passed |
+| Phase 5: Streamlit dashboard | `c181d51`, `9664868`, `d36d4b6`, `b1419f3`, `47b2d40`, `7d7777b`, `f2e9059` | `feature/dashboard` | 286 passed |
 
 All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, Windows). Live API calls were made separately, and their results are kept as small samples in `data/samples/` (see `data/samples/README.md`).
+
+Phase 5 tests were run locally on Windows using `python -m pytest` (Python 3.15.2, Streamlit 1.68.0). The dashboard query tests used mocked database connections.
 
 ---
 
@@ -147,6 +150,65 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
   - The Arabic 1444 PDF and the 1446 report confirm the numbers but not all the labels.
   - Source discrepancies are documented: the 1445 sea arrivals, and a typing error in the 1446 release body.
 
+
+## Phase 5: Streamlit dashboard
+
+- **Goal:** Build an interactive dashboard for historical and forecast weather analysis across Mina, Muzdalifah, and Arafat, with PostgreSQL integration and automatic data refresh.
+- **Main files:**
+  - `dashboard/app.py`;
+  - `dashboard/queries.py`;
+  - `tests/test_dashboard.py`;
+  - `requirements.txt`.
+- **Done:**
+  - Interactive Streamlit dashboard.
+  - Historical ERA5-Land and ECMWF IFS forecast visualization.
+  - Temperature, relative humidity, historical THI, and forecast THI visualization.
+  - Single-site analysis and multi-site comparison.
+  - Data source, data type, location, and date range filters.
+  - Summary metrics, interactive charts, and weather data tables.
+  - Manual refresh and automatic refresh with configurable intervals of 15, 30, and 60 seconds.
+  - Timestamps displayed in Saudi Arabia time (Asia/Riyadh).
+  - Read-only PostgreSQL queries for historical weather and latest forecast revisions.
+  - Integration with Member 3's `latest_forecast_thi` database view.
+  - Display of forecast revision numbers and updated THI values.
+  - Handling of missing data and unavailable database connections.
+  - Streamlit dependency added to `requirements.txt`.
+  - Clear distinction between saved sample data and database data.
+- **Verification (2026-12-04 to 2026-12-05):**
+  - Dashboard features manually tested using saved sample data and PostgreSQL.
+  - Local PostgreSQL 17 connection successfully established.
+  - Database schema and forecast THI view initialized using the database and processing components developed by Members 2 and 3.
+  - Loaded 72 historical sample records, with 24 records per site.
+  - Successfully calculated and stored THI for all 72 historical records using Member 3's processing module.
+  - Collected and loaded 216 valid forecast records on 2026-12-04.
+  - Collected another 216 valid forecast records on 2026-12-05, including 51 first observations and 165 changed forecasts.
+  - No missing values, invalid values, or duplicate keys were reported in the second collection.
+  - Forecast loader processed 432 revision records: 216 inserted and 216 already present.
+  - Dashboard successfully displayed updated forecasts, THI values, and forecast revision 2.
+  - The available forecast date range extended to 2026-12-08.
+  - Historical and forecast single-site analysis and multi-site comparison verified.
+  - Manual and automatic dashboard refresh functionality tested.
+  - Dashboard query unit tests updated to verify forecast THI retrieval: 2 passed in 4.48 seconds.
+  - Full local test suite: 286 passed in 3.09 seconds.
+  - Environment: Windows, Python 3.15.2, Streamlit 1.68.0, PostgreSQL 17, and psycopg.
+- **Commits:**
+  - `c181d51`: Initial dashboard and database queries.
+  - `9664868`: Dashboard query unit tests.
+  - `d36d4b6`: PostgreSQL integration code and manual refresh.
+  - `b1419f3`: Historical and forecast visualization.
+  - `47b2d40`: Configurable automatic refresh.
+  - `7d7777b`: Multi-site comparison.
+  - `f2e9059`: Streamlit dependency.
+  - `9e7b918`: Forecast THI integration, PostgreSQL verification, and updated dashboard tests.
+- **Limits:**
+  - Historical technical samples do not represent actual Hajj-season data.
+  - Saved forecast samples are not live forecasts.
+  - Mina and Muzdalifah share the same ERA5-Land grid cell.
+  - Local integration was tested using native PostgreSQL rather than Docker.
+  - Database and processing components were temporarily extracted from team branches without merging them into the dashboard branch.
+  - Updated database records were successfully displayed, but automatic display of newly inserted records without user interaction requires separate verification.
+- **Remaining:** Final team branch integration, independent automatic data refresh verification, peer review, and final demo.
+
 ---
 
 ## Not started yet
@@ -154,5 +216,24 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
 - PostgreSQL schema and UPSERT (Member 2).
 - Cleaning and validation layer, and THI on real data (Member 3).
 - Scheduler and Docker (Member 3).
-- Streamlit dashboard (Member 4).
 - Report and demo.
+
+## Pending integration and verification
+
+- Final integration of the database, processing, and dashboard branches.
+- Independent verification of automatic dashboard refresh after new database records are inserted, without user interaction (Member 4).
+- Docker-based integration and scheduler verification with the complete team project.
+- Team-member peer review.
+- Final report and live demo.
+
+### Dashboard Integration Verification – 2026-12-08
+
+- Successfully verified the Streamlit dashboard connection to the local PostgreSQL database.
+- Collected 216 new forecast records for Mina, Muzdalifah, and Arafat.
+- All 216 records passed data quality validation, with no missing values, invalid values, or duplicate keys.
+- Successfully inserted 216 new forecast records into PostgreSQL, bringing the total stored forecast revisions to 648.
+- Verified that the dashboard displayed the newly available forecast data through December 11, 2026.
+- Verified that the automatic periodic refresh updated the dashboard without manual interaction.
+- Automatic ingestion-to-dashboard refresh during an active refresh cycle remains to be independently verified.
+
+**Environment:** Local PostgreSQL 17 and Streamlit.

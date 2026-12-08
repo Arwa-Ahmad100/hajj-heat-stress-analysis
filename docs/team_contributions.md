@@ -16,7 +16,7 @@
 | Member 1 (Arwa Ahmed) | Data collection and APIs | `9567084`, `601e1d0`, `0fa15e4`, `6a8ee25`, `d8dfe70`, `706e9d6`, `bb764ec` | `setup/project-structure`, `feature/open-meteo-historical` | PR #1 (Phase 0, open). Phase 1 PR: see below | — | — (pending) |
 | Member 2 | Database and SQL | — | — | — | — | — |
 | Member 3 | Processing, Docker, scheduler, THI | — | — | — | — | — |
-| Member 4 | Dashboard and integration | — | — | — | — | — |
+| Member 4 | Dashboard and integration | `c181d51`, `9664868`, `d36d4b6`, `b1419f3`, `47b2d40`, `7d7777b`, `f2e9059` | `feature/dashboard` | Not opened yet | — | — (pending) |
 
 Notes:
 - `src/processing/calculate_thi.py` and `src/processing/cross_source_comparison.py` sit in Member 3's area. They were written by Member 1 as part of Phase 0 and Task 1.5. Member 3 should review them and take over ownership.
@@ -56,7 +56,42 @@ Add a row when there is a real commit, PR, or review. Link it.
 
 | Date | Task | Commit / PR | Review |
 |---|---|---|---|
-| | | | |
+| 2026-12-04 | Initial Streamlit dashboard and read-only database queries | `c181d51` | Pending |
+| 2026-12-04 | Unit tests for dashboard database queries (2 passed) | `9664868` | Pending |
+| 2026-12-04 | PostgreSQL integration code and manual refresh option | `d36d4b6` | Pending |
+| 2026-12-04 | Historical and forecast weather visualization | `b1419f3` | Pending |
+| 2026-12-04 | Automatic dashboard refresh with configurable intervals | `47b2d40` | Pending |
+| 2026-12-04 | Multi-site weather comparison dashboard | `7d7777b` | Pending |
+| 2026-12-04 | Streamlit dependency and full test suite verification (286 passed) | `f2e9059` | Pending |
+| 2026-12-07 | Forecast THI integration, PostgreSQL verification, and full test suite (286 passed) | `9e7b918` | Pending |
+
+**Additional integration verification (2026-12-08):**
+
+- Verified successful PostgreSQL connectivity and dashboard data retrieval.
+- Tested the integration using 216 newly collected forecast records.
+- Confirmed that the dashboard displayed the updated forecast date range.
+- Verified automatic periodic dashboard refresh.
+- Documented the integration test results and remaining verification requirements.
+
+
+**Development and verification notes:**
+
+- Dashboard development was carried out by Member 4 with assistance from ChatGPT.
+- Dashboard features were manually tested using both saved sample data and PostgreSQL.
+- Successfully established a local PostgreSQL 17 environment on Windows for dashboard integration testing.
+- Verified integration with the database components developed by Member 2 and the processing components developed by Member 3.
+- Integrated forecast THI visualization using Member 3's `latest_forecast_thi` database view.
+- Verified historical weather and THI visualization using 72 historical sample records.
+- Verified forecast visualization using 432 stored forecast revision records from two collection runs.
+- Verified that 216 additional forecast revisions were inserted without reinserting the 216 existing records.
+- Successfully displayed updated forecasts, THI values, and forecast revision numbers in the dashboard.
+- Verified single-site analysis, multi-site comparison, date filtering, and dashboard refresh functionality.
+- Updated dashboard query unit tests to include forecast THI retrieval.
+- Dashboard query unit tests: 2 passed in 4.48 seconds.
+- Full local test suite: 286 passed in 3.09 seconds on 2026-12-05.
+- Local database integration was verified using native PostgreSQL rather than Docker.
+- Final branch integration, independent automatic data refresh verification, and team-member review are pending.
+
 
 ### Reviews of Member 1's PRs
 
