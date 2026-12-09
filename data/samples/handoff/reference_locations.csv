@@ -1,0 +1,4 @@
+location_key,name,latitude,longitude,point_role,coordinate_source,source_feature_type,accessed
+mina,Mina,21.413333,39.893889,representative point for weather requests,GeoNames 103915,PPL (populated place),2026-12-01
+muzdalifah,Muzdalifah,21.367778,39.9425,representative point for weather requests,GeoNames 410077,SRLG (religious site),2026-12-01
+arafat,Arafat,21.353611,39.978889,representative point for weather requests,GeoNames 411337,SRLG (religious site),2026-12-01

@@ -1,7 +1,7 @@
-# Phase 0 dependencies. Each one is installed and used by code in this repository.
-# Add more libraries only when a phase needs them, and document why here.
+# Dependencies for the code in this repository (Phases 0–1). The first three lines are used by current code.
+# pandas is listed for the planned Phase 3 cleaning layer and is not imported yet. Add a library only when code uses it, and say why here.
 
-pandas>=2.0        # data cleaning and transformations (Phase 3)
-requests>=2.31     # HTTP calls to Open-Meteo, NASA POWER (Phase 1)
-pytest>=8.0        # automated tests
-tzdata             # IANA time zones for zoneinfo on Windows (Asia/Riyadh <-> UTC, Phase 1); already installed with pandas
+requests>=2.31     # HTTP calls: the collectors and src/ingestion/http_client.py (used now)
+pytest>=8.0        # automated tests (used now)
+tzdata             # IANA time-zone data for zoneinfo (Asia/Riyadh <-> UTC). Needed on Windows, which has no system time-zone database. pandas 2.x also depends on it.
+pandas>=2.0        # planned for the Phase 3 cleaning layer. No current code imports it.
