@@ -2,9 +2,9 @@
 
 > **Scope:** the data collection layer only. Database loading, cleaning and THI on real data, the scheduler, Docker, and the dashboard are **not** part of this handoff.
 >
-> **Verified (2026-12-09, offline):** `scripts/ingestion_smoke_test.py` passes **96/96 checks** (exit code 0). `python -m pytest` passes **293 tests** in the working tree. Of these, 284 are in the committed history up to Task 1.6, and 9 are in the new smoke-test file, which is not committed yet. `scripts/build_handoff_samples.py` rebuilds the files in `data/samples/handoff/`; the only differences are CRLF line endings from Windows.
+> **Verified (2026-12-09, offline):** `scripts/ingestion_smoke_test.py` passes **96/96 checks** (exit code 0). `python -m pytest` passes **293 tests** in the working tree. Of these, 284 are in the history up to Task 1.6, and 9 are in the new smoke-test file. Task 1.7 is committed as `c982fa0` on `feature/task-1-7-handoff`, and it is submitted for review in **PR #6** (open, targets `main`, not merged). `scripts/build_handoff_samples.py` rebuilds the files in `data/samples/handoff/`; the only differences are CRLF line endings from Windows.
 >
-> **Not verified here:** any database load (no PostgreSQL yet), THI on collected data, and the live APIs (they must be run on a machine with internet access). The Windows run with Python 3.11.9 is pending.
+> **Not verified here:** any database load (no PostgreSQL yet), THI on collected data, and the live APIs (they must be run on a machine with internet access). The pytest run on Windows 10/11 with Python 3.11.9 passed 293 tests, 0 failed.
 >
 > **Data rules:** `docs/data_contract.md` (section 0 for the summary by data kind, section 12 for open decisions).
 

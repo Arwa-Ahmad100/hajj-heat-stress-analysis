@@ -19,13 +19,13 @@ The project collects weather data for the three Hajj sites from open, documented
 | GASTAT seasonal statistics (5 metrics × 3 seasons) | Checked against the official releases (`docs/gastat_hajj_statistics.md`) |
 | THI formula | Unit tested |
 | Repository | Phase 0 (PR #1) and Phase 1 (PR #2) merged into `main`. PRs #3 (Database), #4 (Processing) and #5 (Dashboard) are open and not reviewed here. |
-| Data handoff for Members 2–4 (Task 1.7) | Ready locally, **not committed yet**. Windows run pending. |
+| Data handoff for Members 2–4 (Task 1.7) | Committed as `c982fa0` on `feature/task-1-7-handoff` and pushed. **PR #6 is open** (targets `main`, not merged). |
 | PostgreSQL schema and UPSERT | Not started (Member 2) |
 | Cleaning layer and THI on real data | Not started (Member 3) |
 | Scheduler and Docker | Not started (Member 3) |
 | Streamlit dashboard | Not started (Member 4) |
 
-**Evidence (2026-12-09, offline):** `python -m pytest` passes 293 tests in the working tree. Of these, 284 are in the committed history up to Task 1.6 (commit `8da6e4d`), and 9 are in the Task 1.7 smoke-test file, which is not committed yet. This run was on a Linux copy; the Windows run with Python 3.11.9 is pending. `python -m scripts.ingestion_smoke_test` passes 96 of 96 checks. The smoke check tests the collector outputs only, not PostgreSQL.
+**Evidence:** on Windows 10/11 with Python 3.11.9, `python -m pytest` passed 293 tests, 0 failed (run by the project owner in PowerShell). Of these, 284 are in the history up to Task 1.6 (commit `8da6e4d`), and 9 were added in Task 1.7 (commit `c982fa0`). `python -m scripts.ingestion_smoke_test` passed 96 of 96 checks. The smoke check tests the collector outputs only, not PostgreSQL.
 
 Requirement-by-requirement evidence: `docs/requirements_traceability.md`. Phase history: `docs/progress_log.md`.
 

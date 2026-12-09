@@ -18,7 +18,7 @@ Member 1 is responsible for **Data Collection & APIs**: the collectors for Open-
 | Task 1.5: NASA POWER | `bb764ec` | same | NASA POWER collector and cross-source comparison |
 | Task 1.6: GASTAT statistics | `8da6e4d` ("feat: add verified GASTAT Hajj seasonal statistics") | same | Official seasonal values, source checks |
 | Documentation for GitHub | `7db363d` | same | Documentation update |
-| Task 1.7: handoff package | **not committed yet** | planned: `feature/task-1-7-handoff` (not created) | Handoff document, data contract v0.6, smoke test, handoff samples |
+| Task 1.7: handoff package | `c982fa0` | `feature/task-1-7-handoff` (pushed; PR #6 open, not merged) | Handoff document, data contract v0.6, smoke test, handoff samples |
 
 Authors of these commits: **to verify** with `git log --format="%h %an <%ae> %s"`. This has not been checked in these docs.
 
@@ -28,7 +28,7 @@ Authors of these commits: **to verify** with `git log --format="%h %an <%ae> %s"
 |---|---|---|---|
 | PR #1 | Phase 0 | merged into `main` | none recorded |
 | PR #2 | Phase 1: `feature/open-meteo-historical`, Tasks 1.1–1.6 | merged into `main` | none recorded |
-| Task 1.7 | not yet pushed; no PR | local only | — |
+| Task 1.7 | PR #6 (open, targets `main`, not merged) | `feature/task-1-7-handoff`, commit `c982fa0` | — |
 
 No team-member review of Member 1's work is recorded in these docs. The project rules (`CLAUDE.md`, section 6) require one.
 
@@ -80,6 +80,6 @@ Add a row to the tables below when there is a real commit, pull request or revie
 |---|---|---|---|
 | PR #1, Phase 0 | not recorded | | |
 | PR #2, Phase 1 (`feature/open-meteo-historical`) | not recorded | | |
-| Task 1.7 | not yet opened | | |
+| PR #6, Task 1.7 | not reviewed yet (open, not merged) | | |
 
 Details per phase: `docs/progress_log.md`.
