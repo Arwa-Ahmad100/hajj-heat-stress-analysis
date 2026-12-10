@@ -32,6 +32,7 @@ Not done here (by design):
 """
 
 import csv
+import math
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -53,6 +54,14 @@ KNOWN_WEATHER_SOURCES = (
     ("nasa-power", "merra2", "historical"),
     ("open-meteo-forecast", "ecmwf_ifs", "forecast"),
 )
+
+# Each source has one elevation meaning (data_contract.md sections 3 and 9). The handoff CSV carries it
+# as elevation_m + elevation_kind; the kind must match the source, and the value goes to the matching column.
+ELEVATION_BY_SOURCE = {
+    ("open-meteo-historical", "era5_land"): (
+        "elevation_used_for_downscaling_m", "90 m DEM at requested point (downscaling)"),
+    ("nasa-power", "merra2"): ("elevation_reported_m", "reported by API (grid cell)"),
+}
 
 WEATHER_REQUIRED = ("location_key", "source", "model", "data_type", "timestamp_utc", "is_valid", "retrieved_at_utc")
 STAT_REQUIRED = ("season_key", "metric_code", "metric_value", "geographic_scope", "source", "data_type")
@@ -94,8 +103,16 @@ def _optional_utc(value: Any, field: str) -> Optional[datetime]:
     return None if value in (None, "") else _utc(value, field)
 
 
-def _optional_float(value: Any) -> Optional[float]:
-    return None if value in (None, "") else float(value)
+def _optional_float(value: Any, field: str) -> Optional[float]:
+    if value in (None, ""):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise LoadError(f"{field}: expected a number, got {value!r}") from exc
+    if not math.isfinite(number):
+        raise LoadError(f"{field}: must be finite, got {value!r}")
+    return number
 
 
 def _bool(value: Any, field: str) -> bool:
@@ -122,6 +139,35 @@ def _date(value: Any) -> Optional[date]:
     if isinstance(value, date):
         return value
     return date.fromisoformat(value)
+
+
+def _elevation_columns(record: Dict[str, Any]) -> Dict[str, Optional[float]]:
+    """Elevation values for the two weather_readings columns, with provenance kept.
+
+    Accepts the contract columns directly, or the handoff pair elevation_m + elevation_kind.
+    The handoff pair is stored only in the column that matches its kind for that source.
+    """
+    columns = {
+        "elevation_used_for_downscaling_m": _optional_float(
+            record.get("elevation_used_for_downscaling_m"), "elevation_used_for_downscaling_m"),
+        "elevation_reported_m": _optional_float(record.get("elevation_reported_m"), "elevation_reported_m"),
+    }
+    if record.get("elevation_m") in (None, ""):
+        return columns
+    source_key = (record["source"], record["model"])
+    if source_key not in ELEVATION_BY_SOURCE:
+        raise LoadError(f"elevation_m is given for {source_key}, which has no documented elevation meaning")
+    column, expected_kind = ELEVATION_BY_SOURCE[source_key]
+    given_kind = record.get("elevation_kind")
+    if given_kind in (None, ""):
+        raise LoadError(f"elevation_m for {source_key} has no elevation_kind; the kind says what the elevation is")
+    if given_kind != expected_kind:
+        raise LoadError(f"elevation_kind {given_kind!r} is not the kind for {source_key} ({expected_kind!r})")
+    value = _optional_float(record["elevation_m"], "elevation_m")
+    if columns[column] is not None and columns[column] != value:
+        raise LoadError(f"{column} ({columns[column]}) and elevation_m ({value}) disagree")
+    columns[column] = value
+    return columns
 
 
 def season_for(timestamp_utc: datetime) -> Tuple[Optional[str], Optional[int]]:
@@ -156,9 +202,12 @@ def prepare_weather_record(record: Dict[str, Any]) -> Dict[str, Any]:
         )
     timestamp = _utc(record["timestamp_utc"], "timestamp_utc")
     season_key, day = season_for(timestamp)
-    given_season = record.get("hajj_season")
-    if given_season not in (None, "") and str(given_season) != season_key:
-        raise LoadError(f"hajj_season {given_season!r} does not match the season window of {timestamp.isoformat()}")
+    # The handoff CSV names the season season_key; the older contract name is hajj_season. Both are checked.
+    for field in ("hajj_season", "season_key"):
+        given_season = record.get(field)
+        if given_season not in (None, "") and str(given_season) != season_key:
+            raise LoadError(f"{field} {given_season!r} does not match the season window of {timestamp.isoformat()} "
+                            f"(expected {season_key or 'no documented season'})")
     given_day = record.get("dhu_al_hijjah_day")
     if given_day not in (None, "") and int(given_day) != day:
         raise LoadError(f"dhu_al_hijjah_day {given_day!r} does not match {timestamp.isoformat()} (expected {day})")
@@ -168,14 +217,13 @@ def prepare_weather_record(record: Dict[str, Any]) -> Dict[str, Any]:
         "season_key": season_key,
         "dhu_al_hijjah_day": day,
         "timestamp_utc": timestamp,
-        "temperature_c": _optional_float(record.get("temperature_c")),
-        "relative_humidity_pct": _optional_float(record.get("relative_humidity_pct")),
+        "temperature_c": _optional_float(record.get("temperature_c"), "temperature_c"),
+        "relative_humidity_pct": _optional_float(record.get("relative_humidity_pct"), "relative_humidity_pct"),
         "is_valid": _bool(record["is_valid"], "is_valid"),
         "quality_issues": _issues(record.get("quality_issues")),
-        "grid_cell_latitude": _optional_float(record.get("grid_cell_latitude")),
-        "grid_cell_longitude": _optional_float(record.get("grid_cell_longitude")),
-        "elevation_used_for_downscaling_m": _optional_float(record.get("elevation_used_for_downscaling_m")),
-        "elevation_reported_m": _optional_float(record.get("elevation_reported_m")),
+        "grid_cell_latitude": _optional_float(record.get("grid_cell_latitude"), "grid_cell_latitude"),
+        "grid_cell_longitude": _optional_float(record.get("grid_cell_longitude"), "grid_cell_longitude"),
+        **_elevation_columns(record),
         "retrieved_at_utc": _utc(record["retrieved_at_utc"], "retrieved_at_utc"),
     }
 

@@ -21,4 +21,17 @@ All files here are **real outputs** of the project code. Nothing is synthetic. E
 
 Reports (`*_quality_report.json` and the comparison) are overwritten when their commands are run again. A rerun gives a new `retrieved_at_utc`. The values are identical as long as the provider has not revised its data; this was checked for season 1446 on 2026-12-01.
 
+## Handoff package for Members 2–4 (Task 1.7)
+
+Small, real extracts for the database, processing, and dashboard work are in `handoff/`. Read `handoff/README.md` for the file list, and `docs/data_collection_handoff.md` for the columns, limitations, and reproduction steps.
+
+| File | What it gives |
+|---|---|
+| `handoff/historical_readings_1446_arafah_day.csv` | Day of Arafah 1446, ERA5-Land and NASA POWER side by side (144 rows) |
+| `handoff/forecast_records_sample.csv` | First 12 forecast hours per site, ECMWF IFS (36 rows) |
+| `handoff/forecast_revisions_sample.jsonl`, `handoff/forecast_runs_sample.jsonl` | Revision and run-log lines from the forecast store |
+| `handoff/reference_locations.csv`, `handoff/reference_hajj_seasons.csv`, `handoff/reference_sources.csv` | Site, season, and source reference tables. `reference_sources.csv` labels `best_match` as `TEST_ONLY / MODEL_COMPARISON_ONLY`. |
+
+GASTAT seasonal values are in `gastat_hajj_statistics.csv` above, not in `handoff/`.
+
 Attribution: Open-Meteo data is under CC BY 4.0. For NASA POWER, see `docs/nasa_power.md`, section 8.

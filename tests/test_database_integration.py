@@ -29,6 +29,7 @@ from src.ingestion import gastat_hajj
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_SQL = ROOT / "sql" / "hajj_schema.sql"
 WEATHER_CSV = ROOT / "data" / "samples" / "hajj_1446_era5_land_arafah_day_sample.csv"
+HANDOFF_CSV = ROOT / "data" / "samples" / "handoff" / "historical_readings_1446_arafah_day.csv"
 GASTAT_CSV = ROOT / "data" / "samples" / "gastat_hajj_statistics.csv"
 
 TEST_URL = os.environ.get("TEST_DATABASE_URL")
@@ -88,6 +89,25 @@ def test_weather_sample_loads_once_and_reruns_change_nothing(conn):
         "WHERE l.location_key = 'arafat' AND w.timestamp_utc = '2025-06-04T21:00:00+00:00'"
     ).fetchone()
     assert (float(stored[0]), float(stored[1]), stored[2], stored[3], stored[4]) == (31.2, 41.0, 9, "1446", "era5_land")
+
+
+def test_handoff_sample_loads_once_and_keeps_both_elevation_meanings(conn):
+    rows = db.read_weather_csv(HANDOFF_CSV)
+    assert db.upsert_weather_readings(conn, rows) == db.LoadResult(inserted=144)
+    assert db.upsert_weather_readings(conn, rows) == db.LoadResult(unchanged=144)
+    assert count(conn, "weather_readings") == 144
+    era5 = conn.execute(
+        "SELECT COUNT(*), COUNT(elevation_used_for_downscaling_m), COUNT(elevation_reported_m) FROM weather_readings "
+        "JOIN weather_sources USING (source_id) WHERE model = 'era5_land'"
+    ).fetchone()
+    assert era5 == (72, 72, 0)
+    nasa = conn.execute(
+        "SELECT COUNT(*), COUNT(elevation_used_for_downscaling_m), COUNT(elevation_reported_m), "
+        "MIN(elevation_reported_m), MAX(elevation_reported_m) FROM weather_readings "
+        "JOIN weather_sources USING (source_id) WHERE model = 'merra2'"
+    ).fetchone()
+    assert (nasa[0], nasa[1], nasa[2]) == (72, 0, 72)
+    assert float(nasa[3]) == float(nasa[4]) == 592.96
 
 
 def test_changed_value_updates_only_that_row(conn):

@@ -1,0 +1,4 @@
+season_key,hijri_year,first_dhu_al_hijjah,day_of_arafah,local_start,local_end_inclusive,local_timezone,window_start_utc,window_end_utc_exclusive,expected_hours,date_source
+1444,1444,2023-06-19,2023-06-27,2023-06-26,2023-07-01,Asia/Riyadh,2023-06-25T21:00:00+00:00,2023-07-01T21:00:00+00:00,144,https://saudigazette.com.sa/article/633482
+1445,1445,2024-06-07,2024-06-15,2024-06-14,2024-06-19,Asia/Riyadh,2024-06-13T21:00:00+00:00,2024-06-19T21:00:00+00:00,144,https://saudigazette.com.sa/article/643395
+1446,1446,2025-05-28,2025-06-05,2025-06-04,2025-06-09,Asia/Riyadh,2025-06-03T21:00:00+00:00,2025-06-09T21:00:00+00:00,144,https://saudigazette.com.sa/article/652200

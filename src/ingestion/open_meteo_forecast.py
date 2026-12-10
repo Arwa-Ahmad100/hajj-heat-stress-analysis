@@ -352,9 +352,9 @@ def collect(
             meta_after = fetch_model_metadata(model, session=http)
             model_metadata = {"before_request": meta_before, "after_request": meta_after}
             path = save_raw(raw_dir, location, params, result, retrieved_at, run_id, model_metadata, purpose)
-            raw_files[key] = str(path)
+            raw_files[key] = path.as_posix()  # forward slashes: portable to Linux/Docker and the database
             sites[key] = {
-                "raw_file": str(path),
+                "raw_file": path.as_posix(),
                 "retrieved_at_utc": retrieved_at.isoformat(),
                 "hours": len(site_records),
                 "valid": sum(r["is_valid"] for r in site_records),

@@ -1,9 +1,9 @@
-# Phase 0 dependencies. Each one is installed and used by code in this repository.
-# Add more libraries only when a phase needs them, and document why here.
+# Python dependencies for Hajj Heat Stress Analysis
+# Data ingestion, PostgreSQL, processing, and tests
 
-pandas>=2.0        # data cleaning and transformations (Phase 3)
-requests>=2.31     # HTTP calls to Open-Meteo, NASA POWER (Phase 1)
-pytest>=8.0        # automated tests
-psycopg[binary]>=3.2  # PostgreSQL driver for src/database (Phase 2); binary wheels need no compiler or local libpq
-pandera>=0.20       # DataFrame validation schemas for the processing stage (src/processing/schemas.py, Member 3)
-tzdata             # IANA time zones for zoneinfo on Windows (Asia/Riyadh <-> UTC, Phase 1); already installed with pandas
+pandas>=2.0
+requests>=2.31
+pytest>=8.0
+psycopg[binary]>=3.2
+pandera>=0.20
+tzdata

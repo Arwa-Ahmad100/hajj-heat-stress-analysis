@@ -1,19 +1,23 @@
 # Progress log
 
-> **Status:** Record of completed work, taken from `git log`. Each phase lists only what was executed and checked. Updated 2026-12-01.
+> **Status:** Record of completed work. Each phase lists only what was executed and checked. Commit hashes come from `git log`. Updated 2026-12-10 (Task 1.7 committed as `c982fa0`; PR #6 and PR #7 merged into `main`).
 
 | Phase | Commit(s) | Branch | Tests after the phase |
 |---|---|---|---|
-| Phase 0: Project setup | `9567084`, `601e1d0` | `setup/project-structure` (PR #1) | 61 passed |
+| Phase 0: Project setup | `9567084`, `601e1d0` | `setup/project-structure` (PR #1, merged) | 61 passed |
 | Task 1.1: Historical collector | `0fa15e4` | `feature/open-meteo-historical` | 102 passed |
 | Task 1.2: Model and Hajj dates | `6a8ee25` | same | 102 passed |
 | Task 1.3: Historical season collection | `d8dfe70` | same | 133 passed |
 | Task 1.4: Forecast collector and change tracking | `706e9d6` | same | 214 passed |
 | Task 1.5: NASA POWER and cross-source comparison | `bb764ec` | same | 250 passed |
 | Documentation for GitHub | `7db363d` | same | 250 passed |
-| Task 1.6: GASTAT Hajj statistics | see `git log` ("feat: add verified GASTAT Hajj seasonal statistics") | same | 284 passed |
+| Task 1.6: GASTAT Hajj statistics | `8da6e4d` ("feat: add verified GASTAT Hajj seasonal statistics") | same | 284 passed |
+| Member 3: processing, scheduler and Docker | `04a6e13`, `efd1df9`, `7facd6b`, `b0e6637`, `7da119c`, `5db69eb`, plus the ETL documentation commit | `feature/processing-cleaning` | 678 passed, 8 skipped, on the branch before its integration with `main` (not validation of the integrated code) |
+| Task 1.7: handoff package and documentation | `c982fa0` (pushed to `feature/task-1-7-handoff`) | `feature/task-1-7-handoff`; PR #6 merged into `main` | 293 passed on Windows 10/11, Python 3.11.9 (284 through Task 1.6 + 9 added in Task 1.7) |
 
-All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, Windows). Live API calls were made separately, and their results are kept as small samples in `data/samples/` (see `data/samples/README.md`).
+The Phase 1 branch `feature/open-meteo-historical` was merged into `main` through PR #2 (merged on GitHub). Phase 0 was merged through PR #1 (merged on GitHub). PR #6 (Task 1.7) and PR #7 (integration of Member 3's processing branch with `main`) are merged into `main`. Open pull requests from other members, #3 (Database), #4 (Processing), and #5 (Dashboard), are not reviewed in this log.
+
+The tests in the table are offline (`.venv\Scripts\python.exe -m pytest`). The counts for Phases 0–1 were recorded on Windows with Python 3.11.9. The 293 count for Task 1.7 was run on Windows 10/11 with Python 3.11.9 by the project owner in PowerShell: 293 passed, 0 failed. Live API calls were made separately, and their results are kept as small samples in `data/samples/` (see `data/samples/README.md`).
 
 ---
 
@@ -141,7 +145,7 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
   - 60 swapped-value checks on the real documents gave 0 false matches.
   - Both identities hold in all three seasons.
   - Tests: 284 passed.
-- **Commit:** `feat: add verified GASTAT Hajj seasonal statistics`.
+- **Commit:** `8da6e4d` ("feat: add verified GASTAT Hajj seasonal statistics").
 - **Limits:**
   - The values are kept by hand in the reference table.
   - The Arabic 1444 PDF and the 1446 report confirm the numbers but not all the labels.
@@ -160,6 +164,29 @@ All tests run offline with `.venv\Scripts\python.exe -m pytest` (Python 3.11.9, 
 - **Verification:** 678 tests passed, 8 skipped. Live Docker run: 216 forecast hours loaded, second collection wrote 0 revisions, 72 THI values stored.
 - **Commits:** `04a6e13`, `efd1df9`, `b0e6637`, `7da119c`, `5db69eb`, and the documentation commit.
 - **Limits:** see `docs/etl_processing.md` section 9.
+- **Scope of these results:** they were produced on `feature/processing-cleaning` before its integration with `main`. They do not validate the integrated code; the integrated code needs its own test run.
+
+## Task 1.7: Handoff package and documentation (committed as `c982fa0`)
+
+- **Goal:** make the data collection layer usable by Members 2–4: handoff samples, a data contract, and reproducible offline checks.
+- **Status:** committed as `c982fa0` on branch `feature/task-1-7-handoff` and pushed to GitHub. **PR #6 is merged into `main`.**
+- **Main files:**
+  - new: `docs/data_collection_handoff.md`, `scripts/ingestion_smoke_test.py`, `tests/test_ingestion_smoke_test.py`, `scripts/build_handoff_samples.py`, `data/samples/handoff/`;
+  - changed: `src/ingestion/open_meteo_forecast.py` and `tests/test_open_meteo_forecast.py` (raw file paths written with forward slashes);
+  - documentation: `docs/data_contract.md` (v0.6), `README.md`, `data/samples/README.md`, `requirements.txt` comments, `docs/team_contributions.md`, `docs/requirements_traceability.md`, `docs/data_quality.md`, `docs/er_diagram.md`.
+- **Done:**
+  - The reference registry (`reference_sources.csv`) has a `usage` column. `best_match` is labelled `TEST_ONLY / MODEL_COMPARISON_ONLY`. It is kept, and it must not be loaded automatically into the season tables.
+  - The data contract separates historical readings, NASA POWER, forecasts, forecast revisions and GASTAT, and gives PostgreSQL type proposals (section 11) and open decisions (section 12).
+  - The handoff document was checked against the code: CLI flags, raw paths, and the counts printed by the smoke test.
+- **Verification (2026-12-09, offline):**
+  - `python -m pytest` on Windows 10/11, Python 3.11.9: 293 passed, 0 failed (run by the project owner in PowerShell). 9 of these are in the smoke-test file added in `c982fa0`.
+  - `python -m scripts.ingestion_smoke_test`: 96 of 96 checks, exit code 0.
+  - `python -m scripts.build_handoff_samples`: the other handoff files match the committed samples, apart from CRLF line endings. The registry changed on purpose (new `usage` column).
+- **Limits:**
+  - No live API call in this task. The forecast issue-time probe is still pending.
+  - No database. The smoke test does not test PostgreSQL: it checks the collector outputs only.
+  - The smoke test's `weather_sources` count is 4. It includes a GASTAT entry, not `best_match` (decision 12.11).
+  - The `docs/` team and requirements tables were updated to match this state.
 
 ---
 
