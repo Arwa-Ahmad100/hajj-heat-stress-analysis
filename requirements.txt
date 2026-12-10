@@ -1,8 +1,9 @@
 # Python dependencies for Hajj Heat Stress Analysis
-# Data ingestion, database, processing, and tests.
+# Data ingestion, PostgreSQL, processing, and tests
 
 pandas>=2.0
 requests>=2.31
 pytest>=8.0
 psycopg[binary]>=3.2
+pandera>=0.20
 tzdata

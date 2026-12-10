@@ -1,0 +1,55 @@
+# Hajj heat-stress pipeline: PostgreSQL + hourly collector (Member 3).
+#
+# Start:   docker compose up -d --build
+# Logs:    docker compose logs -f collector
+# Stop:    docker compose down          (data is kept in the volume and in ./data)
+# Reset:   docker compose down -v       (DELETES the database volume; the schema is rebuilt
+#                                        from sql/ on the next start)
+#
+# Settings come from .env (copy .env.example). No password is written in this file.
+# Full guide: docs/etl_processing.md, section "Running with Docker".
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hajj_heat}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      # UTF8, required by src/database/connection.py (SQL_ASCII is refused)
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Run once, in name order, only when the volume is new and empty:
+      - ./sql/hajj_schema.sql:/docker-entrypoint-initdb.d/01_hajj_schema.sql:ro
+      - ./sql/migrations/002_forecast_thi_view.sql:/docker-entrypoint-initdb.d/02_forecast_thi_view.sql:ro
+    ports:
+      # Only this computer can connect (dashboard, pgAdmin). 5433, so a local
+      # PostgreSQL (Postgres.app) on 5432 does not clash.
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  collector:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-hajj_heat}
+      COLLECTION_INTERVAL_MINUTES: ${COLLECTION_INTERVAL_MINUTES:-60}
+    volumes:
+      # Raw responses, forecast revision store and scheduler run log survive restarts,
+      # so a restarted collector never writes the same revision twice.
+      # data/samples (in Git) is inside it too, for the one-off historical load.
+      - ./data:/app/data
+    restart: unless-stopped
+    # Time for the current step to finish after `docker compose stop`.
+    stop_grace_period: 60s
+
+volumes:
+  pgdata:

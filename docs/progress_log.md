@@ -1,6 +1,6 @@
 # Progress log
 
-> **Status:** Record of completed work. Each phase lists only what was executed and checked. Commit hashes come from `git log`. Updated 2026-12-10 (Task 1.7 committed as `c982fa0`; PR #6 open).
+> **Status:** Record of completed work. Each phase lists only what was executed and checked. Commit hashes come from `git log`. Updated 2026-12-10 (Task 1.7 committed as `c982fa0`; PR #6 and PR #7 merged into `main`).
 
 | Phase | Commit(s) | Branch | Tests after the phase |
 |---|---|---|---|
@@ -12,9 +12,10 @@
 | Task 1.5: NASA POWER and cross-source comparison | `bb764ec` | same | 250 passed |
 | Documentation for GitHub | `7db363d` | same | 250 passed |
 | Task 1.6: GASTAT Hajj statistics | `8da6e4d` ("feat: add verified GASTAT Hajj seasonal statistics") | same | 284 passed |
-| Task 1.7: handoff package and documentation | `c982fa0` (pushed to `feature/task-1-7-handoff`) | `feature/task-1-7-handoff`; PR #6 open, targets `main`, not merged | 293 passed on Windows 10/11, Python 3.11.9 (284 through Task 1.6 + 9 added in Task 1.7) |
+| Member 3: processing, scheduler and Docker | `04a6e13`, `efd1df9`, `7facd6b`, `b0e6637`, `7da119c`, `5db69eb`, plus the ETL documentation commit | `feature/processing-cleaning` | 678 passed, 8 skipped, on the branch before its integration with `main` (not validation of the integrated code) |
+| Task 1.7: handoff package and documentation | `c982fa0` (pushed to `feature/task-1-7-handoff`) | `feature/task-1-7-handoff`; PR #6 merged into `main` | 293 passed on Windows 10/11, Python 3.11.9 (284 through Task 1.6 + 9 added in Task 1.7) |
 
-The Phase 1 branch `feature/open-meteo-historical` was merged into `main` through PR #2 (merged on GitHub). Phase 0 was merged through PR #1 (merged on GitHub). Open pull requests from other members, #3 (Database), #4 (Processing), and #5 (Dashboard), are not reviewed in this log.
+The Phase 1 branch `feature/open-meteo-historical` was merged into `main` through PR #2 (merged on GitHub). Phase 0 was merged through PR #1 (merged on GitHub). PR #6 (Task 1.7) and PR #7 (integration of Member 3's processing branch with `main`) are merged into `main`. Open pull requests from other members, #3 (Database), #4 (Processing), and #5 (Dashboard), are not reviewed in this log.
 
 The tests in the table are offline (`.venv\Scripts\python.exe -m pytest`). The counts for Phases 0–1 were recorded on Windows with Python 3.11.9. The 293 count for Task 1.7 was run on Windows 10/11 with Python 3.11.9 by the project owner in PowerShell: 293 passed, 0 failed. Live API calls were made separately, and their results are kept as small samples in `data/samples/` (see `data/samples/README.md`).
 
@@ -150,10 +151,25 @@ The tests in the table are offline (`.venv\Scripts\python.exe -m pytest`). The c
   - The Arabic 1444 PDF and the 1446 report confirm the numbers but not all the labels.
   - Source discrepancies are documented: the 1445 sea arrivals, and a typing error in the 1446 release body.
 
+## Member 3: processing, scheduler and Docker (2026-12-02)
+
+- **Goal:** Stage 3 transformation and validation, THI in the database, hourly orchestration, containers.
+- **Main files:** `src/processing/cleaning.py`, `validation.py`, `store_thi.py`, `load_forecasts.py`, `scheduler.py`; `sql/migrations/002_forecast_thi_view.sql`; `Dockerfile`, `docker-compose.yml`; `docs/etl_processing.md`.
+- **Done:**
+  - Cleaning with pandas: explicit types, UTC, missing values flagged and never filled, duplicates removed and counted.
+  - Validation: RH 0–100 %, WMO temperature record range, season and Dhu al-Hijjah day derived from UTC.
+  - THI stored for historical hours (`heat_stress_results`) and shown for forecasts (view `latest_forecast_thi`), same 3-decimal result in Python and SQL.
+  - Forecast revisions loaded into `forecast_revisions` (the loader Member 2's code listed as not written).
+  - Hourly scheduler with run log, step isolation and safe stop; PostgreSQL and collector in Docker.
+- **Verification:** 678 tests passed, 8 skipped. Live Docker run: 216 forecast hours loaded, second collection wrote 0 revisions, 72 THI values stored.
+- **Commits:** `04a6e13`, `efd1df9`, `b0e6637`, `7da119c`, `5db69eb`, and the documentation commit.
+- **Limits:** see `docs/etl_processing.md` section 9.
+- **Scope of these results:** they were produced on `feature/processing-cleaning` before its integration with `main`. They do not validate the integrated code; the integrated code needs its own test run.
+
 ## Task 1.7: Handoff package and documentation (committed as `c982fa0`)
 
 - **Goal:** make the data collection layer usable by Members 2–4: handoff samples, a data contract, and reproducible offline checks.
-- **Status:** committed as `c982fa0` on branch `feature/task-1-7-handoff` and pushed to GitHub. **PR #6 is open, targets `main`, and is not merged.**
+- **Status:** committed as `c982fa0` on branch `feature/task-1-7-handoff` and pushed to GitHub. **PR #6 is merged into `main`.**
 - **Main files:**
   - new: `docs/data_collection_handoff.md`, `scripts/ingestion_smoke_test.py`, `tests/test_ingestion_smoke_test.py`, `scripts/build_handoff_samples.py`, `data/samples/handoff/`;
   - changed: `src/ingestion/open_meteo_forecast.py` and `tests/test_open_meteo_forecast.py` (raw file paths written with forward slashes);
@@ -176,8 +192,5 @@ The tests in the table are offline (`.venv\Scripts\python.exe -m pytest`). The c
 
 ## Not started yet
 
-- PostgreSQL schema and UPSERT (Member 2).
-- Cleaning and validation layer, and THI on real data (Member 3).
-- Scheduler and Docker (Member 3).
 - Streamlit dashboard (Member 4).
 - Report and demo.

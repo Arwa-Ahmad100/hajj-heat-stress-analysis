@@ -15,7 +15,8 @@ Limits (also in docs/thi_method.md):
     - Output is an environmental indicator, not a medical diagnosis.
     - Do not use livestock THI formulas or thresholds for humans.
 
-Status: WRITTEN, tested by tests/test_thi.py. Live-data validation: NOT STARTED.
+Status: WRITTEN, tested by tests/test_thi.py (formula) and tests/test_transformations.py
+(add_thi_column on the committed ERA5-Land sample). Pipeline integration with PostgreSQL: NOT STARTED.
 """
 
 import math
@@ -34,3 +35,32 @@ def calculate_thi(temperature_c: float, relative_humidity_pct: float) -> float:
         raise ValueError(f"relative_humidity_pct must be within 0-100, got {relative_humidity_pct!r}")
 
     return temperature_c - 0.55 * (1.0 - 0.01 * relative_humidity_pct) * (temperature_c - 14.5)
+
+
+# ---------------------------------------------------------------- whole tables (Member 3, Stage 3)
+
+FORMULA_REFERENCE = "THI = Ta - 0.55*(1 - 0.01*RH)*(Ta - 14.5); Giles et al. (1990) form of Thom (1959); docs/thi_method.md"
+
+
+def add_thi_column(df):
+    """Return a copy of a validated DataFrame with a new column `thi_c` (degrees Celsius).
+
+    THI is calculated only where is_valid is True (docs/data_contract.md section 3).
+    Rows that are not valid get NaN: no THI is made up for a missing or flagged value.
+    The input must come from src.processing.validation.validate_weather_frame.
+    """
+    import pandas as pd
+
+    out = df.copy()
+    valid = out["is_valid"].astype(bool)
+    out["thi_c"] = float("nan")
+    out.loc[valid, "thi_c"] = [
+        calculate_thi(float(t), float(rh))
+        for t, rh in zip(out.loc[valid, "temperature_c"], out.loc[valid, "relative_humidity_pct"])
+    ]
+    out["thi_c"] = pd.to_numeric(out["thi_c"]).astype("float64")
+
+    from src.processing.schemas import check_thi  # Pandera contract (src/processing/schemas.py)
+
+    check_thi(out)
+    return out

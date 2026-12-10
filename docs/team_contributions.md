@@ -12,12 +12,12 @@ Member 1 is responsible for **Data Collection & APIs**: the collectors for Open-
 |---|---|---|---|---|---|---|
 | Member 1 (Arwa Ahmed) | Data collection and APIs | `9567084`, `601e1d0`, `0fa15e4`, `6a8ee25`, `d8dfe70`, `706e9d6`, `bb764ec`, `8da6e4d`, `7db363d`, `c982fa0` | `setup/project-structure`, `feature/open-meteo-historical`, `feature/task-1-7-handoff` | PR #1 (Phase 0, merged), PR #2 (Phase 1, merged), PR #6 (Task 1.7, merged) | none recorded | none recorded |
 | Member 2 | Database and SQL | `0cde8e9`, `239cf05` | `member2-database-sql` | [PR #3](https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis/pull/3) (open, pending review) | none recorded | none recorded |
-| Member 3 | Processing, Docker, scheduler, THI | none recorded in this file | `feature/processing-cleaning` (named in Member 2's notes) | [PR #4](https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis/pull/4) (open, not reviewed here) | none recorded | none recorded |
+| Member 3 | Processing, Docker, scheduler, THI | `04a6e13`, `efd1df9`, `7facd6b` (merge of Member 2's branch), `b0e6637`, `7da119c`, `5db69eb`, plus the ETL documentation commit (hash not recorded in this file) | `feature/processing-cleaning` (named in Member 2's notes) | [PR #4](https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis/pull/4) (open, not reviewed here) | none recorded | none recorded |
 | Member 4 | Dashboard and integration | none recorded in this file | none recorded | [PR #5](https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis/pull/5) (open, not reviewed here) | none recorded | none recorded |
 
 Notes:
-- `src/processing/calculate_thi.py` and `src/processing/cross_source_comparison.py` were written by Member 1 (Phase 0 and Task 1.5). They belong to Member 3's area, so Member 3 should review them and take over ownership.
-- `docs/data_contract.md` proposes keys and types for the database. They are proposals for Member 2 to accept or change.
+- `src/processing/calculate_thi.py` and `src/processing/cross_source_comparison.py` were written by Member 1 (Phase 0 and Task 1.5), so they sit in Member 3's area. Member 3 reviewed `calculate_thi.py` and took it over on 2026-12-02: the formula was kept unchanged, and `add_thi_column` was added (`efd1df9`). `cross_source_comparison.py` is not yet reviewed by Member 3.
+- `docs/data_contract.md` proposed keys and types for the database. Member 2 accepted the keys (see Member 2 notes), and the schema is in `sql/hajj_schema.sql`.
 
 ### 1.2 Task log (Member 1)
 
@@ -56,6 +56,8 @@ No team-member review of Member 1's work is recorded in these docs. The project 
 
 Open pull requests **#3 (Database), #4 (Processing) and #5 (Dashboard)** are other members' work, matched to the areas above. They are **not reviewed, merged or modified** in this document. Each of them will be reviewed in its own review.
 
+**PR #7** (integration of Member 3's processing branch with `main`) is recorded as **merged into `main`**. No review of PR #7 is recorded in this document.
+
 Add a row to the tables below when there is a real commit, pull request or review, with a link.
 
 ### Member 2: Database and SQL
@@ -77,9 +79,20 @@ Notes:
 
 ### Member 3: Processing, Docker, scheduler, THI
 
+Account `LokiAlshareef`. Code was written in sessions run by Member 3 with the AI assistant Claude; every file was run and tested on Member 3's computer before each commit.
+
 | Date | Task | Commit / PR | Review |
 |---|---|---|---|
+| 2026-12-02 | Pandas cleaning: types, UTC, missing values flagged, duplicates (`cleaning.py`) | `04a6e13` | pending |
+| 2026-12-02 | Validation, Hijri / Gregorian alignment, THI on tables (`validation.py`, `calculate_thi.add_thi_column`) | `efd1df9` | pending |
+| 2026-12-02 | Merged Member 2's `member2-database-sql` into the branch to use `src/database` | `7facd6b` | — |
+| 2026-12-02 | THI stored in `heat_stress_results` with idempotent UPSERT (`store_thi.py`) | `b0e6637` | pending |
+| 2026-12-02 | Hourly scheduler, forecast loader, forecast THI view (`scheduler.py`, `load_forecasts.py`, migration 002) | `7da119c` | pending |
+| 2026-12-02 | `Dockerfile`, `docker-compose.yml`; full pipeline run live in Docker | `5db69eb` | pending |
+| 2026-12-02 | ETL, data quality, scheduler and Docker documentation (`docs/etl_processing.md`) | commit hash not recorded in this file | pending |
 | — | Pull request #4 (Processing): open. Not reviewed or modified in this document. | [PR #4](https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis/pull/4) | Pending |
+
+Results: 678 tests passed, 8 skipped (database integration tests need `TEST_DATABASE_URL`), on `feature/processing-cleaning` before its integration with `main`. These results do not validate the integrated code. Live Docker run: 216 forecast hours collected and loaded; second run wrote 0 revisions; 72 historical THI values stored. Details: `docs/etl_processing.md`.
 
 ### Member 4: Dashboard and integration
 

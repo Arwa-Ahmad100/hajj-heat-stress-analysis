@@ -1,0 +1,12 @@
+# Keep the image small and free of secrets and local data.
+.git
+.venv
+venv
+.env
+data
+tests
+docs
+__pycache__
+*.pyc
+.pytest_cache
+.vscode
