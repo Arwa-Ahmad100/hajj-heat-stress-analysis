@@ -308,6 +308,9 @@ def test_collect_writes_raw_files_with_provenance(tmp_path):
     assert report["sites"]["mina"]["window_starts_at_retrieval_hour"] is True
     assert report["quality_summary"]["time_relation_counts"] == {"past": 0, "current": 3, "future": 15}
     assert Path(report["sites"]["mina"]["raw_file"]).name == "open_meteo_forecast_ecmwf_ifs_mina_20261201T071100Z.json"
+    assert "\\" not in report["sites"]["mina"]["raw_file"]  # portable path in reports and revisions
+    store_line = (tmp_path / "state" / "forecast_revisions.jsonl").read_text(encoding="utf-8").splitlines()[0]
+    assert "\\\\" not in store_line and json.loads(store_line)["raw_file"].endswith(".json")
 
 
 def test_two_identical_collections_give_no_new_revisions(tmp_path):
