@@ -14,7 +14,9 @@ from src.ingestion import gastat_hajj
 
 ROOT = Path(__file__).resolve().parent.parent
 WEATHER_CSV = ROOT / "data" / "samples" / "hajj_1446_era5_land_arafah_day_sample.csv"
+HANDOFF_CSV = ROOT / "data" / "samples" / "handoff" / "historical_readings_1446_arafah_day.csv"
 GASTAT_CSV = ROOT / "data" / "samples" / "gastat_hajj_statistics.csv"
+NASA_ELEVATION_M = 592.96  # grid-cell elevation reported by NASA POWER for all three sites
 
 
 def historical_record(**overrides):
@@ -147,6 +149,104 @@ def test_weather_upsert_uses_the_contract_key_and_skips_identical_rows():
     assert "ON CONFLICT (location_id, source_id, timestamp_utc)" in db.UPSERT_WEATHER_SQL
     assert "IS DISTINCT FROM" in db.UPSERT_WEATHER_SQL
     assert "risk" not in db.UPSERT_WEATHER_SQL
+
+
+def handoff_rows():
+    return db.read_weather_csv(HANDOFF_CSV)
+
+
+def handoff_row(**overrides):
+    record = dict(handoff_rows()[0])
+    record.update(overrides)
+    return record
+
+
+def test_handoff_sample_has_144_rows_from_two_sources():
+    rows = handoff_rows()
+    assert len(rows) == 144
+    assert {(r["source"], r["model"]) for r in rows} == {("open-meteo-historical", "era5_land"), ("nasa-power", "merra2")}
+
+
+def test_handoff_era5_rows_keep_their_dem_elevation_and_no_reported_value():
+    rows = [r for r in handoff_rows() if r["model"] == "era5_land"]
+    assert len(rows) == 72
+    for row in rows:
+        p = db.prepare_weather_record(row)
+        assert p["elevation_used_for_downscaling_m"] == float(row["elevation_m"])
+        assert p["elevation_reported_m"] is None
+    # One DEM value per site: the three site elevations, not one value for every row.
+    per_site = {}
+    for row in rows:
+        per_site.setdefault(row["location_key"], set()).add(float(row["elevation_m"]))
+    assert all(len(values) == 1 for values in per_site.values())
+    assert sorted(v for values in per_site.values() for v in values) == [304.0, 313.0, 351.0]
+
+
+def test_handoff_nasa_rows_keep_the_reported_grid_cell_elevation_only():
+    rows = [r for r in handoff_rows() if r["model"] == "merra2"]
+    assert len(rows) == 72
+    for row in rows:
+        p = db.prepare_weather_record(row)
+        assert p["elevation_reported_m"] == NASA_ELEVATION_M
+        assert p["elevation_used_for_downscaling_m"] is None
+
+
+def test_handoff_season_key_agrees_with_every_timestamp():
+    for row in handoff_rows():
+        p = db.prepare_weather_record(row)
+        assert p["season_key"] == "1446" == row["season_key"]
+        assert p["dhu_al_hijjah_day"] == 9
+
+
+def test_season_key_that_disagrees_with_the_timestamp_is_rejected_not_ignored():
+    with pytest.raises(db.LoadError, match="season_key"):
+        db.prepare_weather_record(handoff_row(season_key="1445"))
+
+
+def test_season_key_outside_any_season_window_is_rejected():
+    with pytest.raises(db.LoadError, match="season_key"):
+        db.prepare_weather_record(handoff_row(timestamp_utc="2025-01-01T00:00:00+00:00", season_key="1446"))
+
+
+def test_elevation_kind_that_does_not_match_the_source_is_rejected():
+    with pytest.raises(db.LoadError, match="elevation_kind"):
+        db.prepare_weather_record(handoff_row(elevation_kind="reported by API (grid cell)"))  # ERA5 row, NASA kind
+
+
+def test_elevation_without_a_kind_is_rejected():
+    with pytest.raises(db.LoadError, match="no elevation_kind"):
+        db.prepare_weather_record(handoff_row(elevation_kind=""))
+
+
+def test_elevation_for_a_source_without_a_documented_meaning_is_rejected():
+    with pytest.raises(db.LoadError, match="no documented elevation meaning"):
+        db.prepare_weather_record(handoff_row(model="ecmwf_ifs", elevation_kind="90 m DEM at requested point (downscaling)"))
+
+
+def test_non_numeric_or_non_finite_elevation_is_rejected():
+    with pytest.raises(db.LoadError, match="elevation_m"):
+        db.prepare_weather_record(handoff_row(elevation_m="high"))
+    with pytest.raises(db.LoadError, match="finite"):
+        db.prepare_weather_record(handoff_row(elevation_m="nan"))
+
+
+def test_missing_elevation_stays_null_and_is_not_filled():
+    p = db.prepare_weather_record(handoff_row(elevation_m=""))
+    assert p["elevation_used_for_downscaling_m"] is None and p["elevation_reported_m"] is None
+
+
+def test_contract_elevation_columns_still_load_without_handoff_fields():
+    record = historical_record(elevation_used_for_downscaling_m=304.0)
+    p = db.prepare_weather_record(record)
+    assert p["elevation_used_for_downscaling_m"] == 304.0 and p["elevation_reported_m"] is None
+
+
+def test_handoff_values_reach_prepared_records_for_both_sources():
+    prepared = [db.prepare_weather_record(r) for r in handoff_rows()]
+    assert sum(p["elevation_used_for_downscaling_m"] is not None for p in prepared) == 72
+    assert sum(p["elevation_reported_m"] is not None for p in prepared) == 72
+    assert not any(p["elevation_used_for_downscaling_m"] is not None and p["elevation_reported_m"] is not None
+                   for p in prepared)
 
 
 # ---------------------------------------------------------------- GASTAT
