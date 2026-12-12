@@ -1,22 +1,47 @@
-# Requirements traceability
+# Course Requirements — Evidence and Outstanding Deliverables
 
-This table maps each instructor requirement to the file, test, and demo evidence. A requirement is marked done only when the evidence exists and was executed.
+**Last reviewed: 12 December 2026.** Evidence is based on merged repository code, the team’s local PostgreSQL audit, and the screenshots of the live Streamlit dashboard. “Locally verified” does **not** mean independently verified by GitHub Actions or deployed publicly.
 
-Status values: `NOT STARTED`, `WRITTEN, NOT TESTED`, `TESTED`, `VERIFIED AGAINST SOURCE`.
-
-| # | Requirement (source: Course Project Requirements) | Evidence planned | Status |
+| Step | Course requirement | Implementation / evidence | Status |
 |---|---|---|---|
-| 1 | Step 1: free API chosen; collector containerized with Docker | `Dockerfile`, `docker-compose.yml`, `docs/data_sources.md` | Free APIs chosen and TESTED live (Open-Meteo Historical and Forecast, NASA POWER; `docs/data_sources.md`). Docker: NOT STARTED |
-| 1a | Document update frequency, rate limits, provenance, data quality concerns | `docs/data_sources.md`, `docs/forecast_collection.md`, `docs/nasa_power.md` | Open-Meteo Historical, Open-Meteo Forecast, and NASA POWER documented from the official docs and live responses (2026-12-01): update frequency, limits, provenance, time conventions, quality concerns. GASTAT documented: sources, formats, definitions, discrepancies (`docs/gastat_hajj_statistics.md`) |
-| 2 | Step 2: PostgreSQL, at least 3 related tables, foreign keys, ERD | `sql/schema.sql`, `docs/er_diagram.md`, `tests/test_database.py` | NOT STARTED |
-| 3 | Step 3: collection every 1 hour or 15 minutes within limits | `src/processing/scheduler.py`, `tests/test_processing.py` | Forecast collector ready for hourly runs; identical reruns write no revisions (`docs/forecast_collection.md`). Scheduler: NOT STARTED |
-| 3a | Retries, error handling, logging, avoid repeated requests | `src/ingestion/*`, `ingestion_runs` table | All three collectors: timeout, bounded retry on network/429/5xx, no retry on other 4xx, logging (forecast and NASA POWER); TESTED offline. Forecast revisions are written only on change. `ingestion_runs` table: NOT STARTED |
-| 4 | Step 4: cleaning, duplicates, flatten JSON, types and units, validation, FK normalisation, date standardisation | `src/processing/cleaning.py`, `validation.py`, `docs/data_quality.md` | Partly done at ingestion and TESTED: JSON flattened to hourly records, units checked, UTC standardised, missing/fill/invalid values flagged, duplicates detected (`docs/data_quality.md`). Cleaning layer and FK normalisation: NOT STARTED |
-| 4a | Idempotent UPSERT; demonstrate revised data updates correctly | `sql/upsert.sql`, `tests/test_database.py` | NOT STARTED |
-| 5 | Step 5: Streamlit dashboard reading PostgreSQL; ≥2 live figures; ≥2 filters; updates after new data | `dashboard/app.py`, `dashboard/queries.py`, `tests/test_dashboard.py` | NOT STARTED |
-| 6 | Step 6: report with architecture, lifecycle, ERD, quality, provenance, tools, team logs, testing, limitations, references, code appendix | `report/` (to be created), `docs/team_contributions.md` | Partial inputs only: `docs/progress_log.md`, the data-source and limitation docs. Report: NOT STARTED |
-| 7 | Step 7: 15-minute presentation and live demo, all members present | `docs/demo_steps.md` | NOT STARTED |
-| 1b | Data handoff to Members 2–4: samples, reproducible commands, limitations | `docs/data_collection_handoff.md`, `data/samples/handoff/`, `scripts/ingestion_smoke_test.py`, `scripts/build_handoff_samples.py`, `tests/test_ingestion_smoke_test.py` | TESTED offline: 96/96 smoke checks, exit 0; 9 pytest tests in the new file, included in the Windows run of 293 passed. **Committed as `c982fa0` on `feature/task-1-7-handoff`; PR #6 open, not merged.** |
-| 1c | Data contract distinguishes historical readings, forecasts, revisions, NASA POWER and GASTAT | `docs/data_contract.md` (v0.6, sections 0, 8–12) | WRITTEN, NOT IMPLEMENTED. PostgreSQL types and keys are proposals (section 11); decisions are open (section 12). |
-| T1 | THI: published formula, units stated, source cited, no livestock thresholds, no invented thresholds, limits stated, tested | `docs/thi_method.md`, `src/processing/calculate_thi.py`, `tests/test_thi.py` | TESTED (formula unit tests): 61 passed on 2026-12-01 with Python 3.11.9 (57 in `tests/test_thi.py`, 4 in `tests/test_config.py`). The full run on Windows 10/11 with Python 3.11.9 gives 293 passed (284 through Task 1.6 + 9 added in Task 1.7, commit `c982fa0`). Not yet done: full Giles et al. (1990) citation, validation on real collected data, pipeline integration. |
-| T2 | Team: every member understands the whole system, cross-review | `docs/team_contributions.md`, PR reviews | NOT STARTED |
+| **1 — Source and container** | Free source; containerized producer for live API; provenance, frequency and limits | Open-Meteo Historical/Forecast and NASA POWER collectors in `src/ingestion/`; GASTAT historical totals; `Dockerfile`, `docker-compose.yml`; `docs/data_sources.md`, `docs/forecast_collection.md` | **Implemented; collector and Docker used locally** |
+| **2 — Database and ERD** | At least 3 related relational tables with FKs and ERD | Eight PostgreSQL tables in `sql/hajj_schema.sql`; `docs/er_diagram.md` and `docs/hajj_erd.png`; `src/database/` loaders | **Implemented and tested locally** |
+| **3 — Scheduled ingestion** | 15-minute or hourly collection from source into relational database | `src/processing/scheduler.py`, `docker-compose.yml`: 60-minute default, collector → forecast loader → THI; last local run succeeded, 12 December 2026 | **Implemented; live run observed** |
+| **4 — Cleaning, validation, history** | Clean and flatten JSON; FK normalization; quality checks; idempotent inserts/updates | `src/processing/cleaning.py`, `validation.py`; `src/database/loaders.py`, forecast revision history and `store_thi.py`; read-only audit `scripts/dashboard_database_check.py` | **Implemented and locally validated** |
+| **5 — Data serving** | Dashboard connected to database, ≥1–2 live figures, ≥2 interactive filters | `dashboard/`: five Streamlit pages, charts and maps; season, dates, sites, value filters; data exports; local PostgreSQL-backed browser demo | **Implemented and observed live** |
+| **6 — Report & code appendix** | Comprehensive report covering architecture, four lifecycle stages, ERD, quality/provenance, open-source tools, team logs, **all code, SQL, schemas, API calls in appendix** | Existing technical inputs in `docs/` and repository code; **a consolidated report and code appendix still need to be produced** | **Not yet complete** |
+| **7 — 15-minute presentation & live demo** | All 4 members present and can explain end-to-end flow | Demo commands and local UI available; **final slide deck, rehearsed 15-minute four-person live demo and Q&A preparation still needed** | **Not yet complete** |
+
+## Local verification snapshot
+
+On **12 December 2026**, the read-only project database check reported:
+
+- **1,368** rows in `weather_readings` and **1,368** in `heat_stress_results`.
+- **827** rows in `forecast_revisions` and **15** rows in `hajj_statistics`.
+- Full **144/144** hours of primary ERA5-Land weather/THI coverage **for each site** in **each season**: 1444, 1445 and 1446 AH.
+- Zero weather records without location/source, zero THI rows without readings, zero duplicate weather keys, zero valid historical readings missing THI, and zero THI recalculation mismatches at the checker's rounding tolerance.
+- The dashboard's Pipeline & Quality page displayed a successful scheduler run and the matching table counts.
+- Dashboard-specific local tests: **52 passed**.
+- A separate NASA POWER comparison had **72** local PostgreSQL records (one day for three sites); incomplete NASA season coverage is **not** a failure of the primary ERA5-Land dataset.
+
+**Not verified/remaining engineering caveats:**
+
+- `ingestion_runs` had **0 rows**, while actual scheduler runs were logged separately in `data/state/scheduler_runs.jsonl`. Do not claim end-to-end database-backed ingestion telemetry.
+- No GitHub CI status checks were configured for the dashboard PR at merge time.
+- A fresh clone does not contain local full historical CSVs, the PostgreSQL volume, the `.env` file or local scheduler run logs.
+- The three model sites are **not** weather stations, and THI is **not** a clinical risk classification or WBGT.
+
+## Supporting project materials
+
+| Topic | Evidence |
+|---|---|
+| Architecture | [Architecture](architecture.md) |
+| ERD, schema and keys | [ER diagram](er_diagram.md), [SQL schema](../sql/hajj_schema.sql) |
+| Data contracts and normalization | [Data contract](data_contract.md), [quality rules](data_quality.md) |
+| Source attribution and provenance | [Sources](data_sources.md), [GASTAT](gastat_hajj_statistics.md), [NASA POWER](nasa_power.md) |
+| Orchestration and transformations | [ETL and Docker guide](etl_processing.md), [scheduler code](../src/processing/scheduler.py) |
+| Dashboard evidence | [Dashboard guide](dashboard_redesign.md), [dashboard code](../dashboard/) |
+| Team collaboration | [Contributions](team_contributions.md), [history](progress_log.md) |
+| Local audit | [Read-only database check](../scripts/dashboard_database_check.py) |
+
+This is an honest readiness checklist, **not** a substitute for the final engineering report and presentation.
