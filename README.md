@@ -1,114 +1,166 @@
-# Heat Stress Analysis at Hajj Sites: Mina, Muzdalifah, and Arafat
+# Heat Stress Analysis at Hajj Sites
 
-**تحليل الإجهاد الحراري في المشاعر المقدسة: منى ومزدلفة وعرفات**
+**An end-to-end data engineering pipeline for Mina, Muzdalifah, and Arafat**
 
-Data Engineering course project, Umm Al-Qura University. Team of 4.
+University project · Umm Al-Qura University · Computer & Networks Engineering · 4-member team
 
-## What the project does
+[Architecture](docs/architecture.md) · [Database & ERD](docs/er_diagram.md) · [Data quality](docs/data_quality.md) · [Dashboard guide](docs/dashboard_redesign.md) · [Requirements evidence](docs/requirements_traceability.md)
 
-The project collects weather data for the three Hajj sites from open, documented sources. It checks the data, keeps where each value came from, stores it in PostgreSQL (planned), calculates an hourly Temperature-Humidity Index (THI, planned), and shows the results in a Streamlit dashboard (planned).
+## Overview
 
-**Important:** every weather value here is a **model value for a grid cell**, not a measurement from a station at the site. The project supports environmental analysis and heat-safety planning. It is not a medical, crowd-counting, or crowd-control system.
+During Hajj, weather conditions can vary by place and hour. This project turns open weather data into a **reproducible, queryable history of temperature, relative humidity, and a Temperature–Humidity Index (THI)** for three Hajj sites.
 
-## Status (2026-12-09)
+It combines historical Hajj seasons, periodically collected forecasts, data validation, PostgreSQL storage, scheduled processing, and an interactive Streamlit dashboard.
 
-| Part | Status |
+**Scope:** environmental data analysis, not a medical risk assessment or an operational heat-warning service. Weather values are **model-derived grid-cell estimates**, not on-site sensor readings. THI is **not WBGT**.
+
+## System architecture
+
+```text
+Open-Meteo Historical (ERA5-Land) ─┐
+Open-Meteo Forecast (ECMWF IFS) ───┼──> Python ingestion + validation
+NASA POWER (MERRA-2) ──────────────┤           │
+GASTAT seasonal statistics ────────┘           ▼
+                                  Raw API responses / revision history
+                                              │
+                                   Cleaning + normalization
+                                              │
+                                              ▼
+                             PostgreSQL (relational tables + FKs)
+                                  │                     │
+                             THI computation      forecast revisions
+                                  └──────────┬──────────┘
+                                             ▼
+                               Streamlit analytics dashboard
+```
+
+The forecast collector and processing steps run through a Dockerized, interval-based scheduler (default: **60 minutes**). Historical season files are loaded separately through the idempotent CSV loader. Raw files and scheduler logs remain local in `data/`.
+
+## What is implemented
+
+| Capability | Implementation |
 |---|---|
-| Site coordinates and Hajj season dates 1444–1446 | Verified against sources |
-| Collectors: ERA5-Land, ECMWF IFS forecast, NASA POWER | Tested offline; live samples collected on 2026-12-01 |
-| GASTAT seasonal statistics (5 metrics × 3 seasons) | Checked against the official releases (`docs/gastat_hajj_statistics.md`) |
-| THI formula | Unit tested |
-| Repository | Phase 0 (PR #1) and Phase 1 (PR #2) merged into `main`. PRs #3 (Database), #4 (Processing) and #5 (Dashboard) are open and not reviewed here. |
-| Data handoff for Members 2–4 (Task 1.7) | Committed as `c982fa0` on `feature/task-1-7-handoff` and pushed. **PR #6 is open** (targets `main`, not merged). |
-| PostgreSQL schema and UPSERT | Not started (Member 2) |
-| Cleaning layer and THI on real data | Not started (Member 3) |
-| Scheduler and Docker | Not started (Member 3) |
-| Streamlit dashboard | Not started (Member 4) |
+| Historical analysis | Three documented Hajj seasons: **1444, 1445, 1446 AH** (2023–2025); 144 hours per site per season |
+| Forecast ingestion | Open-Meteo ECMWF IFS; stored forecast revisions preserve changes rather than overwriting history |
+| Data engineering | Python collectors, JSON normalization, validation, relational keys, idempotent PostgreSQL loads, THI calculation |
+| Automation | Docker Compose with PostgreSQL and an hourly collector/scheduler |
+| Interactive BI | Streamlit with Executive Overview, Site Intelligence, Forecast Intelligence, Pipeline & Quality, and Data Explorer |
+| Filtering & export | Season, date, location, and value filters; CSV export from Data Explorer |
+| Provenance | Source/model identity, collection times, grid-cell metadata, quality and revision information |
 
-**Evidence:** on Windows 10/11 with Python 3.11.9, `python -m pytest` passed 293 tests, 0 failed (run by the project owner in PowerShell). Of these, 284 are in the history up to Task 1.6 (commit `8da6e4d`), and 9 were added in Task 1.7 (commit `c982fa0`). `python -m scripts.ingestion_smoke_test` passed 96 of 96 checks. The smoke check tests the collector outputs only, not PostgreSQL.
+### Verified local database snapshot — 12 December 2026
 
-Requirement-by-requirement evidence: `docs/requirements_traceability.md`. Phase history: `docs/progress_log.md`.
+The team tested the dashboard against its local PostgreSQL database; these numbers are a **recorded test snapshot**, not values bundled with a fresh clone or a live public deployment.
 
-## Data sources
+| Metric | Rows |
+|---|---:|
+| Historical weather readings | **1,368** |
+| Computed historical THI results | **1,368** |
+| Stored forecast revisions | **827** |
+| GASTAT seasonal statistics | **15** |
 
-| Source | Used for | Product | Grid | Kind |
-|---|---|---|---|---|
-| Open-Meteo Historical API | Hajj seasons 1444–1446 (primary) | ECMWF ERA5-Land (reanalysis) | 0.1° | Historical, model-derived |
-| Open-Meteo Forecast API | 72-hour forecast snapshots | ECMWF IFS HRES | 9 km | Forecast, model-derived |
-| NASA POWER Hourly API | Comparison with ERA5-Land | MERRA-2 | 0.5° × 0.625° (inferred) | Historical, model-derived |
-| GASTAT releases | Seasonal national totals | Official statistics | Whole Saudi Arabia | Context only, never hourly |
+The primary ERA5-Land dataset contains **1,296 records** (3 seasons × 3 sites × 144 hours). The remaining 72 historical records in this snapshot are a **one-day NASA POWER comparison**, not complete multi-season NASA coverage.
 
-Licences: Open-Meteo data under CC BY 4.0. NASA POWER attribution: `docs/nasa_power.md`, section 8. OpenStreetMap / Nominatim (used only to check coordinates): ODbL.
+A local read-only database audit reported **zero** orphan relationships, duplicate weather identities, missing THI records for valid weather readings, or mismatches in the tested THI recalculations. Dashboard-specific local tests: **52 passed**. See `scripts/dashboard_database_check.py` and `docs/dashboard_redesign.md` for the verification workflow.
 
-## Where to read first
+**Known limitation:** the scheduler currently writes its execution history to `data/state/scheduler_runs.jsonl`. Although the `ingestion_runs` database table exists, it has **no rows** in the tested snapshot. The dashboard identifies this limitation rather than presenting run history as database-backed.
 
-| If you want to know | Read |
-|---|---|
-| What the data files contain, and how to use them | `docs/data_collection_handoff.md` |
-| Record formats, keys, and types (historical, forecast, revisions, NASA POWER, GASTAT) | `docs/data_contract.md` |
-| Quality rules and their status | `docs/data_quality.md` |
-| Sample files and how they were made | `data/samples/README.md` |
-| Architecture | `docs/architecture.md` |
-| Limitations of the THI method | `docs/thi_method.md` |
+## Quick start
 
-## Repository layout
+**Prerequisites:** Docker Desktop with Compose, Python 3.11+, and the project files. Run commands from the repository root. The application uses free, open-source tools and public data APIs.
 
-| Path | Content |
-|---|---|
-| `src/ingestion/` | Collectors, site points, Hajj season dates |
-| `src/processing/` | THI formula and the cross-source comparison |
-| `scripts/` | Reproducible scripts: smoke test, handoff samples, season summary |
-| `tests/` | Offline tests (every HTTP call is mocked) |
-| `data/samples/` | Small real samples and quality reports (committed) |
-| `data/samples/handoff/` | Handoff files for Members 2–4 |
-| `data/reference/` | GASTAT values, checked by hand against their sources |
-| `data/raw/`, `data/state/` | Local raw responses and the forecast revision store (not committed) |
-| `docs/` | Documentation |
-| `sql/`, `dashboard/`, `src/database/` | Reserved for Members 2 and 4 (empty now) |
-
-## Setup
-
-Requirements: Python 3.10 or newer (tested with 3.11.9 on Windows). Internet access is needed only for the collectors.
+### 1. Configure the environment
 
 ```powershell
 git clone https://github.com/Arwa-Ahmad100/hajj-heat-stress-analysis.git
 cd hajj-heat-stress-analysis
+Copy-Item .env.example .env
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-`.env` is not needed yet. It will be needed for PostgreSQL. Copy it from `.env.example` and never commit it.
+Set your local database credentials in `.env`; **never commit secrets**. For the local dashboard, Python must also receive `DATABASE_URL` as an environment variable. PowerShell does not read `.env` automatically. Use your own connection string, pointing to **localhost:5433** for the Compose configuration.
 
-## Run
+### 2. Start the database and collector
 
-Run every command from the repository root.
+```powershell
+docker compose up -d --build
+docker compose ps
+```
 
-| Step | Command | Needs internet |
-|---|---|---|
-| Tests | `.venv\Scripts\python.exe -m pytest` | No |
-| Smoke check (expects `"passed": true`, 96 checks) | `.venv\Scripts\python.exe -m scripts.ingestion_smoke_test` | No |
-| ERA5-Land, one season | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_historical --site all --season 1446 --model era5_land --report-dir data/samples` | Yes |
-| NASA POWER, one season | `.venv\Scripts\python.exe -m src.ingestion.nasa_power --site all --season 1446 --report-dir data/samples` | Yes |
-| Forecast, next 72 hours | `.venv\Scripts\python.exe -m src.ingestion.open_meteo_forecast --site all` | Yes |
-| GASTAT statistics | `.venv\Scripts\python.exe -m src.ingestion.gastat_hajj --report-dir data/samples` | Yes |
-| NASA POWER vs ERA5-Land | `.venv\Scripts\python.exe -m src.processing.cross_source_comparison` | No, after the two season steps |
-| Handoff samples | `.venv\Scripts\python.exe -m scripts.build_handoff_samples` | No |
+Compose starts PostgreSQL and a containerized forecast collector. **Do not run `docker compose down -v`** unless you intentionally want to delete the PostgreSQL data volume.
 
-Repeat the season steps with `1444` and `1445` for the other seasons. Steps that write to `data/samples/` overwrite the committed reports. Add `--out <folder> --report-dir <folder>` to keep them unchanged.
+### 3. Load historical Hajj seasons and seasonal statistics
 
-## Known limitations
+These CSV files are generated locally by the ingestion pipeline and are deliberately excluded from Git. Once you have generated them under `data/raw/`, run:
 
-- **Model values, not station measurements.** Mina and Muzdalifah share one ERA5-Land grid cell. All three NASA POWER sites share one cell, so their values are identical.
-- **Time conventions differ.** ERA5-Land values are instantaneous. The NASA POWER time convention is not documented. No timestamps were shifted.
-- **Forecast model run time is unknown.** The Forecast API does not report it, so `model_run_time_utc` is stored as null. It is never filled from the collection time.
-- **Sources disagree.** Season means differ by up to about 1.2 °C, and hourly differences reach 9 °C. Without an independent station, no source is called more accurate.
-- **GASTAT values are national seasonal totals.** They are never split by site or joined to hours.
-- **`best_match` is labelled `TEST_ONLY / MODEL_COMPARISON_ONLY`.** It is used for testing and model comparison only, and it is not loaded into the season tables. The historical season analysis uses ERA5-Land.
-- **No heat-risk categories.** None are used until a scientific source is cited (`docs/thi_method.md`).
+```powershell
+.venv\Scripts\python.exe -m src.database.load --weather-csv data\raw\hajj_1444_era5_land_hourly.csv --weather-csv data\raw\hajj_1445_era5_land_hourly.csv --weather-csv data\raw\hajj_1446_era5_land_hourly.csv --gastat-csv data\samples\gastat_hajj_statistics.csv
+.venv\Scripts\python.exe -m src.processing.store_thi
+```
 
-## Team and review
+Alternatively, use the committed, smaller samples for a demonstration. For collector arguments and raw-file generation, see [data collection handoff](docs/data_collection_handoff.md) and [sample inventory](data/samples/README.md). The loader uses UPSERT semantics, so identical data is not duplicated.
 
-- **Member 1 (Arwa Ahmed):** Data collection and APIs. The commits and tasks are listed in `docs/team_contributions.md`.
-- **Members 2–4:** open pull requests #3 (Database), #4 (Processing), and #5 (Dashboard). They are not reviewed or changed in this document.
-- **AI assistance:** Claude Code (an AI coding assistant) helped with development. Details are in `docs/team_contributions.md`, section 1.3.
-- **Branches:** `setup/<topic>` and `feature/<topic>`. Each branch is merged through a pull request after review by another team member (`CLAUDE.md`, section 6). `main` must stay stable.
+### 4. Start the dashboard
+
+In the **PowerShell session that has `DATABASE_URL` set**, run:
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run dashboard\app.py
+```
+
+Open **http://localhost:8501**. The dashboard reads PostgreSQL; it does not fabricate sample values when the database is unavailable.
+
+### 5. Validate
+
+```powershell
+.venv\Scripts\python.exe -m pytest
+.venv\Scripts\python.exe -m scripts.dashboard_database_check --json-out data\state\db_check_after.json
+```
+
+The database checker uses read-only SQL and does not modify records. Tests needing `TEST_DATABASE_URL` must be configured separately. The scheduler can be exercised with `python -m src.processing.scheduler --once` in an appropriately configured environment, but that command **collects and writes data**.
+
+## Dashboard pages
+
+| Page | Purpose |
+|---|---|
+| **Executive Overview** | Compare seasons, identify peak THI, inspect hourly patterns |
+| **Site Intelligence** | Compare Mina, Muzdalifah and Arafat; explore time-of-day patterns and the site map |
+| **Forecast Intelligence** | Explore stored forecast hours, revisions, and THI; gaps indicate missing hours |
+| **Data Pipeline & Quality** | See data flow, sources, validation checks, database counts, and scheduler status |
+| **Data Explorer** | Filter stored historical/forecast rows and export selections as CSV |
+
+## Repository guide
+
+| Location | Contents |
+|---|---|
+| `src/ingestion/` | API collectors, source metadata, Hajj dates |
+| `src/database/`, `sql/` | PostgreSQL schema, migrations, loaders, queries |
+| `src/processing/` | Cleaning, THI, forecast loading, scheduler |
+| `dashboard/` | Streamlit pages, analysis, charts, database reads |
+| `scripts/`, `tests/` | Reproducibility, read-only audit, automated tests |
+| `docs/` | Architecture, ERD, data contracts, methodology, provenance, team logs |
+| `data/samples/` | Small reproducible examples; **not** a full historical database |
+| `data/raw/`, `data/state/` | Local-only downloaded data, runtime state and logs (not committed) |
+
+## Data sources and scientific limitations
+
+- **Open-Meteo ERA5-Land:** primary historical model-derived weather dataset.
+- **Open-Meteo ECMWF IFS:** forecasts collected in snapshots; the collection timestamp is **not** the model issue time.
+- **NASA POWER MERRA-2:** secondary historical comparison; coarser spatial grid and only partial coverage in the local database snapshot.
+- **GASTAT:** official national-level seasonal Hajj statistics; **not hourly or per-site measurements**.
+
+Mina and Muzdalifah may resolve to the same model grid cell. No clinical risk classification is inferred from THI, and these sources cannot establish actual pilgrim exposure. See [THI method](docs/thi_method.md), [sources](docs/data_sources.md), [NASA POWER notes](docs/nasa_power.md), and [GASTAT references](docs/gastat_hajj_statistics.md).
+
+## Course deliverables and collaboration
+
+The repository covers the implemented stages of the data engineering lifecycle. The **engineering report with full code appendix** and the **15-minute group presentation/live demo** are separate final deliverables; they are not claimed complete here.
+
+- [ER diagram and relational design](docs/er_diagram.md)
+- [Data contract](docs/data_contract.md)
+- [Data quality and validation](docs/data_quality.md)
+- [ETL and orchestration](docs/etl_processing.md)
+- [Team contributions and commit record](docs/team_contributions.md)
+- [Progress log](docs/progress_log.md)
+
+Developed by a **four-member student team**. Team contributions and AI-assisted development are documented rather than hidden.
