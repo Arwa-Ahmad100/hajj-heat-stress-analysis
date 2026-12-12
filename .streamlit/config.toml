@@ -1,0 +1,12 @@
+# Streamlit theme for the Hajj Heat Stress dashboard (light, project palette).
+# Streamlit reads this file when started from the project root:
+#     python -m streamlit run dashboard/app.py
+# A light base theme keeps widget text, input boxes, tables and chart axes dark on white.
+
+[theme]
+base = "light"
+primaryColor = "#177245"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8F5"
+textColor = "#202B26"
+font = "sans serif"
