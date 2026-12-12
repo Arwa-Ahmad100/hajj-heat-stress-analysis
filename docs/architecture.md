@@ -1,40 +1,75 @@
-# Architecture
+# System Architecture
 
-> **Status:** The ingestion layer is implemented and tested (Phase 1). Storage, processing beyond the THI formula and the cross-source comparison, automation, and serving are not implemented yet. History: `docs/progress_log.md`.
+**Implementation status:** the ingestion, storage, processing, automation, and dashboard layers are implemented and have been exercised locally. The evidence below distinguishes source-code availability from live checks. This page supersedes the original Phase 0 design notes.
 
-## Data flow (planned)
+## End-to-end data flow
 
+```text
+   Open-Meteo Historical (ERA5-Land) ─┐
+   Open-Meteo Forecast (ECMWF IFS) ───┤
+   NASA POWER (MERRA-2) ──────────────┤
+   GASTAT (seasonal statistics) ──────┘
+                │
+                ▼
+    Python collectors and validation
+    ├── raw API responses: data/raw/ (local only)
+    ├── forecast revisions: data/state/ (local only)
+    └── historical season CSV files
+                │
+                ▼
+    PostgreSQL: 8 relational tables and FK constraints
+    ├── historical weather readings
+    ├── forecast revisions
+    ├── official seasonal Hajj statistics
+    ├── sources / locations / seasons
+    └── THI results (idempotent storage)
+                │
+                ▼
+      Streamlit dashboard (read-only)
+      ├── Executive Overview
+      ├── Site Intelligence
+      ├── Forecast Intelligence
+      ├── Data Pipeline & Quality
+      └── Data Explorer
 ```
-Open-Meteo Historical API ─┐
-Open-Meteo Forecast API  ──┼─► ingestion/ ─► data/raw/ (full JSON, not committed)
-NASA POWER hourly API   ───┤        │
-GASTAT releases / PDFs  ───┘        ▼
-                              processing/ ─► flatten, clean, validate, UTC, THI
-                                    │
-                                    ▼
-                              database/ ─► PostgreSQL (UPSERT, foreign keys)
-                                    │            └─► ingestion_runs (log of each run)
-                                    ▼
-                              dashboard/ (Streamlit, SQL reads only)
-```
 
-| Layer | Folder | Owner | Status |
-|---|---|---|---|
-| Ingestion | `src/ingestion/` | Member 1 | `open_meteo_historical.py` + `hajj_seasons.py` TESTED (offline tests); live ERA5-Land collection of Hajj seasons 1444–1446 on 2026-12-01 (`docs/hajj_season_collection.md`); data contract draft v0.2 in `docs/data_contract.md`; `open_meteo_forecast.py` + `forecast_revisions.py` + `http_client.py` TESTED (offline) with two live runs on 2026-12-01 (`docs/forecast_collection.md`); `nasa_power.py` TESTED (offline) with live collection of seasons 1444–1446 on 2026-12-01 (`docs/nasa_power.md`); `gastat_hajj.py` TESTED (offline) with a live run of seasons 1444–1446 on 2026-12-01 (`docs/gastat_hajj_statistics.md`) |
-| Processing | `src/processing/` | Member 3 | `calculate_thi.py` WRITTEN and tested; `cross_source_comparison.py` TESTED and run on real data (Task 1.5); rest NOT STARTED |
-| Storage | `sql/`, `src/database/` | Member 2 | NOT STARTED |
-| Serving | `dashboard/` | Member 4 | NOT STARTED |
-| Automation | `Dockerfile`, `docker-compose.yml`, scheduler | Member 3 | NOT STARTED |
+The **Docker Compose** deployment runs PostgreSQL and a scheduled collector. On its default 60-minute interval, the collector gathers forecasts, loads revisions, and stores THI. Historical Hajj season data are loaded through a separate CLI. See `docker-compose.yml`, `Dockerfile`, `src/processing/scheduler.py`, and `docs/etl_processing.md`.
 
-## Design rules
+## Components
 
-1. **Historical, modeled current, and forecast data are separate.** Each record carries a `data_type` value and its source.
-2. **Collection time is not forecast issue time.** `retrieved_at_utc` records when we fetched data. The forecast issue or model run time is recorded only when a source provides it. See `docs/forecast_issue_time.md`.
-3. **Idempotent loading.** Running the same load twice must not create duplicate logical records.
-4. **Dashboard reads stored data only.** No hard-coded numbers.
-5. **Raw responses are kept locally** in `data/raw/` so that processing can be re-run without calling APIs again.
+| Stage | Location | Implemented responsibilities |
+|---|---|---|
+| Collection | `src/ingestion/` | Historical and forecast APIs, NASA POWER, GASTAT, source provenance, UTC handling |
+| Validation | `src/processing/cleaning.py`, `validation.py` | Flattening, invalid/missing-value rules, data quality |
+| Storage | `src/database/`, `sql/` | PostgreSQL relational schema, foreign keys, idempotent loads, SQL quality checks |
+| Processing | `src/processing/` | Stored THI, forecast processing, scheduler and logging |
+| Orchestration | `docker-compose.yml`, `Dockerfile` | Containerized collector and PostgreSQL, restart-safe persisted storage |
+| Serving | `dashboard/` | Read-only interactive Streamlit dashboard and data export |
+| Verification | `tests/`, `scripts/dashboard_database_check.py` | Unit tests and read-only PostgreSQL integrity/coverage audit |
 
-## Open decisions
+## Database
 
-- Forecast storage: the probe is done. Snapshots are tracked as revisions with `model_run_time_utc` = null (option A2, `docs/forecast_collection.md`). The table layout (separate `forecast_readings` table or a shared table with `data_type`) is Member 2's decision; keys are proposed in `docs/data_contract.md`.
-- Table count: see `docs/er_diagram.md` for the current count.
+Eight tables and their relationships are documented in [ER diagram and schema](er_diagram.md). Historical values and forecast revisions are deliberately stored separately; the latest-forecast THI view reads the latest stored revision.
+
+In the local test snapshot from **12 December 2026**, PostgreSQL held 1,368 historical weather readings, 1,368 matching THI results, 827 forecast revisions, and 15 GASTAT statistics. The audited primary ERA5-Land collection covers all three documented seasons, 144 hours at each of three sites per season.
+
+These counts are **observations from a local database**, not a guarantee that a fresh clone or any deployed instance contains the data.
+
+## Key design and provenance rules
+
+1. Each weather reading retains a source and model; the site point and source grid-cell coordinates are distinct.
+2. Forecast **valid hour** is not the same as collection time; model issue time is not fabricated when unavailable.
+3. Historical (modelled) reanalysis, forecast values, and seasonal GASTAT totals are different data kinds and are not conflated.
+4. Loader UPSERT operations and revision tracking prevent duplicate logical records across repeated runs.
+5. UTC is used for storage and Saudi Arabia time (UTC+3) for display.
+6. Streamlit reads PostgreSQL and does not modify its contents.
+7. THI is a temperature–humidity indicator **not** WBGT, and no clinical heat-risk categories are claimed.
+
+## Operational limitations
+
+- The `ingestion_runs` table exists but had **zero rows** in the local verified snapshot. The scheduler records successful runs in `data/state/scheduler_runs.jsonl`; database-backed run telemetry remains unimplemented.
+- Raw API payloads and downloaded full-season CSV files are not stored in Git. Rebuild them before full historical loading.
+- NASA POWER is a coarse-grid comparative source. Its local database snapshot contained only 72 hourly/site records for one day, not the complete three-season comparison.
+- Dashboard charts indicate missing forecast hours as gaps instead of interpolating across unavailable observations.
+
+For verified status and remaining course deliverables, use [requirements traceability](requirements_traceability.md), not older milestones described as future work in the original progress notes.
